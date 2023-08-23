@@ -1,0 +1,15 @@
+{% contents type="news" sort="-position,local.title"  %}
+ <div style="margin-top:220px;background-color:red">  
+   {% for content in contents %}
+          {{content.local.title}}
+          {{content.attrs.image.url}}
+   
+         <img style="width:1000px;height:1000px" src="{{content.attrs.image.url}}"/>
+   {% endfor %}
+</div>
+{% endcontents %}
+{# {% contents type="real-estate" sort="-position,local.title" limit="3" categories="1" %}
+{% for content in contents %}
+	<h2>{{ content.local.title | nl2br }}</h2>
+{% endfor %}
+{% endcontents %} #}

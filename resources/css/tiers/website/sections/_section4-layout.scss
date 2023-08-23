@@ -1,0 +1,106 @@
+section{
+    .row {
+        /* width: 100%; */
+      margin-bottom: 5%;
+        margin-top: 3%;
+        height: 70vh;
+    }
+    
+    .row>div>form>div {
+        margin-top: 4%;
+        margin-right: 10%;
+        margin-left: 10%;
+        height: 20px;
+    }
+    
+    .row>div>h1 {
+        color: white;
+        text-align: center;
+    }
+    
+    .message {
+        height: 50px;
+    }
+    
+    .thin {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 18px;
+        color: white;
+        margin-top: 10px;
+    }
+    
+    .button {
+        border: none;
+        font-size: 16px;
+        color: #FFF;
+        padding: 8px 16px;
+    background-color: #1077AC;
+        border-radius: 6px;
+        margin: 14px;
+        cursor: pointer;
+        transition: all 1s ease;
+    }
+    
+    .row>div>form>button {
+        color: white;
+        width: 80%;
+        margin-right: 10%;
+        margin-left: 10%;
+        margin-top: 1%;
+        background-color: #1077AC;
+        border: 1px solid white;
+    
+    }
+    .second_block{
+        background-color: #1077AC;
+    }
+    
+    .first_block{
+        background-color: #1077AC;
+        padding: 5%;
+    }
+    
+    /*try the animation*/
+    /* [data-aos][data-aos][data-aos-easing=ease],
+    body[data-aos-easing=ease] [data-aos] {
+        transition-timing-function: ease;
+    }
+    
+    [data-aos][data-aos][data-aos-duration="1200"],
+    body[data-aos-duration="1200"] [data-aos] {
+        transition-duration: 1.2s;
+    }
+    
+    
+    
+    [data-aos^=zoom][data-aos^=zoom] {
+        opacity: 0;
+        transition-property: opacity, transform;
+    }
+    
+    [data-aos=zoom-in] {
+        transform: scale(.6);
+    } */
+    @media (max-width : 770px) {
+     .row{
+        margin-bottom: 13%;
+     }
+    }
+    @media (max-width : 575px) {
+        .row>div>form>div {
+            margin-top: 20px;
+        }
+    }
+    @media (max-width : 420px) {
+        .row {
+                margin-bottom: 27%;
+            }
+    }
+    @media (max-width : 380px) {
+        .row {
+                margin-bottom: 70%;
+            }
+    }
+    
+    
+}

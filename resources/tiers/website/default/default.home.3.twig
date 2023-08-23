@@ -1,0 +1,99 @@
+{{ 'section3-layout' | layoutClass }}
+
+
+{% content "cms.contents.default.home.head" %}
+	 <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<section class="">
+         <div style="height:500px;padding:5% ">
+        <script src="js\swiper-bundle.min.js"></script>
+
+        <h3><b>Latest Projects</b></h3>
+
+        <div class="slide-container swiper-img">
+            <div class="slide-content">
+                <div class="card-wrapper swiper-wrapper">
+
+                    {# <?php foreach ($this->params['latest_projects'] as $project) : ?>
+                        <div class=" swiper-slide">
+
+
+                            <div class=" cards " style="width: 16.8rem; >
+
+                                <div class="ratio ratio-1x1">
+                                    <?php
+                                    $attr = json_decode($project->attr, true);
+                                    $first_image = end($attr);
+                                    echo '<img class="card-img-top" src="' . $first_image . '" alt="Project Image">'
+                                    ?>
+                                </div>
+                                <div class="card-body overloy">
+                                    <h5 class="card-title text-white text-center-left"><?= $project->title ?></h5>
+
+                                    <a href="<?= \yii\helpers\Url::to(['project/detail', 'content_id' => $project->content_id]) ?>">
+                                        <i class="fas fa-arrow-right arrow-icon-img"></i> </a>
+                                </div>
+                            </div>
+                        </div>
+                      <?php endforeach; ?> #}
+
+
+
+
+
+
+
+                     <div class=" swiper-slide">
+                           <div class=" cards " style="width: 16.8rem" >
+
+                                <div class="ratio ratio-1x1">
+                                  <img class="card-img-top" src="public\images\iMAGE.webp"  />
+                                </div>
+                                <div class="card-body overloy">
+                                    <h5 class="card-title text-white text-center-left"><?= $project->title ?></h5>
+
+                                    <iconify-icon class="arrow-icon-img" icon="mdi:arrow-right"></iconify-icon>
+                                </div>
+                            </div>
+                    </div>
+                   
+
+                     <div class=" swiper-slide">
+                           <div class=" cards " style="width: 16.8rem" >
+
+                                <div class="ratio ratio-1x1">
+                                  <img class="card-img-top" src="public\images\iMAGE.webp"  />
+                                </div>
+                                <div class="card-body overloy">
+                                    <h5 class="card-title text-white text-center-left"><?= $project->title ?></h5>
+
+                                    <iconify-icon class="arrow-icon-img" icon="mdi:arrow-right"></iconify-icon>
+                                </div>
+                            </div>
+                    </div>
+                   
+
+                     <div class=" swiper-slide">
+                           <div class=" cards " style="width: 16.8rem" >
+
+                                <div class="ratio ratio-1x1">
+                                  <img class="card-img-top" src="public\images\iMAGE.webp"  />
+                                </div>
+                                <div class="card-body overloy">
+                                    <h5 class="card-title text-white text-center-left"><?= $project->title ?></h5>
+
+                                    <iconify-icon class="arrow-icon-img" icon="mdi:arrow-right"></iconify-icon>
+                                </div>
+                            </div>
+                    </div>
+                   
+
+                </div>
+            </div>
+
+            <!-- <div class="swiper-button-next swiper-navBtn"></div>
+        <div class="swiper-button-prev swiper-navBtn"></div>
+        <div class="swiper-pagination"></div> -->
+        </div>
+    </div>
+</section>    
+{% endcontent %}

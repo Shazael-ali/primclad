@@ -1,0 +1,79 @@
+{% extends '@resources/tiers/_base.twig' %}
+{% block body %}
+	{{ 'main-layout' | layoutClass }}
+	{{ parent() }}
+{% endblock %}
+{% block content %}
+	 <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+	<header class="header-wrapper">
+
+		<div class="container">
+
+			<div class="row">
+
+				<div class="col-md-4">
+					{{ "" | link('/default/index', {}, {class: 'logo'}) }}
+				</div>
+				<div class="col-md-5">
+					<div class="menu">
+						{{ " About" | link('/default/content	',{id: 'cms.contents.default.about.1'},{id: 'about-link', class: 'has-sub'}) }}
+						{{ " Projects" | link('/default/contents',{type: 'project'},{id: 'projects-link', class: 'has-sub'}) }}
+						{{ " News & Articles" | link('/default/ind') }}
+						{{ " Contact US" | link('/default/ind') }}
+					</div>
+				</div>
+				<div class=" col-md-3 logo-container">
+					<a href="https://{{" social.logo" | setting('#')}}">
+						<iconify-icon icon="mdi:facebook"></iconify-icon>
+					</svg-icon>
+				</a>
+				<a href="https://{{" social.logo" | setting('#')}}">
+					<iconify-icon icon="mdi:instagram"></iconify-icon>
+				</svg-icon>
+			    </a>
+		</div>
+
+	</div>
+
+
+</div>
+<div class="subs">
+	<div class="sub-cat" data-target="about-link">
+		<div class="text-ligne"></div>
+		<a class="category_names" href="<?= \yii\helpers\Url::to(['page/36#overview']) ?>">Overview</a>
+		<a class="category_names" href="<?= \yii\helpers\Url::to(['page/36#mission']) ?>">Missions</a>
+		<a class="category_names" href="<?= \yii\helpers\Url::to(['page/36#values']) ?>">Values</a>
+		<a class="category_names" href="<?= \yii\helpers\Url::to(['page/36#factory']) ?>">Factory</a>
+	</div>
+	<div class="sub-cat" data-target="projects-link">
+		<div class="text-ligne"></div>
+		<a class="category_names" href="<?= \yii\helpers\Url::to(['page/36#overview']) ?>">Over</a>
+		<a class="category_names" href="<?= \yii\helpers\Url::to(['page/36#mission']) ?>">Mions</a>
+		<a class="category_names" href="<?= \yii\helpers\Url::to(['page/36#values']) ?>">Vues</a>
+		<a class="category_names" href="<?= \yii\helpers\Url::to(['page/36#factory']) ?>">Ftory</a>
+	</div>
+</div></header><main class="body-wrapper">{{ content | raw }}</main><footer class="footer-wrapper">
+<div class="container">
+	<div class="row">
+		<div class="col-md-6">
+			<div class="footer-logo"></div>
+		</div>
+		<div class="col-md-6 left left1">
+			{{ "About" | link('/default/index') }}
+			{{ "Projects" | link('/default/inde') }}
+			{{ "News & Articles" | link('/default/ind') }}
+			{{ "Contact US" | link('/default/in') }}
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-6 ">
+			All rights are reserved
+		</div>
+		<div class="col-md-6 left">
+			powered by
+			<a href="https://codendot.com" class="a-c">
+				<b>Codendot</b>
+			</a>
+		</div>
+	</div>
+</div></footer>{% endblock %}
