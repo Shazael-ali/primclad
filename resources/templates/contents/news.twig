@@ -1,0 +1,31 @@
+{% contents type="news" %}
+<div class="news-page">
+  <div class="header-carousel container">
+    <h1>News</h1>
+    <div class="swiper3">
+      <div class="swiper-wrapper">
+        {% for content in contents %} {% if content.attrs.top %}
+
+        <div class="swiper-slide">
+          <img class="carou-images" src="{{ content.attrs.imageT.url }}" />
+          <div class="carou-content">
+            <h1>{{ content.local.title }}</h1>
+            <p>
+              {{ content.local.excerpt }}
+            </p>
+          </div>
+        </div>
+
+        {% endif %} {% endfor %}
+      </div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </div>
+
+  {% contents type='news' %} {% set i = 0 %} {% for content in contents %} {% if
+  content.attrs.top == '0' %} {% set i = i + 1 %} {% endif %} {% endfor %} {%
+  endcontents %} {% endcontents %} {% set totalPages = ( i / 4 ) | round(0,
+  'ceil') %}
+  {{ "website/Articles" | vue({length:  contentLength , totalPages : totalPages }) }}
+</div>

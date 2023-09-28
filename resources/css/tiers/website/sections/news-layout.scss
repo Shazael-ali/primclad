@@ -1,0 +1,233 @@
+    .news-page{
+        background-color: #f5f5f5;
+        @media(max-width:767px){
+          padding-top: 120px;
+        }
+    }
+   .header-carousel{
+    padding-top: 120px;
+    position: relative;
+    overflow: hidden;
+    
+   
+ 
+     @media(max-width:767px){
+        padding-top: 0px;
+  
+        }
+   }
+  
+   
+   .swiper-button-prev{
+    &::after{
+      color: red;
+      background-color: white;
+      padding: 35%;
+      margin: 5%;
+      font-size: 17px !important;
+      font-weight: bolder;
+    }
+    @media(max-width:767px){
+       display: none !important;
+  
+        }
+   
+    }
+
+
+.swiper-button-next{
+    &::after{
+      color: red;
+      background-color: white;
+      padding: 35%;
+      margin: 5%;
+      font-size: 17px !important;
+      font-weight: bolder;
+    }
+    @media(max-width:767px){
+       display: none !important;
+  
+        }
+
+}
+
+  .articles_content {
+    background-color: #f5f5f5;
+    display: flex;
+    flex-flow: column;
+    .arti_con_1 {
+        display: flex;
+        justify-content: space-between;
+              .form1 {
+                display: flex;
+                width: 50%;
+                @media(max-width:767px){
+                    width: 100%;
+                    flex-flow: column;
+                }
+                    }
+                    
+              .form2 {
+                display: flex;
+                flex-flow: column;
+                // margin: 3%;
+                    }
+                    @media (max-width:767px){
+                      flex-flow: column !important;
+                    }
+      }
+    .arti_con_2 {
+        display: flex;
+        .form1 {
+            display: flex;
+            margin: 3%;
+                }
+      }
+      
+  .contente {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    
+  h2 {
+    color: #1077ac;
+    @media(max-width:767px){
+      padding: 5% 0%;
+    }
+  }
+
+  p {
+    // font-family: "nalieta";
+    font-size: 1.4rem;
+    font-weight: 100;
+    width: 90%;
+    font-family: nalieta;
+  }
+
+  }
+    
+    /* margin: 10%; */
+  }
+
+ 
+
+
+
+
+
+  .img1 {
+       /* width: 220px; */
+       height: 80%;
+       /* margin: 2%; */
+       width: 40%;
+       display: flex;
+       
+    filter: drop-shadow(2px 4px 6px black);
+   
+  }
+
+  .img2 {
+    width: 100%;
+    
+    filter: drop-shadow(2px 4px 6px black);
+  }
+
+  .img1,
+  .img2 {
+    transition: transform 0.2s ease;
+    /* Add a transition for smooth scaling */
+  }
+
+  .img1:hover,
+  .img2:hover {
+    transform: scale(1.1);
+    /* Increase the scale to 110% on hover */
+  }
+  .swiper-slide {
+    padding: 5%;
+  }
+  @media screen and (max-width: 768px) {
+    
+    .arti_con_1 {
+      flex-flow: column;
+    }
+
+    .arti_con_2 {
+      flex-flow: column;
+    }
+
+    .img1 {
+      width: 90%;
+      height: 200px;
+    }
+
+    .img2 {
+      width: 90%;
+      height: 200px;
+    }
+  }
+
+  .header-carousel > h1 {
+    color: #1077ac;
+    font-size: 67px;
+    font-weight: bold;
+    // position: absolute;
+    // top: 13%;
+    padding-left: 10%;
+    font-family: sans-serif;
+  }
+   .form1{
+    display: flex;
+   
+    justify-content: center;
+    align-items: center;
+   }
+    .form2{
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+  .carou-images {
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .carou-images:hover {
+    transform: scale(1.1);
+  }
+
+  /* Previous and Next buttons */
+  
+
+  
+  .carou-content {
+    text-align: center;
+    margin: 3%;
+  }
+
+  .carou-content > h1 {
+    color: #1077ac;
+    font-family: sans-serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    font-weight: 900;
+  }
+
+  .carou-content > p {
+    font-family: "nalieta" !important;
+    font-weight: 200;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  @media screen and (max-width: 600px) {
+    .carousel {
+      flex-direction: column;
+    }
+
+
+  }

@@ -1,0 +1,121 @@
+{{ "Home" | title }}
+{{ seo('home-' ~ language(), this.title, "", [], true) }}
+{{ "about-layout" | layoutClass }}
+<div class="home-page">
+  <div>{% include "default.home.1.twig" %}</div>
+  {% contents type="project" %}
+  <div class="swiper container">
+    <div class="swiper-wrapper">
+      {% for content in contents %}
+
+      <div class="swiper-slide" >
+        <div class="item">
+          <div class="icon-container">
+            <img
+              class="image"
+              src="public\images\speaker.png"
+              alt="News Icon"
+            />
+            <div class="line"></div>
+          </div>
+          <div class="title">News Articles</div>
+          <div class="description">
+            Browse and learn more about PrimeClad latest articles and news..
+          </div>
+          <div class="arrow-container">
+            <a href="/news">
+              <iconify-icon
+                class="arrow-icon"
+                icon="mdi:arrow-right"
+              ></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="item">
+          <div class="icon-container">
+            <img class="image" src="public\images\war2a.png" alt="News Icon" />
+            <div class="line"></div>
+          </div>
+          <div class="title">Projects</div>
+          <div class="description">
+            Check out our large variety of projects in all kinds of aluminum,
+            stainless steel and building envelope works..
+          </div>
+          <div class="arrow-container">
+            <a href="/projects">
+              <iconify-icon
+                class="arrow-icon"
+                icon="mdi:arrow-right"
+              ></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+  {% endcontents %} {% contents sort='-position' limit='6' type="project" %}
+  <div class="swiper2 container">
+    <h2>Latest Projects</h2>
+    <div class="swiper-wrapper">
+      {% for content in contents %}
+
+      <div class="swiper-slide">
+        <div class="cards" style="width: 16.8rem">
+          <div class="ratio ratio-1x1">
+            <img class="card-img-top" src="{{ content.attrs.image.url }}" />
+          </div>
+          <div class="card-body overloy">
+            <h5 class="card-title text-white text-center-left">
+              {{ content.local.title }}
+            </h5>
+
+            <a href="/default/content?id={{ content.id }}">
+              <iconify-icon class="arrow-icon-img" icon="mdi:arrow-right">
+              </iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+  <div class="contact-container">
+    <div class="contact-section container">
+      <div></div>
+      {% endcontents %}
+      <div class="contact-from container">
+        <h1>HAVE SOME QUESTIONS</h1>
+        <div>
+          {{ "website/ContactForm2" | vue }}
+        </div>
+      </div>
+
+      {% content "cms.contents.default.contact" %}
+      <div class="content_info container">
+        <h2>contact information</h2>
+        <div class="first_part">
+          <!-- Your content in the second block goes here -->
+          <div class="contact-field">
+            <img src="public\images\envelope2.png" />
+            <p class="">{{ content.attrs.email | nl2br }}</p>
+          </div>
+
+          <div class="contact-field">
+            <img src="public\images\phone2.png" />
+            <p>{{ content.attrs.phone | nl2br }}</p>
+          </div>
+          <div class="contact-field">
+            <img src="public\images\location.png" />
+            <p>{{ content.attrs.location | nl2br }}</p>
+          </div>
+        </div>
+        {% endcontent %}
+      </div>
+    </div>
+  </div>
+</div>

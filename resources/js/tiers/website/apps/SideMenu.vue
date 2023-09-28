@@ -1,0 +1,138 @@
+<script setup lang="ts">
+import { language } from "@/lib/metadata";
+import Offcanvas from "@/modules/bootstrap/components/Offcanvas.vue";
+import ToggleButton from "@/modules/bootstrap/components/ToggleButton.vue";
+import { defineProps, ref } from "vue";
+
+interface Item {
+  label: string;
+  url: string;
+}
+
+// const {} = defineProps<Props>();
+type Props = {
+  list: Item[];
+  categories: [];
+};
+const { list, categories } = defineProps<Props>();
+const offcanvasElt = ref<any>(null);
+// const scrollTo = (id) => {
+//     const section = document.getElementById(id);
+//     console.log('id', id);
+
+//     console.log('target', section);
+
+//     offcanvasElt.value.close()
+//     if (section) {
+//         section.scrollIntoView({
+//             behavior: 'smooth',
+//             block: 'start',
+//             inline: 'nearest'
+//         })
+//     }
+// }
+
+// const offcanvas = ref<any>(null)
+const canvasEl = (el: any, element: any) => {
+  element(el);
+  offcanvasElt.value = el;
+};
+
+const handleLinkClick = () => {
+  // e.preventDefault();
+  offcanvasElt.value.close();
+};
+</script>
+<template>
+  <ToggleButton
+    style="background-color: unset; border: 0px; font-size: 36px"
+    class="btn-side"
+  >
+    <iconify-icon style="color: #1077ac" icon="mdi:menu"></iconify-icon>
+    <template #content="{ element, closed }">
+      <Offcanvas
+        backdrop
+        :ref="
+          (el) => {
+            canvasEl(el, element);
+          }
+        "
+        :placement="language() === 'ar' ? 'start' : 'end'"
+        @closed="closed"
+      >
+        <ul class="nav-menu">
+          <li v-for="(item, i) in list" :key="i">
+            <a :href="item.url" class="mobile-title">{{ item.label }}</a>
+            <div v-if="item.label === 'Products'" class="categories-item"></div>
+            <span
+              v-if="item.subtitles && item.label === 'About'"
+              class="subtitles"
+            >
+              <span
+                v-for="(subtitle, index) in item.subtitles"
+                :key="index"
+                class="subtitle"
+              >
+                <a
+                  @click="handleLinkClick"
+                  :href="subtitle.url"
+                  class=".scroll-to"
+                  >{{ subtitle.label }}</a
+                >
+              </span>
+            </span>
+            <span
+              v-if="item.subtitles && item.label === 'Projects'"
+              class="subtitles"
+            >
+              <span v-for="category in categories" class="subtitle">
+                <a :href="category.link">{{ category.label }}</a>
+              </span>
+            </span>
+          </li>
+        </ul>
+      </Offcanvas>
+    </template>
+  </ToggleButton>
+</template>
+<style lang="scss">
+.nav-menu {
+  text-align: center;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  flex-flow: column;
+  margin-top: 3%;
+  color: #1077ac;
+}
+
+.mobile-title {
+  text-decoration: none;
+  margin-top: 5%;
+  font-weight: bold;
+
+  color: #1077ac;
+}
+
+span {
+  opacity: 0.9;
+}
+
+.subtitles {
+  display: flex;
+  flex-flow: column;
+  a {
+    text-decoration: none;
+    color: #1077ac;
+  }
+}
+
+.subtitle {
+  margin-top: 7%;
+}
+</style>

@@ -1,0 +1,167 @@
+.side-bar {
+    width: 20%;
+    display: flex;
+    flex-flow: column;
+    padding-top: 50px;
+}
+
+.cards-container {
+    display: flex;
+    padding: 5%;
+    flex-wrap: wrap;
+    // justify-content: space-between;
+    gap: 7%;
+    margin: 0 auto;
+    height: 100%;
+    width: 80%;
+
+    @media (max-width:767px){
+        padding: 0px;
+        width: 100%;
+    }
+}
+
+.card {
+    position: relative;
+    margin: 5px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #f9f9f9;
+    // transition: transform 0.5s;
+    height: 300px;
+    width: 40%;
+    transition: transform 0.5s ease;
+    /* Set a fixed width for better alignment */
+    @media(max-width:767px){
+        margin: 5%;
+    }
+}
+
+.card img {
+    height: 100%;
+    /* Set image height */
+    width: 100%;
+    /* Make image width 100% of the container */
+    object-fit: cover;
+    /* Ensure the image scales properly */
+    border-radius: 5px;
+    /* Optional: Add rounded corners */
+}
+
+.card:hover {
+    transform: rotateY(180deg);
+
+}
+
+.card:hover .front {
+    display: none;
+
+}
+
+.front,
+.back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.5s;
+}
+
+.front {
+    z-index: 2;
+    backface-visibility: hidden;
+}
+
+.back {
+    transform: rotateY(180deg);
+    backface-visibility: visible;
+    color: #1077AC;
+    border: 2px solid #1077AC
+}
+
+/* Correct the text direction for the back content */
+/* .back p,
+    .back a {
+        /* transform: rotateY(180deg); */
+
+
+.projects {
+    display: flex;
+    margin-top: 70px;
+    @media (max-width:767px){
+        margin-top: 120px;
+    }
+}
+
+.li {
+
+    list-style: none;
+    font-size: 23px;
+    color: #BABCC0;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.li:hover {
+    color: #1077AC;
+}
+
+.back>a {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.li>a:hover {
+    color: #1077AC;
+
+}
+
+.project-link.active {
+
+    color: #1077AC;
+
+}
+
+.li>a {
+    text-decoration: none;
+    color: #BABCC0;
+}
+
+.project_name {
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 3rem;
+}
+
+.back>a {
+    color: #1077AC;
+
+}
+
+/* Media Query for small screens */
+@media screen and (max-width: 600px) {
+    .card {
+        width: 100%;
+    }
+
+    .projects {
+
+        flex-flow: column;
+    }
+
+    .li {
+        display: inline;
+    }
+
+    .side-bar {
+        margin-left: 30%;
+        
+            padding-top: 0px;
+        
+    }
+}

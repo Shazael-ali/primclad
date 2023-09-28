@@ -1,0 +1,393 @@
+.about_section{
+    font-family: var(--font-about);
+    background-color: #f5f5f5;
+
+    .about {
+      padding-top: 120px;
+      width: 100%;
+      .p-style {
+        /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+        color: #212529;
+        // opacity: 0.8;
+      }
+      .part1 {
+        display: flex;
+  
+        justify-content: space-around;
+        
+            p {
+                width: 50% ;
+                /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+                color: #212529;
+                // opacity: 0.8;
+                padding-top: 40px;
+               @media (max-width:767px)
+               {
+                width: 100% ;
+               }
+              }
+            h1 {
+            width: 50%;
+            color: #1077ac;
+            font-size: 70px;
+            font-weight: bolder;
+          }
+          img {
+            width: 40px;
+            height: 40px;
+          }
+        // @media(max-width:767px){
+        //   padding-top: 120px;
+        // }
+        
+      }
+      .part2 {
+        display: flex;
+        flex-flow: column;
+        justify-content: space-between;
+        margin: 10%;
+        
+      .part2-1 {
+        display: flex;
+        .first_part {
+            width: 40%;
+            margin-left: 3%;
+            img {
+                width: 300px;
+                height: 146px;
+              }
+              @media (max-width:767px){
+                width: 100%;
+              }
+          }
+          p{
+            // font-weight: 100;
+            opacity: 1;
+            font-weight: normal;
+          }
+          .second_part {
+            display: flex;
+            width: 40%;
+            img {
+                width: 189px;
+                height: 259px;
+                @media (max-width:767px){
+                  width: 100%;
+                  height: 100%;
+                }
+              }
+            @media (max-width:767px){
+                width: 100%;
+            }
+          }
+          
+      
+       }
+      }
+      .third_part {
+        display: flex;
+        align-items: center;
+        margin: 10%;
+       
+            img {
+           width: 30%;
+           @media (max-width:767px){
+            width:80%;
+           }
+         }
+       
+        div{
+           h2 {
+                padding-left: 70%;
+            @media (max-width:767px){
+                padding-left: 0%;
+            }
+              }
+          
+        }
+        .line-num{
+            display: flex;
+        }
+        .third_p_1 {
+            width: 50%;
+            .third-p-section {
+                
+                display: flex;
+                flex-flow: column;
+                .line-num {
+                    display: flex;
+                    
+                  }
+              }
+              @media (max-width:767px){
+                width: 100%;
+              }
+          }
+          
+      .third-p-2 {
+         width: 60%;
+        }
+
+       
+      }
+  
+    }
+
+    .carousel {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        overflow: hidden;
+  
+        position: relative;
+        /* To contain the buttons within the carousel */
+        .carousel-inner {
+            display: flex;
+            overflow: visible;
+            transition: transform 0.5s ease;
+            .eee {
+                position: relative;
+                min-width: 50%;
+                /* To display three images side by side */
+                height: 100%;
+                padding: 5%;
+            @media (max-width:767px){
+                min-width: 100%;
+            }
+              }
+          }
+      }
+       
+      .carousel-prev,
+      .carousel-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 24px;
+        cursor: pointer;
+        border: none;
+      }
+  
+      .carousel-prev {
+        left: 10px;
+      }
+  
+      .carousel-next {
+        right: 10px;
+      }
+      #factory {
+        color: #1077ac;
+        font-size: 70px;
+        font-weight: bolder;
+        text-align: center;
+        /* font-family: sans-serif; */
+      }
+
+      
+    .overloy {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 80%;
+        right: 0;
+        /* Set the alpha value here */
+        padding: 10px;
+      }
+    
+      .overlays {
+        position: absolute;
+        bottom: 33%;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 90%;
+        right: 0;
+        padding-left: 15%;
+        color: #ffffff;
+        z-index: 10;
+        opacity: 0;
+        transform: translateY(100%);
+        transition: opacity 0.5s, transform 0.5s;
+      }
+      .ratios {
+        &:after {
+            content: "\A";
+            position: absolute;
+            width: 80%;
+            height: 0;
+            /* Change 'top' to 'bottom' */
+            left: 10%;
+            background: rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            bottom: 6.7%;
+            transition: all 1s;
+            -webkit-transition: all 1s;
+          }
+      
+        &:hover {
+          .overlays {
+            opacity: 1;
+            transform: translateY(0);
+          }
+          .title,.description{
+            opacity: 1;
+          }
+          &::after {
+            height: 86.7%;
+      
+            /* Remove the black background */
+            opacity: 1;
+            /* Set opacity to 0 to make the background disappear */
+            /* Remove the transition properties if you don't want the fading effect */
+            transition: height 1s;
+            -webkit-transition: height 1s;
+          }
+        }
+      }
+      .title {
+        font-weight: bold;
+        transition: opacity 0.5s;
+      }
+      .description {
+        margin-top: 10px;
+        opacity: 0;
+        transition: opacity 0.5s;
+      }
+      .carou-img {
+        cursor: pointer;
+  
+        width: 100%;
+      }
+  
+      .third_p_1 {
+        width: 50%;
+      }
+      .white-back {
+        background: #fff;
+        border-radius: 10vh;
+        width: 50px;
+        height: 50px;
+        h1 {
+            position: relative;
+            bottom: 25px;
+            font-size: 3rem;
+            font-weight: 200;
+          }
+      }
+    
+    @media (max-width: 768px) {
+      .about {
+        padding-top: 120px;
+        p{
+    text-align: start;
+    font-size: clamp(5px, 15px, 3vw);
+        }
+      }
+
+     .about{
+         .part1 {
+        h1{
+            width: 100%;
+        }
+        flex-direction: column;
+        padding: 10%;
+      }
+    }
+
+      .part1 div img {
+        margin-top: 2%;
+      }
+
+      .part1 p {
+        width: 100%;
+        margin-top: 5%;
+      }
+
+      .part2-1 {
+        flex-flow: column;
+      }
+
+      .first_part {
+        width: 100%;
+      }
+
+      .first_part > img {
+        width: 70vw;
+        height: 150px;
+      }
+
+    
+
+      .third_part {
+        margin-left: 0;
+        flex-flow: column;
+        @media(max-width: 767px){
+          flex-direction: column-reverse;
+        }
+      }
+
+      .third_p_1 {
+        width: 80%;
+        margin-left: 20%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .second_part {
+        flex-flow: column;
+      }
+
+      .second_part > img {
+        width: 70vw;
+        height: 80vh;
+      }
+
+      .carousel {
+        flex-direction: column;
+      }
+
+      .carousel-inner {
+        width: 100%;
+
+
+        /* Reset width to 100% for single image display */
+      }
+
+      .carousel-inner .eee {
+        min-width: 100%;
+        /* Display one image in full screen */
+      }
+
+      .ratios:after {
+        content: "\A";
+        position: absolute;
+        width: 90%;
+        height: 0;
+        /* Change 'top' to 'bottom' */
+        left: 5%;
+        background: rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        bottom: 3%;
+        transition: all 1s;
+        -webkit-transition: all 1s;
+      }
+
+      .ratios:hover::after {
+        height: 94%;
+      }
+      .third_part {
+         img {
+        width: 80%;
+      }
+    }
+      .third_part div h2 {
+        padding-left: 0;
+        text-align: start;
+        padding: 4% 0%;
+      }
+    }
+  }

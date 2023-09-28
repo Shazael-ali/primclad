@@ -1,0 +1,34 @@
+<div class="project-view">
+	{%  content get('id') %}
+	<div class="detail">
+		<div class="top ">
+
+			<img class="top-img" src="{{content.attrs.image.url}}" alt="Project Image">'
+
+
+			<h1 class="top-tit container">{{content.local.title}}</h1>
+		</div>
+		<div>
+			<h1 class="gallery-tit">Project Gallery</h1>
+
+			<div class="gallery">
+				{% for image in content.attrs.gallery %}
+					<img src='{{image.url}}' class="image" alt='Project Image'>
+				{% endfor %}
+			</div>
+
+			<div class="buttons">
+				{% if content.attrs.previousId %}
+					{{ "< Previous Project " | link('/default/content',{id:(content.attrs.previousId)}) }}
+				{% endif %}
+
+				{% if content.attrs.nextId %}
+					{{ "Next Project ></Previous>" | link('/default/content',{id:(content.attrs.nextId)}) }}
+				{% endif %}
+
+			</div>
+		</div>
+	</div>
+	<div class="popup" id="popup">
+		<img src="" alt="Popup Image" id="popup-image"></div>
+	{% endcontent %}</div>

@@ -1,0 +1,24 @@
+.offcanvas{
+  z-index: 10000;
+    transition: transform 0.5qs ease-in-out !important;
+  }
+  
+    .offcanvas-end {
+      transition: transform 0.5s ease-out;
+      &.show {
+        animation: fadeInSlideUp 0.5s ;
+        // width: 65%;
+        // transition: 1s;
+        //transform: translateX(-100%);
+      }
+  }
+  
+  @keyframes fadeInSlideUp {
+      0% {
+        transform: translateX(100%);
+          }
+
+      100% {
+        transform: translateX(0%);    
+        }
+  }

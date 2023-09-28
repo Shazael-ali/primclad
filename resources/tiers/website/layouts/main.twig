@@ -1,0 +1,117 @@
+{% extends '@resources/tiers/_base.twig' %}
+
+{% block html %}
+	{{ use('app/widgets/PageLoader') }}
+	{% set pageLoader = page_loader_widget() %}
+	{{ parent() }}
+{% endblock %}
+
+
+{% block body %}
+	{{ 'main-layout' | layoutClass }}
+	{{ pageLoader | raw }}
+	{{ parent() }}
+{% endblock %}
+
+
+{% block content %}
+
+
+	<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+	{% if isMobile() or isTablet() %}
+		<div class="mobile-header">
+			{% set categoriesList = [] %}
+			{% categories type="project" sort="-position,local.title" %}
+			  {% for item in categories %}
+				{% set categoryLink = '/default/contents?type=' ~ item.type ~ '&cid=' ~ item.id %}
+				{% set label = item.local.title %}
+				{% set categoryItem = { link: categoryLink, label: label } %}
+				{% set categoriesList = categoriesList|merge([categoryItem]) %}
+			  {% endfor %}
+			{% endcategories %}
+			
+			<div class="">
+			  {{ 'website/sidemenu' | vue({ list: sideMenu(),categories:categoriesList }) }}
+			</div>
+            
+			<div class="">
+				{{ "" | link('/default/index', {}, {class: 'logo'}) }}
+			</div>
+			<div class="logo-container">
+				<a href="https://{{" social.logo" | setting('#')}}">
+					<iconify-icon icon="mdi:facebook"></iconify-icon>
+				</svg-icon>
+			</a>
+			<a href="https://{{" social.logo" | setting('#')}}">
+				<iconify-icon icon="mdi:instagram"></iconify-icon>
+			</svg-icon>
+		</a>
+	</div>
+
+</div>{% else %}
+<header class="header-wrapper">
+
+	<div class="container">
+
+		<div class="row row-menu">
+
+			<div class="col-md-4 frontt">
+				{{ "" | link('/default/index', {}, {class: 'logo'}) }}
+			</div>
+			<div class="col-md-5">
+				<div class="menu">
+					{{ " About" | link('/default/content	',{id: 'cms.contents.default.about.1'},{id: 'about-link', class: 'sub-cat-1 has-sub main_url'}) }}
+					{{ " Projects" | link('/default/contents',{type: 'project',},{id: 'projects-link', class: 'sub-cat-2 has-sub main_url'}) }}
+					{{ " News & Articles" | link('/default/contents',{type:'news'},{class:'main_url'}) }}
+					{{ " Contact US" | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url'}) }}
+				</div>
+			</div>
+			<div class=" col-md-3 logo-container frontt">
+				<a href="https://{{" social.logo" | setting('#')}}">
+					<iconify-icon icon="mdi:facebook"></iconify-icon>
+				</svg-icon>
+			</a>
+			<a href="https://{{" social.logo" | setting('#')}}">
+				<iconify-icon icon="mdi:instagram"></iconify-icon>
+			</svg-icon>
+		</a>
+	</div>
+
+</div></div><div class="subs">
+<div class="sub-cat " data-target="about-link">
+	<div class="text-ligne-1"></div>
+	{{ "Overview" | link('default/content?id=cms.contents.default.about.1#overview', {}, {class: 'category_names'}) }}
+	{{ "Missions" | link('default/content?id=cms.contents.default.about.1#mission', {}, {class: 'category_names'}) }}
+	{{ "Visons" | link('default/content?id=cms.contents.default.about.1#vision', {}, {class: 'category_names'}) }}
+	{{ "Values" | link('default/content?id=cms.contents.default.about.1#values', {}, {class: 'category_names'}) }}
+	{{ "Factory" | link('default/content?id=cms.contents.default.about.1#factory', {}, {class: 'category_names'}) }}
+
+	
+</div>
+<div class="sub-cat " data-target="projects-link">
+	<div class="text-ligne-2"></div>
+	{% categories type="project" sort="-position,local.title" limit="20" %}
+	{% for item in categories %}
+	  {{ item.local.title | link('/default/contents', { type: item.type, cid: item.id },{class:'category_names'}) }}
+	  {% endfor %}
+	{% endcategories %}
+</div></div></header>{% endif %}<main class="body-wrapper">{{ content | raw }}</main><footer class="footer-wrapper"><div class="container"><div class="row footer-1">
+<div class="col-6">
+	<div class="footer-logo"></div>
+</div>
+<div class="left left1 col-6">
+	{{ "About"  | link('/default/content	',{id: 'cms.contents.default.about.1'}) }}
+	{{ "Projects" | link('/default/contents',{type:'project'}) }}
+	{{ "News & Articles"| link('/default/contents',{type:'news'}) }}
+	{{ "Contact US" | link('/default/content',{id: 'cms.contents.default.contact'})}}
+
+</div></div><div class="row ">
+<div class="col-6 ">
+	All rights are reserved
+</div>
+<div class="col-6 left">
+	powered by
+	<a href="https://codendot.com" class="a-c">
+		<b>Codendot</b>
+	</a>
+</div></div></div></footer>{% endblock %}

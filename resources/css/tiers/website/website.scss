@@ -1,0 +1,18 @@
+@import "@scss/startup";
+
+@layer layout {
+    @import "sections/_main-layout.scss";
+    @import "sections/_about-layout.scss";
+    @import "sections/_section1-layout.scss";
+    @import "sections/_section2-layout.scss";
+    @import "sections/_section3-layout.scss";
+    @import "sections/_section4-layout.scss";
+    @import "sections/_about-layout.scss";
+    @import "sections/_project-view.scss";
+    @import "sections/_project-layout.scss";
+    @import "sections/_contact-layout.scss";
+    @import "sections/offcanvas-layout.scss";
+    @import "sections/news-layout.scss";
+    @import "sections/home-contact.scss";
+
+}
