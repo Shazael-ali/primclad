@@ -104,6 +104,9 @@ onUnmounted(() => {
       :class="'message'"
       no-label
     ></TextInput>
+    <div class="recaptcha">
+      <RecaptchaInput :field="model.recaptcha"></RecaptchaInput>
+    </div>
 
     <div class="d-flex justify-content-center align-items-center button">
       <Button
