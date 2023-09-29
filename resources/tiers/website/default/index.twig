@@ -2,13 +2,14 @@
 {{ seo('home-' ~ language(), this.title, "", [], true) }}
 {{ "about-layout" | layoutClass }}
 <div class="home-page">
-  <div>{% include "default.home.1.twig" %}</div>
+  <div   data-aos="zoom-in-up"
+  data-aos-duration="1000">{% include "default.home.1.twig" %}</div>
   {% contents type="project" %}
-  <div class="swiper container">
+  <div class="swiper container" data-aos="zoom-in-up" data-aos-duration="1000">
     <div class="swiper-wrapper">
       {% for content in contents %}
 
-      <div class="swiper-slide" >
+      <div class="swiper-slide">
         <div class="item">
           <div class="icon-container">
             <img
@@ -58,7 +59,7 @@
     </div>
   </div>
   {% endcontents %} {% contents sort='-position' limit='6' type="project" %}
-  <div class="swiper2 container">
+  <div class="swiper2 container" data-aos="zoom-in-up" data-aos-duration="1000">
     <h2>Latest Projects</h2>
     <div class="swiper-wrapper">
       {% for content in contents %}
@@ -88,7 +89,11 @@
     <div class="contact-section container">
       <div></div>
       {% endcontents %}
-      <div class="contact-from container">
+      <div
+        class="contact-from container"
+        data-aos="fade-down-right"
+        data-aos-duration="1000"
+      >
         <h1>HAVE SOME QUESTIONS</h1>
         <div>
           {{ "website/ContactForm2" | vue }}
@@ -96,7 +101,11 @@
       </div>
 
       {% content "cms.contents.default.contact" %}
-      <div class="content_info container">
+      <div
+        class="content_info container"
+        data-aos="zoom-in-up"
+        data-aos-duration="1000"
+      >
         <h2>contact information</h2>
         <div class="first_part">
           <!-- Your content in the second block goes here -->

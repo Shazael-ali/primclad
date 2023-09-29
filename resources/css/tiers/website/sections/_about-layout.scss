@@ -199,7 +199,7 @@
     
       .overlays {
         position: absolute;
-        bottom: 33%;
+        bottom: 45%;
         left: 0;
         display: flex;
         flex-direction: column;
@@ -221,7 +221,7 @@
             height: 0;
             /* Change 'top' to 'bottom' */
             left: 10%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(5, 5, 5, 0.3);
             opacity: 0;
             bottom: 6.7%;
             transition: all 1s;
