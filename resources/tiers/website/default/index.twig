@@ -2,8 +2,9 @@
 {{ seo('home-' ~ language(), this.title, "", [], true) }}
 {{ "about-layout" | layoutClass }}
 <div class="home-page">
-  <div   data-aos="zoom-in-up"
-  data-aos-duration="1000">{% include "default.home.1.twig" %}</div>
+  <div data-aos="zoom-in-up" data-aos-duration="1000">
+    {% include "default.home.1.twig" %}
+  </div>
   {% contents type="project" %}
   <div class="swiper container" data-aos="zoom-in-up" data-aos-duration="1000">
     <div class="swiper-wrapper">
@@ -58,12 +59,11 @@
       {% endfor %}
     </div>
   </div>
-  {% endcontents %} {% contents sort='-position' limit='6' type="project" %}
+  {% endcontents %} {% contents sort='-position' type="project" %}
   <div class="swiper2 container" data-aos="zoom-in-up" data-aos-duration="1000">
     <h2>Latest Projects</h2>
     <div class="swiper-wrapper">
-      {% for content in contents %}
-
+      {% for content in contents %} {% if content.attrs.top %}
       <div class="swiper-slide">
         <div class="cards" style="width: 16.8rem">
           <div class="ratio ratio-1x1">
@@ -81,8 +81,7 @@
           </div>
         </div>
       </div>
-
-      {% endfor %}
+      {% endif %} {% endfor %}
     </div>
   </div>
   <div class="contact-container">
