@@ -33,8 +33,9 @@
               color: white;
               font-size: 25px;
               margin-left: 5px;
-              text-decoration: underline;
-              text-decoration-color: blue;
+              text-decoration: underline !important;
+              text-decoration-color: blue !important;
+              border-bottom: 3px solid blue !important;
             }
             &:hover{
               transition: transform 1s;
@@ -46,6 +47,9 @@
               .arrow-icon-img {
                 z-index: 10;
                 display: block;
+                text-decoration: underline !important;
+                text-decoration-color: blue !important;
+                border-bottom: 3px solid blue !important;
               }
             }
 
