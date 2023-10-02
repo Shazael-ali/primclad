@@ -8,12 +8,35 @@
         <h1 class="h1">Contact Us</h1>
         <div class="contact-field">
           <img src="public\images\Email-Icon.svg" />
-          <p class="">{{ content.attrs.email | nl2br }}</p>
+          <p class="">
+            <a
+              target="_blank"
+              class="text"
+              href="mailto:{{'social.email' | setting('#')}}"
+            >
+              {{'social.email' | setting('#')}}
+            </a>
+          </p>
         </div>
 
         <div class="contact-field">
           <img src="public\images\Phone-Icon.svg" />
-          <p>{{ content.attrs.phone | nl2br }}</p>
+          <p>
+            <a
+              target="_blank"
+              href="https://wa.me/{{'social.phone1' | setting('#')  | split(' ') | join('')}}"
+            >
+              {{'social.phone1' | setting('#')}}
+            </a>
+          </p>
+          <p>
+            <a
+              target="_blank"
+              href="https://wa.me/{{'social.phone2' | setting('#')  | split(' ') | join('')}}"
+            >
+              {{'social.phone2' | setting('#')}}
+            </a>
+          </p>
         </div>
         <div class="contact-field">
           <img src="public\images\Location-Icon.svg" />

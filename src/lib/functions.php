@@ -760,39 +760,39 @@ function sideMenu()
             'subtitles' => [
                 [
                     'label' => 'Overview',
-                    'url' => Url::toRoute(['/Contents/cms.contents.default.about.1#Overview'])
+                    'url' => Url::toRoute(['/about#overview'])
                 ],
                 [
                     'label' => 'Mission',
-                    'url' => Url::toRoute(['/Contents/cms.contents.default.about.1#mission'])
+                    'url' => Url::toRoute(['/about#mission'])
                 ],
                 [
                     'label' => 'Vision',
-                    'url' => Url::toRoute(['/Contents/cms.contents.default.about.1#vision'])
+                    'url' => Url::toRoute(['/about#vision'])
                 ],
                 [
                     'label' => 'Values',
-                    'url' => Url::toRoute(['/Contents/cms.contents.default.about.1#values'])
+                    'url' => Url::toRoute(['/about#values'])
                 ],
                 [
                     'label' => 'Factory',
-                    'url' => Url::toRoute(['/Contents/cms.contents.default.about.1#factory'])
+                    'url' => Url::toRoute(['/about#factory'])
                 ],
             ],
-            'url' =>  Url::toRoute(['/default/content', 'id' => 'cms.contents.default.about.1'])
+            'url' =>  Url::toRoute(['/about'])
         ],
         [
             'label' => 'Projects',
             'subtitles' => ['Overview', 'Mission', 'Vision', 'Values', 'Factory'],
-            'url' =>  Url::toRoute(['/default/contents?type=project'])
+            'url' =>  Url::toRoute(['/projects'])
         ],
         [
             'label' => 'News & Articles',
-            'url' =>  Url::toRoute(['/default/contents?type=news'])
+            'url' =>  Url::toRoute(['/news'])
         ],
         [
             'label' => 'Contact Us',
-            'url' =>  Url::toRoute(['/default/content', 'id' => 'cms.contents.default.contact'])
+            'url' =>  Url::toRoute(['/contact-us'])
         ],
 
     ];

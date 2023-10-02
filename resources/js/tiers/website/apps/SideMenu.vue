@@ -98,6 +98,7 @@ const handleLinkClick = () => {
 <style lang="scss">
 .nav-menu {
   text-align: center;
+  padding-left: 0px;
 }
 
 ul {

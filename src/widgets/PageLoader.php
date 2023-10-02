@@ -82,7 +82,8 @@ class PageLoader extends Widget
         flex-direction: column;
         gap: 50px;
         font: 1em/1.5 "Varela Round", sans-serif;
-        background-color: var(--bg);
+        /* background-color: var(--bg); */
+        background-color:white;
         font-size: calc(16px + (20 - 16) * (100vw - 320px) / (1280 - 320));
         z-index: 99999;
         transition: all .5s linear;

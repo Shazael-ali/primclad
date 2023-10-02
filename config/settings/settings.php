@@ -12,5 +12,8 @@ $social = $setting->category("social")->label("Social Media");
 $social->field("facebook")->label("Facebook")->icon("mdiFacebook")->defaultValue("#");
 $social->field("twitter")->label("Twitter")->icon("mdiTwitter")->defaultValue("#");
 $social->field("youtube")->label("Youtube")->icon("mdiYoutube")->defaultValue("#");
+$social->field("email")->label("Email")->icon("mdiEmail")->defaultValue("#");
+$social->field("phone1")->label("Phone1")->icon("mdiPhone")->defaultValue("#");
+$social->field("phone2")->label("Phone2")->icon("mdiPhone")->defaultValue("#");
 
 return $setting();

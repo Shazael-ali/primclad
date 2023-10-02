@@ -90,6 +90,10 @@
 .contact-field>p {
     font-size: 16px;
     font-weight: 500;
+    a{
+        text-decoration: none;
+        color: black;
+    }
 }
 
 @media screen and (max-width: 767px) {

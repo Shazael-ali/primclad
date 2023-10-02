@@ -2,6 +2,7 @@
 
 return [
     'POST test' => '/contact/test',
-    'GET articles' => '/content/articles'
+    'GET articles' => '/content/articles',
+    'GET categories' => '/category/categories'
 
 ];

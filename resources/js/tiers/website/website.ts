@@ -33,7 +33,7 @@ import "swiper/css/bundle";
     menu_colors(".menu a");
     menu_colors(".sub-cat a");
     swiper2();
-    scrollTo();
+    // scrollTo();
     closePopup();
     swiper3();
     factoryCarousel();
@@ -374,26 +374,32 @@ function factoryCarousel() {
   prevButton?.addEventListener("click", prevImage);
   nextButton?.addEventListener("click", nextImage);
 }
-function scrollTo() {
-  var headerWrapper = document.querySelector(".header-wrapper");
-  document.querySelectorAll(".scroll-to").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      const elementId = a.getAttribute("href").split("#")[1];
-      const element = document.getElementById(elementId);
-      if (element) {
-        e.preventDefault();
-        const elementRect = element.getBoundingClientRect();
-        const headerHeight = headerWrapper.offsetHeight;
-        if (Math.abs(elementRect.top - headerHeight) < 1) {
-          // If already at the section
-          window.scrollBy(0, -120);
-          setTimeout(() => {
-            window.scrollBy(0, 120);
-          }, 200);
-        } else {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    });
-  });
-}
+// function scrollTo() {
+//   var headerWrapper = document.querySelector(".header-wrapper");
+//   document.querySelectorAll(".scroll-to").forEach((a) => {
+//     a.addEventListener("click", (e) => {
+//       const elementId = a.getAttribute("href").split("#")[1];
+//       const element = document.getElementById(elementId);
+//       if (element) {
+//         // e.preventDefault();
+//         const elementRect = element.getBoundingClientRect();
+//         const headerHeight = headerWrapper.offsetHeight;
+//         console.log(headerHeight);
+//         if (Math.abs(elementRect.top - headerHeight) < 1) {
+//           // If already at the section
+//           // window.scrollBy(0, -120);
+//           setTimeout(() => {
+//             console.log("up");
+//             element.scrollBy(0, -120);
+//           }, 200);
+//         } else {
+//           setTimeout(() => {
+//             window.scrollBy(0, -120);
+//             console.log("scrolling");
+//           }, 2000);
+//           element.scrollIntoView({ behavior: "smooth" });
+//         }
+//       }
+//     });
+//   });
+// }

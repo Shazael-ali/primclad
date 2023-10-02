@@ -17,7 +17,7 @@ return [
     ],
     [
         "route" => "/default/content",
-        "pattern" => "About",
+        "pattern" => "about",
         "defaults" => [
             "id" => "cms.contents.default.about.1",
         ],
