@@ -8,5 +8,6 @@ $setting->col2()->field("image")->label("Image")->type("image")->prop("accept", 
 $setting->col2()->field("previousId")->label("PreviousId")->type("string");
 $setting->col2()->field("nextId")->label("NextId")->type("string");
 $setting->col2()->field("gallery")->label("Gallery")->type("gallery");
+$setting->col2()->field("top")->label("Display At Top")->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
 
 return $setting();
