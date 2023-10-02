@@ -3,6 +3,39 @@
         @media(max-width:767px){
           padding-top: 120px;
         }
+        .swiper-button-prev{
+          &::after{
+            color: red;
+            background-color: white;
+            padding: 35%;
+            margin: 5%;
+            font-size: 17px !important;
+            font-weight: bolder;
+          }
+          @media(max-width:767px){
+             display: none !important;
+        
+              }
+         
+          }
+      
+      
+      .swiper-button-next{
+          &::after{
+            color: red;
+            background-color: white;
+            padding: 35%;
+            margin: 5%;
+            font-size: 17px !important;
+            font-weight: bolder;
+          }
+          @media(max-width:767px){
+             display: none !important;
+        
+              }
+      
+      }
+      
     }
    .header-carousel{
     padding-top: 120px;
@@ -18,38 +51,6 @@
    }
   
    
-   .swiper-button-prev{
-    &::after{
-      color: red;
-      background-color: white;
-      padding: 35%;
-      margin: 5%;
-      font-size: 17px !important;
-      font-weight: bolder;
-    }
-    @media(max-width:767px){
-       display: none !important;
-  
-        }
-   
-    }
-
-
-.swiper-button-next{
-    &::after{
-      color: red;
-      background-color: white;
-      padding: 35%;
-      margin: 5%;
-      font-size: 17px !important;
-      font-weight: bolder;
-    }
-    @media(max-width:767px){
-       display: none !important;
-  
-        }
-
-}
 
   .articles_content {
     background-color: #f5f5f5;

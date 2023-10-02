@@ -1,46 +1,71 @@
-{{ 'section4-layout' | layoutClass }}
-
+{{ "section4-layout" | layoutClass }}
 
 {% content "cms.contents.default.home.head" %}
-	 <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
 <section class="">
-
-    <div class="row">
-
-        <div class="col-lg-8 b col-md-12 form-block first_block aos-init">
-            <h1><b>Have some questions?</b></h1>
-            <form>
-                <!-- Your form elements go here -->
-                <div class="form-group">
-                    <input placeholder="name" type="text" class="form-control" id="name" name="name" required>
-                </div>
-                <div class="form-group">
-                    <input placeholder="email" type="text" class="form-control" id="name" name="email" required>
-                </div>
-                <div class="form-group">
-                    <input placeholder="phone" type="text" class="form-control" id="name" name="phone" required>
-                </div>
-                <div style="height:130px;" class="form-group message">
-                    <input style="height: 120px;" placeholder="message" type="text" class="form-control" id="message" name="name" required>
-                </div>
-
-                <!-- Add more form fields as needed -->
-                <button style="margin-top:10px ;" type="submit"> submit</button>
-            </form>
+  <div class="row">
+    <div class="col-lg-8 b col-md-12 form-block first_block aos-init">
+      <h1><b>Have some questions?</b></h1>
+      <form>
+        <!-- Your form elements go here -->
+        <div class="form-group">
+          <input
+            placeholder="name"
+            type="text"
+            class="form-control"
+            id="name"
+            name="name"
+            required
+          />
         </div>
-        <div class="text-center col-lg-4 col-md-12  content-block second_block aos-animate">
-            <!-- Your content in the second block goes here -->
-            <h2 class='thin' class="mt-2 text-white">CONTACT INFORMATION</h2>
-            <img class="mt-2" src="storage/Icon-awesome-envelope.png">
-            <p class="text-white mt-2">info@primeclad.com</p>
-            <img class="mt-2" src="storage/Path-747.png">
-            <p class="text-white mt-2">+961 01 543 654
-                <br>+961 71 543 654
-            </p>
-            <img class="mt-2" src="storage/Icon-material-location-on.png">
-            <p class=" mt-2 text-white">Lebanon <br>Tripoli</p>
-
+        <div class="form-group">
+          <input
+            placeholder="email"
+            type="text"
+            class="form-control"
+            id="name"
+            name="email"
+            required
+          />
         </div>
+        <div class="form-group">
+          <input
+            placeholder="phone"
+            type="text"
+            class="form-control"
+            id="name"
+            name="phone"
+            required
+          />
+        </div>
+        <div style="height: 130px" class="form-group message">
+          <input
+            style="height: 120px"
+            placeholder="message"
+            type="text"
+            class="form-control"
+            id="message"
+            name="name"
+            required
+          />
+        </div>
+
+        <!-- Add more form fields as needed -->
+        <button style="margin-top: 10px" type="submit">submit</button>
+      </form>
     </div>
+    <div
+      class="text-center col-lg-4 col-md-12 content-block second_block aos-animate"
+    >
+      <!-- Your content in the second block goes here -->
+      <h2 class="thin" class="mt-2 text-white">CONTACT INFORMATION</h2>
+      <img class="mt-2" src="storage/Icon-awesome-envelope.png" alt="" />
+      <p class="text-white mt-2">info@primeclad.com</p>
+      <img class="mt-2" src="storage/Path-747.png" alt="" />
+      <p class="text-white mt-2">+961 01 543 654 <br />+961 71 543 654</p>
+      <img class="mt-2" src="storage/Icon-material-location-on.png" alt="" />
+      <p class="mt-2 text-white">Lebanon <br />Tripoli</p>
+    </div>
+  </div>
 </section>
 {% endcontent %}

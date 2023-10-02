@@ -20,7 +20,7 @@
       limit=100 category=get('cid') %} {% for content in contents %}
       <div class="card">
         <div class="front">
-          <img src="{{ content.attrs.image.url }}" />
+          <img src="{{ content.attrs.image.url }}" alt="" />
         </div>
 
         <div class="back">
@@ -35,7 +35,7 @@
       limit=100 %} {% for content in contents %}
       <div class="card">
         <div class="front">
-          <img src="{{ content.attrs.image.url }}" />
+          <img src="{{ content.attrs.image.url }}" alt="" />
         </div>
 
         <div class="back">

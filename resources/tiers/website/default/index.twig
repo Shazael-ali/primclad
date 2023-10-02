@@ -67,7 +67,11 @@
       <div class="swiper-slide">
         <div class="cards" style="width: 16.8rem">
           <div class="ratio ratio-1x1">
-            <img class="card-img-top" src="{{ content.attrs.image.url }}" />
+            <img
+              class="card-img-top"
+              src="{{ content.attrs.image.url }}"
+              alt=""
+            />
           </div>
           <div class="card-body overloy">
             <h5 class="card-title text-white text-center-left">
@@ -109,16 +113,16 @@
         <div class="first_part">
           <!-- Your content in the second block goes here -->
           <div class="contact-field">
-            <img src="public\images\envelope2.png" />
+            <img src="public\images\envelope2.png" alt="" />
             <p class="">{{ content.attrs.email | nl2br }}</p>
           </div>
 
           <div class="contact-field">
-            <img src="public\images\phone2.png" />
+            <img src="public\images\phone2.png" alt="" />
             <p>{{ content.attrs.phone | nl2br }}</p>
           </div>
           <div class="contact-field">
-            <img src="public\images\location.png" />
+            <img src="public\images\location.png" alt="" />
             <p>{{ content.attrs.location | nl2br }}</p>
           </div>
         </div>
