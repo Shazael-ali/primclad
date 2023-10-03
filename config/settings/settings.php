@@ -10,7 +10,7 @@ $general->field("year")->type("string")->label("Year")->defaultValue("1987")->at
 
 $social = $setting->category("social")->label("Social Media");
 $social->field("facebook")->label("Facebook")->icon("mdiFacebook")->defaultValue("#");
-$social->field("twitter")->label("Twitter")->icon("mdiTwitter")->defaultValue("#");
+$social->field("instagram")->label("Instagram")->icon("mdiInstagram")->defaultValue("#");
 $social->field("youtube")->label("Youtube")->icon("mdiYoutube")->defaultValue("#");
 $social->field("email")->label("Email")->icon("mdiEmail")->defaultValue("#");
 $social->field("phone1")->label("Phone1")->icon("mdiPhone")->defaultValue("#");
