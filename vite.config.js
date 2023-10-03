@@ -98,20 +98,21 @@ export default defineConfig(async (args) => {
           quietDeps: true,
           sourceMap: true,
           sourceMapIncludeSources: true,
-        }
+        },
       },
     },
     plugins: [
       jawdatPlugin({
         rootPath: __dirname,
         tier,
+        mode: directoryName,
         env,
       }),
       vue({
         template: {
           compilerOptions: {
-            isCustomElement: (tag) => tag.startsWith('web-')
-          }
+            isCustomElement: (tag) => tag.startsWith("web-"),
+          },
         },
         script: {
           propsDestructure: true,
