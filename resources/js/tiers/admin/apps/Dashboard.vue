@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { api } from "@/lib/api";
-import { metadata } from "@/lib/metadata";
 import { isDark } from "@/modules/theme";
 import { ref } from "vue";
 
@@ -32,7 +31,6 @@ fetchNumbers();
       </template>
     </div>
   </div>
-  <pre>{{ metadata() }}</pre>
 </template>
 <style scoped lang="scss">
 @import "@scss/bootstrap";
