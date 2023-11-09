@@ -11,20 +11,59 @@
         justify-content: center;
     }
 
-
+    .top-title{
+        font-size: 20px;
+        font-weight: 700;
+        color: #BABCC0;
+        padding-top: 70px;
+        padding-bottom: 40px;
+        span{
+            color: $primary;
+        }
+        a{
+            text-decoration: none;
+            &:visited{
+                color: #BABCC0;
+            }
+        }
+    }
 
     .top {
         display: flex;
-        justify-content: space-around;
+        // justify-content: space-around;
     }
 
+   .content{
+    padding-left: 3%;
+    .description{
+        font-size: 2rem;
+        font-family: 'nalieta';
+        padding-bottom: 20px;
+
+    }
+    .year,.bua,.projectValue,.location{
+        padding-bottom: 20px;
+        font-family: 'nalieta';
+        font-size: 2rem;
+        span{
+            color: $primary;
+        }
+    }
+    .year{
+        .year-num{
+            color: black;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    }}
     .top-tit {
         font-size: 3rem;
         font-weight: 300;
         font-family: sans-serif;
         color: #1077AC;
         text-transform: uppercase;
+        padding-left: 0px;
+        padding-bottom: 20px;
     }
+   }
 
     .gallery-tit {
         font-size: 2.5rem;
@@ -37,7 +76,7 @@
     }
 
     .top-img {
-        padding: 0% 5%;
+        // padding: 0% 5%;
         width: 50%;
     }
 

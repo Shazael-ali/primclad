@@ -81,9 +81,6 @@ define(['./workbox-4b7c5883'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
-    "url": "images/baby.jpg",
-    "revision": "c04f00a4b77ab72ed25c1b766e028e05"
-  }, {
     "url": "images/Component-5.svg",
     "revision": "38ec7c800e3bd19c0d9e096b7f3e44e4"
   }, {
