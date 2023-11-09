@@ -14,40 +14,52 @@
         {% endcategories %}
       </ul>
     </div>
-    <div class="cards-container container">
-      {% set selected_category = 0 %} {% set selected_category = get('cid')%} {#
-      {{ sql }} #} {% if selected_category > 0 %} {% contents type='project'
-      limit=100 category=get('cid') %} {% for content in contents %}
-      <div class="card">
-        <div class="front">
-          <img src="{{ content.attrs.image.url }}" alt="" />
-        </div>
-
-        <div class="back">
-          <div class="project_name">
-            {{ content.local.title }}
-          </div>
-          {{ "MoreDetails" | link('/default/content',{id: content.id}) }}
-        </div>
+    <div class="card-cont container">
+      {% set selected_category = get('cid')%} {% if selected_category == "" %}
+      <div class="title-projects">Projects / <span> All</span></div>
+      {% else %} {% categories type="project" sort="-position,local.title"
+      limit="20" %} {% for item in categories %} {% if item.id ==
+      selected_category %}
+      <div class="title-projects">
+        projects / <span> {{ item.local.title }}</span>
       </div>
-
-      {% endfor %} {% endcontents %} {% else %} {% contents type='project'
-      limit=100 %} {% for content in contents %}
-      <div class="card">
-        <div class="front">
-          <img src="{{ content.attrs.image.url }}" alt="" />
-        </div>
-
-        <div class="back">
-          <div class="project_name">
-            {{ content.local.title }}
+      {% endif %} {% endfor %} {% endcategories %} {% endif %}
+      <div class="cards-container">
+        {% set selected_category = 0 %} {% set selected_category = get('cid')%}
+        {#
+        {{ sql }} #} {% if selected_category > 0 %} {% contents type='project'
+        limit=100 category=get('cid') %} {% for content in contents %}
+        <div class="card">
+          <div class="front">
+            <img src="{{ content.attrs.image.url }}" alt="" />
           </div>
-          {{ "MoreDetails" | link('/default/content',{id: content.id}) }}
-        </div>
-      </div>
 
-      {% endfor %} {% endcontents %} {#
-      {{ 'website/contact-form' | vue({content: content})}} #} {% endif %}
+          <div class="back">
+            <div class="project_name">
+              {{ content.local.title }}
+            </div>
+            {{ "MoreDetails" | link('/default/content',{id: content.id}) }}
+          </div>
+        </div>
+
+        {% endfor %} {% endcontents %} {% else %} {% contents type='project'
+        limit=100 %} {% for content in contents %}
+        <div class="card">
+          <div class="front">
+            <img src="{{ content.attrs.image.url }}" alt="" />
+          </div>
+
+          <div class="back">
+            <div class="project_name">
+              {{ content.local.title }}
+            </div>
+            {{ "MoreDetails" | link('/default/content',{id: content.id}) }}
+          </div>
+        </div>
+
+        {% endfor %} {% endcontents %} {#
+        {{ 'website/contact-form' | vue({content: content})}} #} {% endif %}
+      </div>
     </div>
   </div>
 </section>

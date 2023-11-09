@@ -4,20 +4,36 @@
     flex-flow: column;
     padding-top: 50px;
 }
-
-.cards-container {
-    display: flex;
-    padding: 5%;
-    flex-wrap: wrap;
-    // justify-content: space-between;
-    gap: 7%;
-    margin: 0 auto;
-    height: 100%;
+// {% set selected_category = get('cid')%} {% if selected_category != "" %}
+// <h1>projects / All</h1>
+// {% else %} {% categories type="project" sort="-position,local.title"
+// limit="20" %} {% for item in categories %} {% if item.id ==
+// selected_category %}
+// <h1>projects / {{ item.local.title }}</h1>
+// {% endif %} {% endfor %} {% endcategories %} {% endif %}
+.card-cont{
     width: 80%;
-
-    @media (max-width:767px){
-        padding: 0px;
-        width: 100%;
+    .title-projects{
+        padding-top: 120px;
+        color: #BABCC0;
+        font-size: 20px;
+        padding-bottom: 20px;
+        span{
+            color: $primary;
+        }
+    }
+    .cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        // justify-content: space-between;
+        gap: 7%;
+        margin: 0 auto;
+        height: 100%;
+    
+        @media (max-width:767px){
+            padding: 0px;
+            width: 100%;
+        }
     }
 }
 
