@@ -1,0 +1,66 @@
+ <div class="container">
+    <div class="row-10 categories-container">
+      {% contents type="products" %} {% set d = true %} {% for content in
+      contents %} {% if loop.index is divisible by(5) %} {% set d = not d %} {%
+      endif %} {% if d %} {% if loop.index is odd %}
+      <div class="col-md-2">
+        {% else %}
+        <div class="col-md-2" style="transform: translateY(-10%)">
+          {% endif %}
+          <div class="product-card">
+            <div class="image">
+              <img src="{{ content.attrs.image.url }}" alt="" />
+            </div>
+            <div class="name">
+              <p>{{ content.local.title }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %} {% endcontents %}
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <div class="container">
+    <div class="row-10 categories-container">
+      {% contents type="products" %} {% set d = 1 %} {% for content in contents
+      %} {% if loop.index is divisible by(5) %} {% d = d + 1 %} {% endif %}{% if
+      d is odd %}
+
+      <div class="col-md-2">
+        <div class="product-card">
+          <div class="image">
+            <img src="{{ content.attrs.image.url }}" alt="" />
+          </div>
+          <div class="name">
+            <p>{{ content.local.title }}</p>
+          </div>
+        </div>
+      </div>
+      {% else %}
+
+      <div class="col-md-2" style="transform: translateY(-10%)">
+        <div class="product-card">
+          <div class="image">
+            <img src="{{ content.attrs.image.url }}" alt="" />
+          </div>
+          <div class="name">
+            <p>{{ content.local.title }}</p>
+          </div>
+        </div>
+      </div>
+      {} {% endif %} {% endfor %} {% endcontents %}
+    </div>
+  </div>
