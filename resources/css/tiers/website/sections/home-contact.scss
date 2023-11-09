@@ -3,6 +3,7 @@
 
     .contact-section{
         display: flex;
+        padding: 3% 0%;
         background-color: #1077AC;
         @media (max-width:767px){
             flex-flow: column;

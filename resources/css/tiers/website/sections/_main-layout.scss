@@ -250,7 +250,7 @@
             display: block;
             background: $logo;
             background-size: 100px 75px;
-            min-height: $minHeight;
+            min-height: 70px;
             text-decoration: none;
         }
 
@@ -264,8 +264,13 @@
         }
 
         .left1 {
-            gap: 3%;
             margin-top: 3%; 
+            a{
+                padding-right: 7px;
+                @media (max-width: 750px) {
+                  padding-right: 0px;
+            }  
+            }
             @media (max-width: 750px) {
                     display: flex;
                     flex-flow: column;

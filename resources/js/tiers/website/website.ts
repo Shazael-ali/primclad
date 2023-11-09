@@ -116,7 +116,7 @@ function menu_colors(link) {
   };
 
   const inactiveLinkStyle = {
-    color: "gray", // Change this to your desired inactive link color
+    color: "#BABCC0",
   };
 
   // Loop through each link with a submenu
