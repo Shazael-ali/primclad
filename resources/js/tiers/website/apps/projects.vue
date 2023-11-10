@@ -20,7 +20,6 @@ const loadProjects = (cid = "") => {
     )
     .then((response: any) => {
       const data = response.data;
-      console.log(data);
       $(".project-item").fadeOut(200, function () {
         projects.value = data;
         // categoriesExcerpt.value = data[0]?.categories.at(0).local.excerpt;
@@ -46,6 +45,7 @@ const init = () => {
       if (currentlyActive) {
         currentlyActive.classList.remove("active");
       }
+
       item.classList.add("active");
       const cid = item.dataset.cid;
       Cid.value = cid;
@@ -64,8 +64,6 @@ const init = () => {
   if (window.location.pathname === "/projects" && urlCid === null) {
     const coursesLink = document.querySelector(".category-link");
     if (coursesLink) {
-      coursesLink.classList.add("active");
-      const firstCid = coursesLink.dataset.cid;
       loadProjects(); // Load projects for the first cid found
     }
   }
@@ -109,7 +107,7 @@ onMounted(() => {
     <section class="project-item">
       <div class="row">
         <div class="col-md-6" v-for="content in projects" :key="content.id">
-          <div class="card">
+          <div class="project-card">
             <div class="front">
               <img :src="content.attrs.image.url" alt="" />
             </div>

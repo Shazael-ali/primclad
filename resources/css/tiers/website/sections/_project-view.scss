@@ -17,6 +17,9 @@
         color: #BABCC0;
         padding-top: 70px;
         padding-bottom: 40px;
+        @media(max-width:767px){
+            font-size: 14px;
+        }
         span{
             color: $primary;
         }

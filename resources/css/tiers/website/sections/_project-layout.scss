@@ -1,8 +1,8 @@
 .side-bar {
-    width: 20%;
+    width: auto;
     display: flex;
     flex-flow: column;
-    padding-top: 12%;
+    padding-top: 10%;
 }
 // {% set selected_category = get('cid')%} {% if selected_category != "" %}
 // <h1>projects / All</h1>
@@ -12,12 +12,15 @@
 // <h1>projects / {{ item.local.title }}</h1>
 // {% endif %} {% endfor %} {% endcategories %} {% endif %}
 .card-cont{
-    width: 80%;
+    width: 85%;
     .title-projects{
         padding-top: 80px;
         color: #BABCC0;
         font-size: 20px;
         padding-bottom: 20px;
+        @media(max-width:767px){
+            padding-top: 0px;
+        }
         a{
             text-decoration: none;
             &:visited{
@@ -44,14 +47,14 @@
     }
 }
 
-.card {
+.project-card {
     position: relative;
     margin: 5px;
     padding: 20px;
     // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     background-color: #f9f9f9;
     // transition: transform 0.5s;
-    height: 300px;
+    height: 275px;
     width: 80%;
     transition: transform 0.5s ease;
     margin-bottom: 50px;
@@ -61,10 +64,10 @@
     }
 }
 
-.card img {
-    height: 100%;
+.project-card img {
+    height: 101%;
     /* Set image height */
-    width: 100%;
+    width: 101%;
     /* Make image width 100% of the container */
     object-fit: cover;
     /* Ensure the image scales properly */
@@ -72,12 +75,12 @@
     /* Optional: Add rounded corners */
 }
 
-.card:hover {
+.project-card:hover {
     transform: rotateY(180deg);
 
 }
 
-.card:hover .front {
+.project-card:hover .front {
     display: none;
 
 }
@@ -86,10 +89,11 @@
 .back {
     position: absolute;
     top: -1px;
-    left:  -1px;
-    right:  -1px;
-    bottom:  -2px;
+    left:   -3px;
+    right:   -2px;
+    bottom:  -1px;
     display: flex;
+    
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -103,7 +107,7 @@
 
 .back {
     transform: rotateY(180deg);
-    backface-visibility: visible;
+    // backface-visibility: visible;
     color: #1077AC;
     border: 2px solid #1077AC
 }
@@ -118,10 +122,21 @@
     display: flex;
     margin-top: 70px;
 
+   li{
+     font-size: 20px;
+     padding: 3px;
+   }
 
+    .active{
+        color: $primary;
+    }
 
     @media (max-width:767px){
         margin-top: 120px;
+    }
+     @media(max-width:889px){
+
+        flex-flow: column;
     }
 }
 
@@ -177,14 +192,11 @@ li{
 
 /* Media Query for small screens */
 @media screen and (max-width: 600px) {
-    .card {
+    .project-card {
         width: 100%;
     }
 
-    .projects {
-
-        flex-flow: column;
-    }
+    
 
     .li {
         display: inline;
