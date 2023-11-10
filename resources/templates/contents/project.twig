@@ -1,6 +1,3 @@
-{# <button class="carousel-next" style="color: red">&gt;</button>
-
-<button class="carousel-prev" style="z-index: 2; color: red">&lt;</button> #}
 <section style="margin-top: 60px">
   <div class="projects">
     <div class="side-bar">
@@ -8,60 +5,19 @@
         {% categories type="project" sort="-position,local.title" limit="20" %}
         {% for item in categories %}
         <li class="li">
-          {{ item.local.title | link('/default/contents', { type: item.type, cid: item.id }) }}
-          {% endfor %}
+          <a
+            href="javascript:void(0)"
+            class="category-link"
+            data-cid="{{ item.id }}"
+          >
+            {{ item.local.title }}
+          </a>
         </li>
-        {% endcategories %}
+        {% endfor %} {% endcategories %}
       </ul>
     </div>
     <div class="card-cont container">
-      {% set selected_category = get('cid')%} {% if selected_category == "" %}
-      <div class="title-projects">
-        <a href="/projects">Projects</a> / <span> All</span>
-      </div>
-      {% else %} {% categories type="project" sort="-position,local.title"
-      limit="20" %} {% for item in categories %} {% if item.id ==
-      selected_category %}
-      <div class="title-projects">
-        <a href="/projects">Projects /</a> <span> {{ item.local.title }}</span>
-      </div>
-      {% endif %} {% endfor %} {% endcategories %} {% endif %}
-      <div class="cards-container">
-        {% set selected_category = 0 %} {% set selected_category = get('cid')%}
-        {#
-        {{ sql }} #} {% if selected_category > 0 %} {% contents type='project'
-        limit=100 category=get('cid') %} {% for content in contents %}
-        <div class="card">
-          <div class="front">
-            <img src="{{ content.attrs.image.url }}" alt="" />
-          </div>
-
-          <div class="back">
-            <div class="project_name">
-              {{ content.local.title }}
-            </div>
-            {{ "MoreDetails" | link('/default/content',{id: content.id}) }}
-          </div>
-        </div>
-
-        {% endfor %} {% endcontents %} {% else %} {% contents type='project'
-        limit=100 %} {% for content in contents %}
-        <div class="card">
-          <div class="front">
-            <img src="{{ content.attrs.image.url }}" alt="" />
-          </div>
-
-          <div class="back">
-            <div class="project_name">
-              {{ content.local.title }}
-            </div>
-            {{ "MoreDetails" | link('/default/content',{id: content.id}) }}
-          </div>
-        </div>
-
-        {% endfor %} {% endcontents %} {#
-        {{ 'website/contact-form' | vue({content: content})}} #} {% endif %}
-      </div>
+      {{ "website/projects" | vue }}
     </div>
   </div>
 </section>

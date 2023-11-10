@@ -50,15 +50,15 @@ loadBlogCards(currentPage);
 <template>
   <div class="articles container">
     <div class="articles_content">
-      <div class="arti_con_1">
-        <div class="form1">
+      <div class="row">
+        <div class="form1 col-md-7">
           <img class="img1" :src="cards[0]?.attrs.imageV.url" alt="" />
           <div class="contente">
             <h2>{{ cards[0]?.local.title }}</h2>
             <p>{{ cards[0]?.local.excerpt }}</p>
           </div>
         </div>
-        <div v-if="cards[1]" class="form2">
+        <div v-if="cards[1]" class="form2 col-md-5">
           <img class="img2" :src="cards[1]?.attrs.imageV.url" alt="" />
           <div class="contente">
             <h2>{{ cards[1]?.local.title }}</h2>
@@ -66,15 +66,15 @@ loadBlogCards(currentPage);
           </div>
         </div>
       </div>
-      <div class="arti_con_1" style="flex-direction: row-reverse">
-        <div v-if="cards[3]" class="form1">
+      <div class="row" style="flex-direction: row-reverse">
+        <div v-if="cards[3]" class="form1 col-md-7">
           <img class="img1" :src="cards[3]?.attrs.imageV.url" alt="" />
           <div class="contente">
             <h2>{{ cards[3]?.local.title }}</h2>
             <p>{{ cards[3]?.local.excerpt }}</p>
           </div>
         </div>
-        <div v-if="cards[2]" class="form2">
+        <div v-if="cards[2]" class="form2 col-md-5">
           <img class="img2" :src="cards[1]?.attrs.imageV.url" alt="" />
           <div class="contente">
             <h2>{{ cards[2]?.local.title }}</h2>

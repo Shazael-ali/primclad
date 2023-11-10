@@ -87,7 +87,6 @@
       </div>
       {% endif %} {% endfor %}
     </div>
-    
   </div>
   <div class="contact-container">
     <div class="contact-section container">
@@ -115,16 +114,46 @@
           <!-- Your content in the second block goes here -->
           <div class="contact-field">
             <img src="public\images\envelope2.png" alt="" />
-            <p class="">{{ content.attrs.email | nl2br }}</p>
+            <p class="">
+              <a
+                target="_blank"
+                class="text"
+                href="mailto:{{'social.email' | setting('#')}}"
+              >
+                {{'social.email' | setting('#')}}
+              </a>
+            </p>
           </div>
 
           <div class="contact-field">
             <img src="public\images\phone2.png" alt="" />
-            <p>{{ content.attrs.phone | nl2br }}</p>
+            <p>
+              <a
+                target="_blank"
+                href="https://wa.me/{{'social.phone1' | setting('#')  | split(' ') | join('')}}"
+              >
+                {{'social.phone1' | setting('#')}}
+              </a>
+            </p>
+            <p>
+              <a
+                target="_blank"
+                href="https://wa.me/{{'social.phone2' | setting('#')  | split(' ') | join('')}}"
+              >
+                {{'social.phone2' | setting('#')}}
+              </a>
+            </p>
           </div>
           <div class="contact-field">
             <img src="public\images\location.png" alt="" />
-            <p>{{ content.attrs.location | nl2br }}</p>
+            <p>
+              <a
+                href="{{'location.location-link' | setting('#')}}"
+                target="_blank"
+              >
+                {{ content.attrs.location | nl2br }}
+              </a>
+            </p>
           </div>
         </div>
         {% endcontent %}
