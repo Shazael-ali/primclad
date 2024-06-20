@@ -1,10 +1,10 @@
 /**
  * Content.vue Startup File
  *
- * @project primeclad
+ * @project Prime Clad
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Thursday, September 14, 2023 at 11:52 AM GMT+3
+ * @since Wednesday, June 19, 2024 at 08:11 AM GMT+3
  *
  */
 

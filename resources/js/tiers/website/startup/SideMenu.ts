@@ -1,10 +1,10 @@
 /**
  * SideMenu.vue Startup File
  *
- * @project primeclad
+ * @project Prime Clad
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Monday, September 18, 2023 at 08:49 AM GMT+3
+ * @since Wednesday, June 19, 2024 at 08:11 AM GMT+3
  *
  */
 

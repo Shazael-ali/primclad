@@ -1,4 +1,4 @@
-var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var h=(r,e,t)=>(p(r,e,"read from private field"),t?t.call(r):e.get(r)),g=(r,e,t)=>{if(e.has(r))throw TypeError("Cannot add the same private member more than once");e instanceof WeakSet?e.add(r):e.set(r,t)},_=(r,e,t,a)=>(p(r,e,"write to private field"),a?a.call(r,t):e.set(r,t),t);import{u as j}from"./m78c574d5c3843a3d.js";import{b as O,i as k,n as m}from"./Button.js";import{c as x,d as S}from"./m6cd080c8112b9076.js";import{d as w,c as T,p as M,a as z,f as P,v as V}from"./mc55b2a42316522d6.js";import{r as B,u as $}from"./m6bdda40d8bd2cf5a.js";var c;class i{constructor(e){g(this,c,void 0);this.block=e,_(this,c,O("block"))}get id(){return`${h(this,c)}-${this.block.id}`}get classes(){return[]}}c=new WeakMap;class E extends i{render(){const{text:e,level:t,alignment:a}=this.block.data;return`
+var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var h=(r,e,t)=>(p(r,e,"read from private field"),t?t.call(r):e.get(r)),g=(r,e,t)=>{if(e.has(r))throw TypeError("Cannot add the same private member more than once");e instanceof WeakSet?e.add(r):e.set(r,t)},_=(r,e,t,a)=>(p(r,e,"write to private field"),a?a.call(r,t):e.set(r,t),t);import{u as j}from"./m502f33b25d7248f3.js";import{b as k,i as O,n as m}from"./Button.js";import{c as x,d as S}from"./m4b0a411a2715d124.js";import{d as w,c as T,o as M,k as z,p as P,v as V}from"./m597d4b2d54932809.js";import{r as B,u as $}from"./m05d145dba0ac72e9.js";var c;class i{constructor(e){g(this,c,void 0);this.block=e,_(this,c,k("block"))}get id(){return`${h(this,c)}-${this.block.id}`}get classes(){return[]}}c=new WeakMap;class E extends i{render(){const{text:e,level:t,alignment:a}=this.block.data;return`
             <h${t} style="text-align: ${a};">${e}</h${t}>
         `}}const q=Object.freeze(Object.defineProperty({__proto__:null,default:E},Symbol.toStringTag,{value:"Module"}));class C extends i{render(){const{text:e,alignment:t}=this.block.data;return`
             <p style="text-align: ${t};">${e}</p>
@@ -40,7 +40,7 @@ var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var h=(r,e,t)=>(p(r,e
             </${r}>
         `}const X=Object.freeze(Object.defineProperty({__proto__:null,default:W},Symbol.toStringTag,{value:"Module"}));class Y extends i{render(){const{items:e,style:t}=this.block.data,a=t==="ordered"?"ol":"ul";return`
             <${a}>
-                ${e.map(({text:l,checked:s})=>`<li class="${s?"checked":""}">${k({path:s?x:S})}&nbsp;${l}</li>`).join("")}
+                ${e.map(({text:l,checked:s})=>`<li class="${s?"checked":""}">${O({path:s?x:S})}&nbsp;${l}</li>`).join("")}
             </${a}>
         `}}const Z=Object.freeze(Object.defineProperty({__proto__:null,default:Y},Symbol.toStringTag,{value:"Module"}));class ee extends i{render(){const{type:e,message:t}=this.block.data;return`
             <div class="alert alert-${e}">${t}</div>
