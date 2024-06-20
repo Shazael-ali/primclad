@@ -1,4 +1,88 @@
 .project-view {
+    
+    margin-bottom: 4vw;
+    .row-top{
+        min-height: 31vw !important;
+    }
+    .slidy-up{
+        padding-bottom:10px ; 
+        padding-top:10px ; 
+      }
+      .slidy{
+        background-position: center !important;
+        background-size: cover !important;
+        background-repeat:no-repeat !important; 
+        border-radius: 28px;
+      }
+      .thumby-wrapper{
+        width: fit-content !important;
+        margin: auto;
+      }
+.thumby{
+    
+     margin-right:0.5vw !important ;
+     background-color: #1077ac;
+width: 10.5vw !important;
+padding: 6px;
+border-radius: 28px;
+}
+.thumby button{
+    
+        border: 23px !important;
+width: 100%;
+background-position: center;
+background-size: cover;
+border-radius: 28px;
+}
+.swiper-container {
+    width: 87%;
+    height: 300px;
+    margin:  auto;
+    overflow:hidden; 
+    padding-top: 0px !important;
+}
+
+.swiper-slide-container {
+
+text-align: center;
+font-size: 18px;
+background: #fff;
+height:100%;
+max-width: 600px;
+margin:auto;
+    /* Center slide text vertically */
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+}
+
+.gallery-top {
+    height: 80%;
+    width: 100%;
+    overflow: hidden;
+}
+.gallery-thumbs {
+    height: 26%;
+    box-sizing: border-box;
+    padding: 10px 0;
+}
+.gallery-thumbs .swiper-slide {
+    width: 20%;
+    height: 100%;
+    opacity: 1;
+}
+.gallery-thumbs .swiper-slide-active {
+    opacity: 1;
+}
 
     margin-top: 120px;
 
@@ -9,13 +93,19 @@
         display: flex;
         flex-flow: column;
         justify-content: center;
+        .top{
+            min-height: 31vw !important;
+        }
+    }
+    .prjts-slider-inner{
+        height: 34vw;
     }
 
     .top-title{
         font-size: 20px;
         font-weight: 700;
         color: #BABCC0;
-        padding-top: 70px;
+        padding-top: 1vw;
         padding-bottom: 40px;
         @media(max-width:767px){
             font-size: 14px;
@@ -40,31 +130,37 @@
     padding-left: 3%;
     .description{
         font-size: 2rem;
-        font-family: 'nalieta';
+        font-family: "PT Sans", sans-serif;
+        font-weight: 400;
+        font-style: normal;
         padding-bottom: 20px;
 
     }
     .year,.bua,.projectValue,.location{
         padding-bottom: 20px;
-        font-family: 'nalieta';
-        font-size: 2rem;
+        font-family: "PT Sans", sans-serif;
+        font-size: 1.5rem;
         span{
+            font-size: 2rem;
             color: $primary;
         }
     }
     .year{
         .year-num{
             color: black;
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     }}
     .top-tit {
-        font-size: 3rem;
-        font-weight: 300;
-        font-family: sans-serif;
-        color: #1077AC;
+        font-size: clamp(1rem, 3.5vw, 3rem);
+        color: #1077ac;
         text-transform: uppercase;
-        padding-left: 0px;
+        padding-left: 0;
         padding-bottom: 20px;
+        font-family: Oswald, sans-serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        letter-spacing: 5px;
+        font-weight: 500;
     }
    }
 
@@ -79,8 +175,11 @@
     }
 
     .top-img {
-        // padding: 0% 5%;
-        width: 50%;
+        width: 35vw;
+        height: 30.5vw;
+        border-radius: 25px;
+        margin: auto;
+        display: block;
     }
 
     .gallery {
@@ -103,18 +202,36 @@
     .buttons {
         display: flex;
         justify-content: space-around;
-        margin-top: 3%;
+        margin-top: 12vw;
+    }
+    .button-row{
+        height: 2vw;
+    }
+    .prev-btn{
+        height: 5vw;
+        border: 1px solid #1077AC;
+        border-radius: 50%;
+        width: 5.5vw;
+        margin-left: 1vw;
+        padding-right: 2vw;
+        margin-bottom: 1vw;
+        padding-left: 0px;
     }
 
-    .buttons>a {
-        border: 1px solid #1077AC;
-        padding: 1rem 2rem;
+    .prev-btn  a {
+        padding-left: 1.4vw;
+        padding-top: 1vw;
         font-size: 1.4rem;
-        color: #1077AC;
+        color: #1077ac;
         text-decoration: none;
         display: flex;
         align-items: center;
         cursor: pointer;
+        border-radius: 110px;
+        margin-bottom: 1vw;
+        width: 5.5vw;
+        background: red;
+        height: 5vw;    
     }
 
     /* Popup styles */

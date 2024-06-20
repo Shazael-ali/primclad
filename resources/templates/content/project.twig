@@ -1,4 +1,15 @@
+<link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
 <div class="project-view">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 	{%  content get('id') %}
 	<div class="top-title container">
 	 <a href="/projects">Projects</a>	 /          <a href="/projects?cid={{content.categories | map(cat => cat.id) | join(', ') }}">
@@ -6,12 +17,80 @@
 
 	</div>
 	<div class="detail container">
-		<div class="top ">
-
-			<img class="top-img" src="{{content.attrs.image.url}}" alt="Project Image">
-
-
-			<div class="content">
+		<div class=" row top ">
+          <div class="col-6 details-image">
+		   <div class="swiper-container gallery-top">
+			<div class="swiper-wrapper">
+			{% for image in content.attrs.gallery %}
+					<div class="swiper-slide slidy-up">
+					    <div class="swiper-slide-container slidy " style='background-image: url("{{image.url}}");'> 
+						</div>
+					</div>
+			{% endfor %}
+                    {# <div class="swiper-slide slidy-up">
+					    <div class="swiper-slide-container slidy" style='background-image: url("{{ 'images/2.jpg' | alias }}");'> </div></div>
+                    <div class="swiper-slide slidy-up"><div class="swiper-slide-container slidy" style='background-image: url("{{ 'images/3.jpg' | alias }}");'> </div></div> #}
+			</div>
+           </div>
+           <div class="swiper-container gallery-thumbs">
+			<div class="swiper-wrapper thumby-wrapper">
+			{% for image in content.attrs.gallery %}
+					<div class="swiper-slide thumby ">
+					    <button class="swiper-slide-container" style='background-image: url("{{image.url}}");'> 
+						</button>
+					</div>
+			{% endfor %}
+                    {# <div class="swiper-slide thumby">
+					    <button class="swiper-slide-container" style='background-image: url("{{ 'images/2.jpg' | alias }}");'> 
+						</button>
+					</div>
+                    <div class="swiper-slide thumby">
+					    <button class="swiper-slide-container" style='background-image: url("{{ 'images/3.jpg' | alias }}");'> 
+						</button>
+					</div> #}
+			</div>
+	       </div>
+		  </div>
+	      <script>
+	 	   	   var galleryTop = new Swiper('.gallery-top', {
+    	      spaceBetween: 10,
+		     slidesPerView: 1,
+		     autoplay: {
+                  delay: 4300, 
+                 disableOnInteraction: false, 
+            }, 
+		      effect: 'fade',
+ 	     	     fadeEffect: {
+ 	     	    crossFade: true, 
+ 	   	    },
+			
+ 	        navigation: {
+   	        nextEl: '.swiper-button-next',
+     	      prevEl: '.swiper-button-prev',
+     	    },
+	 		loop: true,
+			loopedSlides: 4
+   		       });
+   		       var galleryThumbs = new Swiper('.gallery-thumbs', {
+				
+   	         spaceBetween: 10,
+   	          centeredSlides: true,
+   	            slidesPerView: 3,
+		         initialSlide: 1,
+    	     touchRatio: 0.2,
+    	     slideToClickedSlide: true,
+		   		loop: false,
+		   		   	loopedSlides: 4
+  		        });
+   	   	     galleryThumbs.controller.control = galleryTop;
+		  
+		    //lezm 2e3mlo 2eno ma y2dr ymshi slide b2ido mn 3end slidy msh thumby 
+		  </script>  
+		{# autoplay: {
+                  delay: 4400, 
+                 disableOnInteraction: false, 
+            },     #}
+		<div class="col-5 content">
 				<h1 class="top-tit container">{{content.local.title}}</h1>
 				<p class="description" > {{content.local.excerpt}}  </p>
 			{% if content.attrs.location %}
@@ -21,7 +100,7 @@
 			{% endif %}
 			{% if content.attrs.year %}
 			<div class="year">
-             <span>Year :  </span>  <span class="year-num">{{content.attrs.year}}</span>
+             <span>Year :  </span>   {{content.attrs.year}}
 			</div>
 			{% endif %}
 			{% if content.attrs.bua %}
@@ -35,28 +114,31 @@
 			</div>
 			{% endif %}
 
-			</div>
 		</div>
-		<div>
-			<h1 class="gallery-tit">Project Gallery</h1>
+		<div class="buttons col-1">
+		     <div class='row button-row'>
+			   <div class='prev-btn col-12' style='background-image'>
+				{% if content.attrs.previousId %}
+					{{ "" | link('/default/content',{id:(content.attrs.previousId)}) }}
+				{% endif %}
+			   </div>
+			   <div class='prev-btn col-12'>
+				{% if content.attrs.nextId %}
+					{{ "" | link('/default/content',{id:(content.attrs.nextId)}) }}
+				{% endif %}
+			   </div> 
+			 </div> 
+		</div>
+		</div>
+			{# <h1 class="gallery-tit">Project Gallery</h1>
 
 			<div class="gallery">
 				{% for image in content.attrs.gallery %}
 					<img src='{{image.url}}' class="image" alt='Project Image'>
 				{% endfor %}
-			</div>
+			</div> #}
 
-			<div class="buttons">
-				{% if content.attrs.previousId %}
-					{{ "< Previous Project " | link('/default/content',{id:(content.attrs.previousId)}) }}
-				{% endif %}
-
-				{% if content.attrs.nextId %}
-					{{ "Next Project ></Previous>" | link('/default/content',{id:(content.attrs.nextId)}) }}
-				{% endif %}
-
-			</div>
-		</div>
+		
 	</div>
 	<div class="popup" id="popup">
 		<img src="" alt="Popup Image" id="popup-image"></div>
