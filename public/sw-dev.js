@@ -81,6 +81,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
+    "url": "images/arrow-left.svg",
+    "revision": "ca0c01b1346e4d4ac1a2b75ce9a290fe"
+  }, {
     "url": "images/Arrow.svg",
     "revision": "26f4a4979c87508b1238f686682ef336"
   }, {

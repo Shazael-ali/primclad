@@ -4,6 +4,11 @@
     .row-top{
         min-height: 31vw !important;
     }
+    .details-image{
+        @media (max-width: 767px) {
+        height: 88vw;
+        }
+    }
     .slidy-up{
         padding-bottom:10px ; 
         padding-top:10px ; 
@@ -19,7 +24,9 @@
         margin: auto;
       }
 .thumby{
-    
+    @media (max-width: 767px) {
+        width: 20vw !important;
+    }
      margin-right:0.5vw !important ;
      background-color: #1077ac;
 width: 10.5vw !important;
@@ -71,6 +78,9 @@ margin:auto;
     overflow: hidden;
 }
 .gallery-thumbs {
+    @media (max-width: 767px) {
+        height: 24vw;
+    }
     height: 26%;
     box-sizing: border-box;
     padding: 10px 0;
@@ -125,10 +135,18 @@ margin:auto;
         display: flex;
         // justify-content: space-around;
     }
-
+    @media (max-width: 767px) {}
    .content{
+    @media (max-width: 767px) {
+    padding-inline: 10vw;
+    padding-top: 10vw;
+    }
     padding-left: 3%;
     .description{
+        @media (max-width: 767px) {
+        width: fit-content;
+        text-align: center;
+        }
         font-size: 2rem;
         font-family: "PT Sans", sans-serif;
         font-weight: 400;
@@ -137,10 +155,16 @@ margin:auto;
 
     }
     .year,.bua,.projectValue,.location{
+        @media (max-width: 767px) {
+            font-size: 1rem;
+        }
         padding-bottom: 20px;
         font-family: "PT Sans", sans-serif;
         font-size: 1.5rem;
         span{
+            @media (max-width: 767px) {
+                font-size: 1.5rem;
+            }
             font-size: 2rem;
             color: $primary;
         }
@@ -151,6 +175,12 @@ margin:auto;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     }}
     .top-tit {
+        @media (max-width: 767px) {
+            font-size: 8vw ;
+            width: fit-content;
+            margin: auto;
+            text-align: center;
+        }
         font-size: clamp(1rem, 3.5vw, 3rem);
         color: #1077ac;
         text-transform: uppercase;
@@ -200,14 +230,30 @@ margin:auto;
         }
     } */
     .buttons {
+        @media (max-width: 767px) {
+            margin-top: 3vw;
+            margin-bottom: 5vw;
+            margin: auto !important;
+            display: block;
+            width: fit-content;
+            height: 20vw;
+        }
         display: flex;
         justify-content: space-around;
         margin-top: 12vw;
     }
     .button-row{
+        @media (max-width: 767px) {
+            height: 4vw;
+        }
         height: 2vw;
     }
     .prev-btn{
+        @media (max-width: 767px) {
+            height: 15vw;
+            width: 15vw !important;
+            margin-right: 3vw;
+        }
         height: 5vw;
         border: 1px solid #1077AC;
         border-radius: 50%;
@@ -216,6 +262,8 @@ margin:auto;
         padding-right: 2vw;
         margin-bottom: 1vw;
         padding-left: 0px;
+        background-repeat: no-repeat;
+        background-position: center;
     }
 
     .prev-btn  a {
@@ -230,7 +278,6 @@ margin:auto;
         border-radius: 110px;
         margin-bottom: 1vw;
         width: 5.5vw;
-        background: red;
         height: 5vw;    
     }
 

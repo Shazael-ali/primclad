@@ -18,7 +18,7 @@
 	</div>
 	<div class="detail container">
 		<div class=" row top ">
-          <div class="col-6 details-image">
+          <div class="col-12 col-lg-6 details-image">
 		   <div class="swiper-container gallery-top">
 			<div class="swiper-wrapper">
 			{% for image in content.attrs.gallery %}
@@ -90,7 +90,7 @@
                   delay: 4400, 
                  disableOnInteraction: false, 
             },     #}
-		<div class="col-5 content">
+		<div class="col-12 col-lg-5 content">
 				<h1 class="top-tit container">{{content.local.title}}</h1>
 				<p class="description" > {{content.local.excerpt}}  </p>
 			{% if content.attrs.location %}
@@ -115,14 +115,14 @@
 			{% endif %}
 
 		</div>
-		<div class="buttons col-1">
+		<div class="buttons col-12 col-lg-1">
 		     <div class='row button-row'>
-			   <div class='prev-btn col-12' style='background-image'>
+			   <div class='prev-btn col-12' style="background-image: url('{{ 'images/Arrow.svg' | alias }}');transform: rotate(180deg);" >
 				{% if content.attrs.previousId %}
 					{{ "" | link('/default/content',{id:(content.attrs.previousId)}) }}
 				{% endif %}
 			   </div>
-			   <div class='prev-btn col-12'>
+			   <div class='prev-btn col-12'style="background-image: url('{{ 'images/Arrow.svg' | alias }}');">
 				{% if content.attrs.nextId %}
 					{{ "" | link('/default/content',{id:(content.attrs.nextId)}) }}
 				{% endif %}
