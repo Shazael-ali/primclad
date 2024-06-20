@@ -1,4 +1,4 @@
-import{g as _}from"./m0006e5d5f2f1d6ce.js";var k={exports:{}};(function(A,O){(function(B,L){A.exports=L()})(self,function(){return(()=>{var B={771:(r,c,i)=>{i.d(c,{Z:()=>v});var l=i(645),f=i.n(l)()(function(x){return x[1]});f.push([r.id,`.cdx-text-variant--call-out .ce-block__content {
+import{g as _}from"./m00b1a7b3e0dbba07.js";var k={exports:{}};(function(A,O){(function(B,L){A.exports=L()})(self,function(){return(()=>{var B={771:(r,c,i)=>{i.d(c,{Z:()=>v});var l=i(645),f=i.n(l)()(function(x){return x[1]});f.push([r.id,`.cdx-text-variant--call-out .ce-block__content {
   border: 1px solid rgb(255, 135, 135);
   padding: 8px 16px;
   border-radius: 6px;

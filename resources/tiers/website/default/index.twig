@@ -1,3 +1,17 @@
+<link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+<div class="project-view">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 {{ "Home" | title }}
 {{ seo('home-' ~ language(), this.title, "", [], true) }}
 {{ "about-layout" | layoutClass }}
@@ -59,35 +73,167 @@
       {% endfor %}
     </div>
   </div>
-  {% endcontents %} {% contents sort='-position' type="project" %}
-  <div class="swiper2 container" data-aos="zoom-in-up" data-aos-duration="1000">
-    <h2>Latest Projects</h2>
-    <div class="swiper-wrapper">
-      {% for content in contents %} {% if content.attrs.top %}
-      <div class="swiper-slide">
-        <div class="cards">
-          <div class="ratio ratio-1x1">
-            <img
-              class="card-img-top"
-              src="{{ content.attrs.image.url }}"
-              alt=""
-            />
-          </div>
-          <div class="card-body overloy">
-            <h5 class="card-title text-white text-center-left">
-              {{ content.local.title }}
-            </h5>
-
-            <a href="/default/content?id={{ content.id }}">
-              <iconify-icon class="arrow-icon-img" icon="mdi:arrow-right">
-              </iconify-icon>
+  {% endcontents %} 
+  {% contents sort='-position' type="project" %}
+  <div class="latest-prj-sec container" >
+    <h2 class='h2-latest-prj'>Check Our Latest Projects</h2>
+    {% if isMobile() %}
+    <div id="carouselExampleInterval" class="carousel slide"  data-bs-ride="carousel">
+    <div class="carousel-inner caro-inner ">
+     {% for content in contents %} 
+           {% if loop.index0 == 0 %}
+            <div class="carousel-item active caro-item">
+           {% else %}
+            <div class="carousel-item caro-item">
+           {% endif %}
+           <div class="hole-card">
+               <div class="card-pic">
+                 <img
+                        class="card-img-top"
+                        src="{{ content.attrs.image.url }}"
+                        alt=""
+                 />
+               </div>
+               <div class="card-body overloy">
+                 <h5 class="card-title ">
+                        {{ content.local.title }}
+                 </h5>
+                 <div class='card-more-div'>
+                   <a class='card-more-a' href="/default/content?id={{ content.id }}">
+                        More Details  
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
+                        </svg>
+                   </a>
+                 </div>
+               </div>
+             </div>
+            </div>
+     {% endfor %}
+    {% else %}
+    
+<div class="swiper-container">
+  <div class="swiper-wrapper">
+    {% for content in contents %}
+    <div class="swiper-slide slid-prj-home">
+      <div class="hole-card">
+        <div class="card-pic">
+          <img
+            class="card-img-top"
+            src="{{ content.attrs.image.url }}"
+            alt=""
+          />
+        </div>
+        <div class="card-body overloy">
+          <h5 class="card-title">{{ content.local.title }}</h5>
+          <div class='card-more-div'>
+            <a class='card-more-a' href="/default/content?id={{ content.id }}">
+              More Details
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-arrow-right"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"
+                />
+              </svg>
             </a>
           </div>
         </div>
       </div>
-      {% endif %} {% endfor %}
     </div>
+    {% endfor %}
   </div>
+  <div class="swiper-pagination"></div>
+</div>
+<style>
+.slid-prj-home{
+  margin-right:0px !important ; 
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.swiper-container', {
+    slidesPerView: 3,
+    spaceBetween: 30,
+    
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    breakpoints: {
+     
+      767: {
+        slidesPerView: 1,
+        spaceBetween: 20,
+      },
+    
+      991: {
+        slidesPerView: 2,
+        spaceBetween: 30,
+      },
+    },
+  });
+
+ 
+  swiper.on('touchStart', function() {
+    swiper.autoplay.stop();
+  });
+
+
+  swiper.on('touchEnd', function() {
+    setTimeout(function() {
+      swiper.autoplay.start();
+    }, 5000);
+  });
+</script>
+ {% endif %}
+  </div>
+    {# <div id="carouselExampleInterval" class="carousel slide"  data-bs-ride="carousel">
+      <div class="carousel-inner">
+        {% set count = 0  %}
+        {% for content in contents %} 
+          {% if loop.index0 == 0 %}
+            <div class="carousel-item active">
+           {% else %}
+            <div class="carousel-item ">
+           {% endif %}
+            {% set count = count + 1 %}
+             <div class="hole-card">
+               <div class="card-pic">
+                 <img
+                        class="card-img-top"
+                        src="{{ content.attrs.image.url }}"
+                        alt=""
+                 />
+               </div>
+               <div class="card-body overloy">
+                 <h5 class="card-title ">
+                        {{ content.local.title }}
+                 </h5>
+                 <div class='card-more-div'>
+                   <a class='card-more-a' href="/default/content?id={{ content.id }}">
+                        More Details  
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
+                        </svg>
+                   </a>
+                 </div>
+               </div>
+             </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div> #}
   <div class="contact-container">
     <div class="contact-section container">
       <div></div>
@@ -102,7 +248,6 @@
           {{ "website/ContactForm2" | vue }}
         </div>
       </div>
-
       {% content "cms.contents.default.contact" %}
       <div
         class="content_info container"

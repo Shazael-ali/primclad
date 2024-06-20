@@ -1,0 +1,109 @@
+.latest-prj-sec{
+    padding-top: 3vw ;
+    height: fit-content;
+    padding-bottom: 5vw;
+    .swiper-container{
+        height: fit-content !important;
+        width:100% !important ; 
+        .slid-prj-home{
+            width: fit-content !important;
+            padding: 3% !important;
+        }
+    }
+    @media (max-width:767px){}
+    .h2-latest-prj{
+        @media (max-width:767px){
+            font-size: 9vw !important;
+            letter-spacing: 1px ;
+        }
+        color: #1077ac !important;
+        text-align: center;
+        font-size: clamp(1rem,2.5vw,3rem) !important;
+        width: fit-content;
+        margin: auto;
+        text-align: center;
+        font-family: Oswald, sans-serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        letter-spacing: 5px;
+        margin-bottom: 3vw !important;
+        
+    }
+    .carousel{
+        .caro-inner{
+            @media (max-width:767px){
+                height: 87vw ;
+            }
+            .caro-item{
+                @media (max-width:767px){
+                    width: 93vw !important;
+                    background-color: red;
+                    margin: auto !important;
+                    text-align: center;
+                    height: 81vw;
+                }
+                .hole-card{
+                    @media (max-width:767px){
+                        width: 77vw ;                     
+                    }
+                    .card-pic{}
+                    .card-body{
+                        .card-title{}
+                        .card-more-div{
+                            .card-more-a{
+
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .hole-card{
+        height: 26vw;
+        width: 23vw;
+        background-color: #e9edee;
+        border-radius: 20px;
+        padding-top: 1vw ;
+        padding-inline: 1vw;
+        border: 3px solid #1077ac;
+        .card-pic{
+            height: 13.5vw;
+            .card-img-top{
+                height: 100% ;
+                border-radius: 20px !important;
+            }
+        }
+        
+        .card-body{
+            padding-top: 1vw  !important;
+            .card-title{
+                color : #1077ac !important ;
+                width: fit-content;
+                margin: auto;
+                font-size : 1.6em !important; 
+                margin-top: 0.7vw ;
+                text-align: center ;
+            }
+            .card-more-div{
+                border: 2px solid #1077ac;
+                background-color: #1077ac;
+                width: 9vw;
+                height: 2.5vw;
+                border-radius: 10px;
+                margin: auto;
+                margin-top: 2vw ;
+            .card-more-a{
+                color: #f7f7f7 !important;
+                text-decoration: none !important;
+                text-align: center;
+                margin: auto;
+                width: fit-content;
+                display: block;
+                margin-top: 3px;
+            }
+          }
+        }
+    }
+}
