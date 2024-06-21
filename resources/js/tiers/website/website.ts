@@ -148,10 +148,7 @@ function swiper() {
     // Optional parameters
     direction: "horizontal",
 
-    // If we need pagination
-    pagination: {
-      el: ".swiper-pagination",
-    },
+   
 
     // Navigation arrows
     navigation: {

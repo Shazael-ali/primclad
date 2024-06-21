@@ -18,6 +18,7 @@
 			{{ html.csrfMetaTags | raw }}
 			<script>{{ initJavascriptData(tier()) }}</script>
 			{{ void(this.head) }}
+			
 		</head>
 		{% block body %}
 			<body class="{{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}">

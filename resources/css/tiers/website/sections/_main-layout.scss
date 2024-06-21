@@ -97,7 +97,7 @@
                 z-index: 10000000;
             }
             a {
-                text-decoration: none;
+                text-decoration: none !important;
                 position: relative;
                 font-size: 14px;
                 display: flex;
@@ -243,8 +243,8 @@
         background-color: white;
 
         a {
-            color: black;
-            text-decoration: none;
+            color: black !important;
+            text-decoration: none !important;
         }
 
         .footer-logo {
@@ -267,6 +267,7 @@
         .left1 {
             margin-top: 3%; 
             a{
+                text-decoration: none;
                 padding-right: 7px;
                 @media (max-width: 750px) {
                   padding-right: 0px;

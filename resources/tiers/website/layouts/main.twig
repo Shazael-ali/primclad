@@ -62,22 +62,51 @@
 			</div>
 			<div class="col-md-5">
 				<div class="menu">
-					{{ " About" | link('/default/content',{id: 'cms.contents.default.about.1'},{id: 'about-link', class: 'sub-cat-1 has-sub main_url'}) }}
-					{{ " Projects" | link('/default/contents',{type: 'project'},{id: 'projects-link', class: 'sub-cat-2 has-sub main_url'}) }}
-					{{ " News & Articles" | link('/default/contents',{type:'news'},{class:'main_url'}) }}
-					{{ " Contact US" | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url'}) }}
+					{{ "About" | t | link('/default/content',{id: 'cms.contents.default.about.1'},{id: 'about-link', class: 'sub-cat-1 has-sub main_url'}) }}
+					{{ "Projects" | link('/default/contents',{type: 'project'},{id: 'projects-link', class: 'sub-cat-2 has-sub main_url'}) }}
+					{{ "News & Articles" | link('/default/contents',{type:'news'},{class:'main_url'}) }}
+					{{ "Contact US" | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url'}) }}
 				</div>
 			</div>
 			<div class=" col-md-3 logo-container frontt">
 			<a href="{{'social.facebook' | setting('#')}}">
-					<iconify-icon icon="mdi:facebook"></iconify-icon>
-				</svg-icon>
+					<iconify-icon icon="mdi:facebook">
+					</iconify-icon>
+			    	</svg-icon>
 			</a>
 			<a href="{{'social.instagram'| setting('#')}}">
-				<iconify-icon icon="mdi:instagram"></iconify-icon>
-			</svg-icon>
-		</a>
-	</div>
+				<iconify-icon icon="mdi:instagram">
+				</iconify-icon>
+			    </svg-icon>
+		    </a>
+			<div class='language-btn'>
+	           <select id="language-selector">
+			       <option>Lang</option>
+                   {% for item in languages() %}
+                    <option value="{{ url.current({language: item.value}) }}">
+					   {{ item.label }}
+					</option>
+                   {% endfor %}
+               </select>
+               <script>
+                   function changeLanguage(url) {
+                          if (url) {
+                            window.location.href = url;
+                          }
+                    }
+
+                    var languageSelector = document.getElementById('language-selector');
+                        languageSelector.addEventListener('change', function() {
+                          changeLanguage(this.value);
+                    });
+               </script>
+	        </div>
+	        </div>
+	{# <div>
+		<div class="active">{{ language() }}</div>
+		<div class="list">
+		</div>
+	</div> #}
 
 </div></div><div class="subs">
 <div class="sub-cat " data-target="about-link">
@@ -107,7 +136,7 @@
 <div class="col-6">
 	<div class="footer-logo"></div>
 </div>
-<div class="left left1 col-6">
+<div class="left left1 col-6 ">
 	{{ "About"  | link('/default/content	',{id: 'cms.contents.default.about.1'}) }}
 	{{ "Projects" | link('/default/contents',{type:'project'}) }}
 	{{ "News & Articles"| link('/default/contents',{type:'news'}) }}
@@ -117,7 +146,7 @@
 <div class="col-6 ">
 	All rights are reserved
 </div>
-<div class="col-6 left">
+<div class="col-6 left powerdd">
 	Powered by
 	<a href="https://codendot.com" class="a-c">
 		<b>Codendot</b>

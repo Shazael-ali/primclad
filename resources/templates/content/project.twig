@@ -55,6 +55,7 @@
 	 	   	   var galleryTop = new Swiper('.gallery-top', {
     	      spaceBetween: 10,
 		     slidesPerView: 1,
+			 initialSlide: 2,
 		     autoplay: {
                   delay: 4300, 
                  disableOnInteraction: false, 
@@ -74,7 +75,7 @@
    		       var galleryThumbs = new Swiper('.gallery-thumbs', {
 				
    	         spaceBetween: 10,
-   	          centeredSlides: true,
+   	          centeredSlides: false,
    	            slidesPerView: 3,
 		         initialSlide: 1,
     	     touchRatio: 0.2,
