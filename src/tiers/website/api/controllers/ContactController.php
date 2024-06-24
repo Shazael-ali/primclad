@@ -61,6 +61,6 @@ class ContactController extends Controller
             ->setSubject('Contact Form Submission')
             ->setHtmlBody($htmlBody)
             ->send();
-        // return "Email sent successfully";
+         //return "Email sent successfully";
     }
 }

@@ -8,7 +8,7 @@ import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
 import { StringRule } from "@/modules/form/rules/string";
 import { mdiAccount, mdiFormTextboxPassword, mdiSend } from "@mdi/js";
-import { onMounted, onUnmounted, ref } from "vue";
+import { nextTick, onMounted, onUnmounted, ref } from "vue";
 import Icon from "@/components/Icon.vue";
 import { api } from "@/lib/api";
 import { metadata, translate } from "@/lib/metadata";
@@ -37,7 +37,7 @@ class ContactForm extends Model {
   get message(): Field {
     return this.field(
       "message",
-      translate("Message"),
+      translate("How can we help you ? "),
       this.initData?.message ?? ""
     );
   }
@@ -71,6 +71,10 @@ const send = () => {
         .post("/test", model.value?.data ?? {})
         .then(({ data }: any) => {
           successToast("email sent successfuly");
+          destroyModel();
+          nextTick(() => {
+          newModel();
+        });
         })
         .catch((err) => {
           model.value?.addRemoteErrors?.(err);
@@ -91,42 +95,89 @@ onUnmounted(() => {
 });
 </script>
 <template>
+
   <form v-if="model" @submit.prevent="send" class="contact-form-vue">
-    <StringInput :field="model.name" :class="'name'" no-label> </StringInput>
-
-    <StringInput :field="model.phone" :class="'number'" no-label> </StringInput>
-
-    <StringInput :field="model.email" :class="'mail'" no-label> </StringInput>
+    <div class="row g-0 w-100 form-row1">
+      <div class="col-6 g-0 mb-4">
+         <StringInput :field="model.name" :class="'name'" id="name-in" :placeholder="''"> 
+         </StringInput>
+      </div>
+    <div class="col-6 g-0 mb-4">
+         <StringInput :field="model.phone" :class="'number'" id="phone-in"  :placeholder="''"> 
+         </StringInput>
+    </div>
+    </div>
+    <StringInput :field="model.email" :class="'mail'"  id="email-in"  :placeholder="''"> 
+    </StringInput>
 
     <TextInput
-      :placeholder="'Your Message'"
+      :placeholder="''"
       :field="model.message"
       :class="'message'"
-      no-label
-    ></TextInput>
+      id="msg-in"
+      >
+    </TextInput>
+
     <div class="recaptcha">
-      <RecaptchaInput :field="model.recaptcha"></RecaptchaInput>
+      <RecaptchaInput :field="model.recaptcha">
+      </RecaptchaInput>
     </div>
 
     <div class="d-flex justify-content-center align-items-center button">
       <Button
         type="submit"
+        id="btn-in"
         color="primary"
         class="submit"
         spinner-color="light"
-        ref="button"
-      >
+        ref="button">
         {{ translate("Submit") }}
       </Button>
     </div>
+
   </form>
+
 </template>
 <style lang="scss">
+.form-row1{
+  height: 5.5vw;
+}
+#name-in{
+  border-radius: 11px   !important;
+  margin: 3px !important;
+  box-shadow:  1px 1px 1px #bcbbbb !important;
+ 
+}
+#phone-in{
+  border-radius: 11px  !important;
+  margin: 3px !important;
+  box-shadow:  1px 1px 1px #bcbbbb !important;
+  margin-bottom: 0px !important;
+  
+}
+#email-in{
+  border-radius: 11px  !important;
+  margin: 3px !important;
+  box-shadow:  1px 1px 1px #bcbbbb !important;
+  margin-bottom: 15px !important;
+}
+#msg-in{
+  border-radius:  16px  !important;
+  margin: 3px !important;
+  box-shadow:  1px 1px 1px #bcbbbb !important;
+  
+}
+#btn-in{
+  background-color: white !important;
+  color:#12658f !important ;
+  width: 15vw !important;
+  border: 0px !important;
+  box-shadow:  1px 1px 1px #bcbbbb !important;
+}
 #ContactForm2 {
+  width: 37vw;
   .contact-form-vue {
     width: 100%;
-
-    // height: 400px;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -156,7 +207,7 @@ onUnmounted(() => {
       }
     }
     .field-wrapper-email {
-      height: 20%;
+      // height: 20%;
     }
     .field-wrapper-message {
       height: 40%;
@@ -168,17 +219,13 @@ onUnmounted(() => {
     .input-group {
       input {
         border-style: none;
-        //   border-bottom-style: solid;
-        //   border-bottom-color: #d3d8de;
         background: transparent;
         margin-top: 0;
         border-radius: 0;
         ::placeholder {
-          font-style: poppins;
-          //color:#9CA0A5;
+          font-style: poppins;      
           color: red;
         }
-        // padding: 5%;
         width: 50% !important   ;
       }
       .mail {
@@ -202,29 +249,9 @@ onUnmounted(() => {
   }
 
   placeholder {
-    font-size: 1px; /* Adjust the font size as needed */
+    font-size: 1px; 
   }
-  // .number{
-  //     float: right;
-  //     width:47%;
-  //     height:70px;
 
-  // }
-  // .name{
-  //     float:left;
-  //     width:47%;
-  //     height:70px;
-
-  // }
-  // .mail{
-  //     width:100%;
-  //     height:20%;
-  // }
-  // .message{
-  //     width:100%;
-  //     height:40%;
-
-  // }
   .button {
     width: 100%;
     margin-top: 3%;

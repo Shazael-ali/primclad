@@ -27,32 +27,30 @@
         //         z-index: 1000000 !important;
         //     }
         // }
-        
-        
-
         .frontt{
             z-index: 10000;
         }
         .logo {
+            width: 7vw;
             display: block;
             background: $logo;
             background-size: 100px 75px;
             min-height: 100px;
             text-decoration: none;
         }
-
         .menu {
+            width: 100% !important;
             position: relative;
             display: flex;
             flex-direction: row;
-            gap: 33px;
             min-height: $minHeight;
             z-index: 10000;
+            margin: auto;
+            width: fit-content;      
             .sub-cat{
                 position: relative;
-           
+                // width: 30vw ;
                }
-              
             // a{
             //     &:hover{
             //         .category_names{
@@ -97,6 +95,7 @@
                 z-index: 10000000;
             }
             a {
+                width: 100%;
                 text-decoration: none !important;
                 position: relative;
                 font-size: 14px;
@@ -122,7 +121,6 @@
             }
            
         }
-
         .subs {
             position: relative;
     
@@ -171,9 +169,6 @@
 
 
         }
-
-
-
         .logo-container {
             display: flex;
             justify-content: end;
@@ -181,12 +176,30 @@
             gap: 12px;
 
             >a {
+                
                 iconify-icon {
                     font-size: 24px;
                 }
             }
+            .language-btn{
+              select{
+                border: 2px solid #1077AC;
+                width: 5.6vw;
+                height: 2.5vw;
+                border-radius: 20px;
+                color: #1077AC;
+                padding: 5px;
+                padding-bottom: 8px;
+                font-weight: 600;
+                option{
+                    color: #1077AC;
+                    font-weight: 600;
+                    border: 2px solid #1077AC;
+                }
+              }
+              
+            }
         }
-
     }
 
     .body-wrapper {
@@ -248,6 +261,7 @@
         }
 
         .footer-logo {
+            width: 7vw ;
             display: block;
             background: $logo;
             background-size: 100px 75px;

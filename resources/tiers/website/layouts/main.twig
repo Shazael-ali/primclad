@@ -57,15 +57,15 @@
 
 		<div class="row row-menu">
 
-			<div class="col-md-4 frontt">
+			<div class="col-md-3 frontt">
 				{{ "" | link('/default/index', {}, {class: 'logo'}) }}
 			</div>
-			<div class="col-md-5">
-				<div class="menu">
-					{{ "About" | t | link('/default/content',{id: 'cms.contents.default.about.1'},{id: 'about-link', class: 'sub-cat-1 has-sub main_url'}) }}
-					{{ "Projects" | link('/default/contents',{type: 'project'},{id: 'projects-link', class: 'sub-cat-2 has-sub main_url'}) }}
-					{{ "News & Articles" | link('/default/contents',{type:'news'},{class:'main_url'}) }}
-					{{ "Contact US" | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url'}) }}
+			<div class="col-md-6">
+				<div class="menu row ">
+					{{ "About" | t | link('/default/content',{id: 'cms.contents.default.about.1'},{id: 'about-link', class: 'sub-cat-1 col-3 g-0 has-sub main_url'}) }}
+					{{ "Projects" | t | link('/default/contents',{type: 'project'},{id: 'projects-link', class: 'sub-cat-2 col-3 g-0 has-sub main_url'}) }}
+					{{ "News & Articles" | t | link('/default/contents',{type:'news'},{class:'main_url col-3 g-0 '}) }}
+					{{ "Contact US" | t | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url col-3 g-0'}) }}
 				</div>
 			</div>
 			<div class=" col-md-3 logo-container frontt">
@@ -81,11 +81,12 @@
 		    </a>
 			<div class='language-btn'>
 	           <select id="language-selector">
-			       <option>Lang</option>
+			       {# <option>Lang</option> #}
                    {% for item in languages() %}
-                    <option value="{{ url.current({language: item.value}) }}">
-					   {{ item.label }}
-					</option>
+                       <option value="{{ url.current({language: item.value}) }}" 
+				        	{% if item.value == language()%}selected{% endif %}>
+                            {{ item.label }}
+                       </option>
                    {% endfor %}
                </select>
                <script>
@@ -94,7 +95,6 @@
                             window.location.href = url;
                           }
                     }
-
                     var languageSelector = document.getElementById('language-selector');
                         languageSelector.addEventListener('change', function() {
                           changeLanguage(this.value);
@@ -137,18 +137,18 @@
 	<div class="footer-logo"></div>
 </div>
 <div class="left left1 col-6 ">
-	{{ "About"  | link('/default/content	',{id: 'cms.contents.default.about.1'}) }}
-	{{ "Projects" | link('/default/contents',{type:'project'}) }}
-	{{ "News & Articles"| link('/default/contents',{type:'news'}) }}
-	{{ "Contact US" | link('/default/content',{id: 'cms.contents.default.contact'})}}
+	{{ "About"  | t | link('/default/content	',{id: 'cms.contents.default.about.1'}) }}
+	{{ "Projects" | t | link('/default/contents',{type:'project'}) }}
+	{{ "News & Articles" | t | link('/default/contents',{type:'news'}) }}
+	{{ "Contact US" | t | link('/default/content',{id: 'cms.contents.default.contact'})}}
 
 </div></div><div class="row ">
 <div class="col-6 ">
-	All rights are reserved
+	{{"All rights are reserved" | t }}
 </div>
 <div class="col-6 left powerdd">
-	Powered by
+	{{"Powered by" | t}}
 	<a href="https://codendot.com" class="a-c">
-		<b>Codendot</b>
+		<b>{{"Codendot" | t}}</b>
 	</a>
 </div></div></div></footer>{% endblock %}
