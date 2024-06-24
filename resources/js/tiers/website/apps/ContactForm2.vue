@@ -13,7 +13,7 @@ import Icon from "@/components/Icon.vue";
 import { api } from "@/lib/api";
 import { metadata, translate } from "@/lib/metadata";
 import { isDark } from "@/modules/theme";
-// import { createApp } from "vue";
+ import { createApp } from "vue";
 import RecaptchaInput from "@/modules/form/components/RecaptchaInput.vue";
 import { successToast } from "@/modules/bootstrap/lib/toast";
 
