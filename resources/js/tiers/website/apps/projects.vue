@@ -86,7 +86,8 @@ onMounted(() => {
   <section class="">
     <div class="tab-content py-3" id="myTabContent">
       <div data-slug="front-line">
-        <div class="row"></div>
+        <div class="row">
+        </div>
         <div class="col-md-12">
           <span>
             <div v-if="Cid == ''" class="title-projects">
@@ -108,10 +109,9 @@ onMounted(() => {
       <div class="row">
         <div class="col-md-6" v-for="content in projects" :key="content.id">
           <div class="project-card">
-            <div class="front">
+            <!-- <div class="front">
               <img :src="content.attrs.image.url" alt="" />
             </div>
-
             <div class="back">
               <div class="project_name">
                 {{ content.local.title }}
@@ -124,7 +124,8 @@ onMounted(() => {
                   alt=""
                 />
               </div>
-            </div>
+            </div> -->
+            
           </div>
         </div>
       </div>

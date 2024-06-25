@@ -268,7 +268,7 @@
           </svg>
 {% set phone_number = 'social.phone1' | setting('#') %}
 {% set phone_parts = phone_number | split(' ') %}
-{% set english_part = phone_parts | second %}
+{% set english_part = phone_parts | first %}
 {% set arabic_part = phone_parts | slice(0) | join(' ')  %}
 <a
     target="_blank"
