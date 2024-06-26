@@ -41,15 +41,6 @@ class ContactForm extends Model {
       this.initData?.message ?? ""
     );
   }
-
-  get recaptcha(): Field {
-    return this.field(
-      "recaptcha",
-      translate("ReCaptcha"),
-      this.initData?.recaptcha ?? ""
-    );
-  }
-
   get rules(): any[] {
     return [
       [[this.name, this.phone, this.email, this.message], StringRule],
@@ -98,11 +89,11 @@ onUnmounted(() => {
 
   <form v-if="model" @submit.prevent="send" class="contact-form-vue">
     <div class="row g-0 w-100 form-row1">
-      <div class="col-6 g-0 mb-4">
+      <div class="col-12 col-lg-6 g-0  nam-col">
          <StringInput :field="model.name" :class="'name'" id="name-in" :placeholder="''"> 
          </StringInput>
       </div>
-    <div class="col-6 g-0 mb-4">
+    <div class="col-12 col-lg-6 g-0  nam-col">
          <StringInput :field="model.phone" :class="'number'" id="phone-in"  :placeholder="''"> 
          </StringInput>
     </div>
@@ -117,12 +108,6 @@ onUnmounted(() => {
       id="msg-in"
       >
     </TextInput>
-
-    <div class="recaptcha">
-      <RecaptchaInput :field="model.recaptcha">
-      </RecaptchaInput>
-    </div>
-
     <div class="d-flex justify-content-center align-items-center button">
       <Button
         type="submit"
@@ -139,14 +124,29 @@ onUnmounted(() => {
 
 </template>
 <style lang="scss">
+.namp-col{
+  margin-bottom: 2vw;
+  @media (max-width:767px){
+    margin-bottom: 0px !important;
+  }
+}
 .form-row1{
+  @media (max-width:767px){
+    height: 167px ;
+  }
   height: 5.5vw;
+}
+.field-wrapper-name{
+  @media (max-width:767px){
+    height: fit-content;
+  }
 }
 #name-in{
   border-radius: 11px   !important;
   margin: 3px !important;
   box-shadow:  1px 1px 1px #bcbbbb !important;
- 
+  @media (max-width:767px){
+  }
 }
 #phone-in{
   border-radius: 11px  !important;
@@ -162,12 +162,18 @@ onUnmounted(() => {
   margin-bottom: 15px !important;
 }
 #msg-in{
+  @media (max-width:767px){
+
+  }
   border-radius:  16px  !important;
   margin: 3px !important;
   box-shadow:  1px 1px 1px #bcbbbb !important;
   
 }
 #btn-in{
+  @media (max-width:767px){
+    width: 71px !important;
+  }
   background-color: white !important;
   color:#12658f !important ;
   width: 15vw !important;
@@ -175,6 +181,9 @@ onUnmounted(() => {
   box-shadow:  1px 1px 1px #bcbbbb !important;
 }
 #ContactForm2 {
+  @media (max-width:767px){
+    width: 78vw;
+  }
   width: 37vw;
   .contact-form-vue {
     width: 100%;
@@ -233,6 +242,9 @@ onUnmounted(() => {
         height: 20%;
       }
       .message {
+        @media (max-width:767px){
+          height: 14vh;
+        }
         margin-top: 5%;
         width: 100%;
         height: 20vh;

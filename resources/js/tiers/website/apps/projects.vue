@@ -83,6 +83,7 @@ onMounted(() => {
 });
 </script>
 <template>
+  
   <section class="">
     <div class="tab-content py-3" id="myTabContent">
       <div data-slug="front-line">
@@ -107,9 +108,22 @@ onMounted(() => {
   <section class="">
     <section class="project-item">
       <div class="row">
-        <div class="col-md-6" v-for="content in projects" :key="content.id">
-          <div class="project-card">
-            <!-- <div class="front">
+        <div class="col-md-6 prj-col" v-for="content in projects" :key="content.id">
+          <div class="prj">
+            <img :src="content.attrs.image.url" alt="" class="prj-img" />
+            <div class="prj-desc">
+               <h3 class="prj-name">{{ content.local.title }}</h3>
+               <button class="prj-details-btn">
+                  <a :href="'/Contents/' + content.id">More Details </a>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="#1077ac" class="bi bi-arrow-right-short" viewBox="0 0 16 16">
+                       <path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"/>
+                  </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- <div class="project-card">
+             <div class="front">
               <img :src="content.attrs.image.url" alt="" />
             </div>
             <div class="back">
@@ -124,15 +138,58 @@ onMounted(() => {
                   alt=""
                 />
               </div>
-            </div> -->
-            
-          </div>
+            </div> 
+          </div>-->
         </div>
       </div>
     </section>
   </section>
 </template>
-<style>
+<style scoped lang="scss">
+.prj-col{
+  height: fit-content;
+  margin-bottom: 3vw ;
+      .prj{
+         background-color: #e9edee;
+         border-radius: 20px;
+        //  padding-top: 1vw ;
+        //  padding-inline: 1vw;
+        //  border: 3px solid #1077ac;
+         width: 27vw;
+         height: fit-content ;
+         margin: auto;
+         .prj-img{
+          width: 100%;
+          height: 30vh;
+          border-radius: 20px 20px 0px 0px ;
+         }
+         .prj-desc{
+          border: 3px solid #1077ac;
+          border-radius: 0px 0px 20px 20px ;
+          border-top: 0px ;
+          height: 13.5vh;
+          padding-top: 0.6vw;
+          .prj-name{
+            color : #1077ac ;
+            font-size : 1.6em;
+            font-family: "PT Sans", sans-serif;
+            font-weight: bold;
+            margin: auto;
+            width: fit-content;
+          }
+          .prj-details-btn{
+            border: #1077ac 2px solid;
+            border-radius: 20px ;
+            margin: auto;
+            display: block;
+            margin-top: 1vw;
+            a{
+              text-decoration: none;
+            }
+          }
+         }
+      }
+}
 .subtitle-cat {
   padding-left: 10px;
 }

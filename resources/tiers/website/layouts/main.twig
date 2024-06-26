@@ -40,15 +40,29 @@
 				{{ "" | link('/default/index', {}, {class: 'logo'}) }}
 			</div>
 			<div class="logo-container">
-				<a href="{{"social.facebook" | setting('#')}}">
-					<iconify-icon icon="mdi:facebook"></iconify-icon>
-				</svg-icon>
-			</a>
-			<a href="{{"social.instagram" | setting('#')}}">
-				<iconify-icon icon="mdi:instagram"></iconify-icon>
-			</svg-icon>
-		</a>
-	</div>
+			   <div class='language-btn'>
+	           <select id="language-selector">
+			       {# <option>Lang</option> #}
+                   {% for item in languages() %}
+                       <option value="{{ url.current({language: item.value}) }}" 
+				        	{% if item.value == language()%}selected{% endif %}>
+                            {{ item.label }}
+                       </option>
+                   {% endfor %}
+               </select>
+               <script>
+                   function changeLanguage(url) {
+                          if (url) {
+                            window.location.href = url;
+                          }
+                    }
+                    var languageSelector = document.getElementById('language-selector');
+                        languageSelector.addEventListener('change', function() {
+                          changeLanguage(this.value);
+                    });
+               </script>
+	           </div>
+	        </div>
 
 </div>{% else %}
 <header class="header-wrapper">
@@ -133,20 +147,20 @@
 	  {% endfor %}
 	{% endcategories %}
 </div></div></header>{% endif %}<main class="body-wrapper">{{ content | raw }}</main><footer class="footer-wrapper"><div class="container"><div class="row footer-1">
-<div class="col-6">
+<div class="col-lg-6 col-12">
 	<div class="footer-logo"></div>
 </div>
-<div class="left left1 col-6 ">
+<div class="left left1 col-lg-6 col-12 ">
 	{{ "About"  | t | link('/default/content	',{id: 'cms.contents.default.about.1'}) }}
 	{{ "Projects" | t | link('/default/contents',{type:'project'}) }}
 	{{ "News & Articles" | t | link('/default/contents',{type:'news'}) }}
 	{{ "Contact US" | t | link('/default/content',{id: 'cms.contents.default.contact'})}}
 
-</div></div><div class="row ">
-<div class="col-6 ">
+</div></div><div class="row right-row ">
+<div class="col-lg-6 col-12 ">
 	{{"All rights are reserved" | t }}
 </div>
-<div class="col-6 left powerdd">
+<div class="col-lg-6 col-12 left powerdd">
 	{{"Powered by" | t}}
 	<a href="https://codendot.com" class="a-c">
 		<b>{{"Codendot" | t}}</b>

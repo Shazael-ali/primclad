@@ -36,29 +36,53 @@
             }
             .caro-item{
                 @media (max-width:767px){
-                    width: 93vw !important;
-                    background-color: red;
+                    width: 100% !important;
                     margin: auto !important;
                     text-align: center;
-                    height: 81vw;
+                    height: 88vw;
+                    padding-top: 6vw;
                 }
                 .hole-card{
                     @media (max-width:767px){
-                        width: 77vw ;                     
+                        width: 90%;
+                        margin: auto;  
+                        height: 90%;                  
                     }
-                    .card-pic{}
+                    .card-pic{
+                        @media (max-width:767px){ 
+                            height: 45.5vw;   
+                            padding-top: 3.5vw !important;   
+                            width: 94% !important;     
+                            margin: auto;       
+                        }
+                    }
                     .card-body{
-                        .card-title{}
+                        @media (max-width:767px){ 
+                            padding-top: 7vw ;      
+                        }
+                        .card-title{
+                            @media (max-width:767px){ 
+                                font-size: 1.5em !important;
+                                margin-top: 0.7vw  !important;
+                            }
+                        }
                         .card-more-div{
+                            @media (max-width:767px){ 
+                                width:30vw ;
+                                height: 8.5vw;
+                                margin-top: 4vw;
+                            }
                             .card-more-a{
 
                             }
-                        }
+                            }
+                          
                     }
                 }
             }
         }
     }
+    
 
     .hole-card{
         height: 26vw;

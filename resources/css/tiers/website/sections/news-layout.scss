@@ -60,9 +60,7 @@
     padding-top: 120px;
     position: relative;
     overflow: hidden;
-    
-   
- 
+    width: 52vw;
      @media(max-width:767px){
         padding-top: 0px;
   
@@ -112,6 +110,7 @@
     
   h2 {
     color: #1077ac;
+    width: 100%;
     @media(max-width:767px){
       padding: 5% 0%;
     }
@@ -121,7 +120,7 @@
     // font-family: "nalieta";
     font-size: 1.4rem;
     font-weight: 100;
-    width: 90%;
+    width: 100%;
     font-family: nalieta;
   }
 
@@ -137,35 +136,36 @@
 
 
   .img1 {
-       /* width: 220px; */
-       height: 90%;
-       /* margin: 2%; */
-       width: 40%;
-       display: flex;
+      
+       
+      //  display: flex;
        
     // filter: drop-shadow(2px 4px 6px black);
    
   }
 
   .img2 {
-    width: 100%;
+    
     
     // filter: drop-shadow(2px 4px 6px black);
   }
 
   .img1,
   .img2 {
+    height: 17vw;
+    width: 44vw;
     transition: transform 0.2s ease;
     /* Add a transition for smooth scaling */
   }
 
-  .img1:hover,
-  .img2:hover {
-    transform: scale(1.1);
-    /* Increase the scale to 110% on hover */
-  }
+  // .img1:hover,
+  // .img2:hover {
+  //   transform: scale(1.1);
+  //   /* Increase the scale to 110% on hover */
+  // }
   .swiper-slide {
     padding: 5%;
+    
   }
   @media screen and (max-width: 768px) {
     
@@ -194,7 +194,7 @@
     font-weight: bold;
     // position: absolute;
     // top: 13%;
-    padding-left: 10%;
+    padding-left: 0%;
     font-family: sans-serif;
   }
    .form1{
@@ -209,15 +209,21 @@
         justify-content: center;
         align-items: center;
     }
-
+.swiper-wrapper{
+ 
+  display: block;
+  margin: auto;
+ .caro-slidy{
+  width: 100% !important;
   .carou-images {
     object-fit: cover;
     width: 100%;
+    height: 32vh;
   }
 
-  .carou-images:hover {
-    transform: scale(1.1);
-  }
+  // .carou-images:hover {
+  //   transform: scale(1.1);
+  // }
 
   /* Previous and Next buttons */
   
@@ -243,6 +249,8 @@
     font-size: 1.5rem;
     line-height: 1.2;
   }
+ }
+}
 
   @media screen and (max-width: 600px) {
     .carousel {

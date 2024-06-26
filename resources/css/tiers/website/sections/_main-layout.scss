@@ -186,8 +186,11 @@
             }
             .language-btn{
               select{
+                @media (max-width: 767px) {
+                    width: 83px !important;
+                }
                 border: 0px solid #1077AC;
-                width: 5.3vw;
+                width: 5.4vw;
                 height: 2.5vw;
                 border-radius: 20px;
                 color: #1077AC;
@@ -264,6 +267,9 @@
         }
 
         .footer-logo {
+            @media (max-width: 767px) {
+                display: none;
+            }
             width: 7vw ;
             display: block;
             background: $logo;
@@ -271,8 +277,16 @@
             min-height: 70px;
             text-decoration: none;
         }
-
+        .right-row{
+            @media (max-width: 767px) {
+                text-align: center;
+                margin-top: 4vw !important;
+            }
+        }
         .left {
+            @media (max-width: 767px) {
+                text-align: center;
+            }
             text-align: end;
 
             .a-c {
@@ -305,6 +319,9 @@
     }
     
     .mobile-header{
+        a{
+            text-decoration: none !important;
+        }
         height: 120px;
         align-items: center;
         display: flex;
@@ -322,7 +339,7 @@
                 background: $logo;
                 background-size: 100px 75px;
                 min-height: $minHeight;
-                width: 100px;
+                width: 24vw;
                 text-decoration: none;
             }
     
@@ -331,7 +348,7 @@
                 display: flex;
                 justify-content: end;
                 align-items: center;
-                gap: 12px;
+                gap: 0px;
                 margin-right: 3%;
     
                 >a {
@@ -339,6 +356,27 @@
                         font-size: 24px;
                     }
                 }
+                .language-btn{
+                    select{
+                    @media (max-width: 767px) {
+                        width: 83px !important;
+                    }
+                      border: 0px solid #1077AC;
+                      width: 20.4vw;
+                      height: 9.5vw;
+                      border-radius: 20px;
+                      color: #1077AC;
+                      padding: 5px;
+                      padding-bottom: 8px;
+                      font-weight: 600;
+                      option{
+                          color: #1077AC;
+                          font-weight: 600;
+                          border: 2px solid #1077AC;
+                      }
+                    }
+                    
+                  }
 
             }
         

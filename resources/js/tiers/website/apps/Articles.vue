@@ -48,33 +48,35 @@ function next() {
 loadBlogCards(currentPage);
 </script>
 <template>
-  <div class="articles container">
+  <!-- <div class="articles container">
     <div class="articles_content">
-      <div class="row">
-        <div class="form1 col-md-7">
+      <div class="row news-row">
+        <div class="form1 ">
           <img class="img1" :src="cards[0]?.attrs.imageV.url" alt="" />
           <div class="contente">
             <h2>{{ cards[0]?.local.title }}</h2>
             <p>{{ cards[0]?.local.excerpt }}</p>
           </div>
         </div>
-        <div v-if="cards[1]" class="form2 col-md-5">
-          <img class="img2" :src="cards[1]?.attrs.imageV.url" alt="" />
-          <div class="contente">
+      </div>
+      <div class="row news-row">
+        <div v-if="cards[1]" class="form1">
+          <img class="img2 col-3" :src="cards[1]?.attrs.imageV.url" alt="" />
+          <div class="contente col-8">
             <h2>{{ cards[1]?.local.title }}</h2>
             <p>{{ cards[1]?.local.excerpt }}</p>
           </div>
         </div>
       </div>
-      <div class="row" style="flex-direction: row-reverse">
-        <div v-if="cards[3]" class="form1 col-md-7">
+      <div class="row news-row" style="flex-direction: row-reverse">
+         <div v-if="cards[3]" class="form1 col-md-7">
           <img class="img1" :src="cards[3]?.attrs.imageV.url" alt="" />
           <div class="contente">
             <h2>{{ cards[3]?.local.title }}</h2>
             <p>{{ cards[3]?.local.excerpt }}</p>
           </div>
-        </div>
-        <div v-if="cards[2]" class="form2 col-md-5">
+        </div> 
+        <div v-if="cards[2]" class="form2 ">
           <img class="img2" :src="cards[1]?.attrs.imageV.url" alt="" />
           <div class="contente">
             <h2>{{ cards[2]?.local.title }}</h2>
@@ -83,9 +85,41 @@ loadBlogCards(currentPage);
         </div>
       </div>
     </div>
+  </div> -->
+  <div class="artcls-section">
+    <div class="row artcl-row">
+      <img class="col-4 artcl-img"  :src="cards[0]?.attrs.imageV.url"  alt="">
+      <div class="desc-artcl col-4">
+        <h4 class="h2-artcl">{{ cards[0]?.local.title }}</h4>
+        <p class="p-artcl">{{ cards[0]?.local.excerpt }}</p>
+      </div>
+    </div>
+    <div v-if="cards[1]" class="row artcl-row ">
+      <div class="col-4"></div>
+      <img class="col-4 artcl-img"  :src="cards[1]?.attrs.imageV.url"  alt="">
+      <div class="desc-artcl col-4">
+        <h4 class="h2-artcl">{{ cards[1]?.local.title }}</h4>
+        <p class="p-artcl">{{ cards[1]?.local.excerpt }}</p>
+      </div>
+      
+    </div>
+    <div v-if="cards[2]" class="row artcl-row">
+      <img class="col-4 artcl-img"  :src="cards[2]?.attrs.imageV.url"  alt="">
+       <div class="desc-artcl col-4">
+        <h4 class="h2-artcl">{{ cards[2]?.local.title }}</h4>
+        <p class="p-artcl">{{ cards[2]?.local.excerpt }}</p>
+      </div>
+    </div>
+    <div v-if="cards[3]" class="row artcl-row">
+      <div class="col-4"></div>
+      <img class="col-4 artcl-img"  :src="cards[3]?.attrs.imageV.url"  alt="">
+       <div class="desc-artcl col-4">
+        <h4 class="h2-artcl">{{ cards[3]?.local.title }}</h4>
+        <p class="p-artcl">{{ cards[3]?.local.excerpt }}</p>
+      </div>
+    </div>
   </div>
-
-  <div id="pagination-controls" class="d-flex justify-content-center">
+  <!-- <div id="pagination-controls" class="d-flex justify-content-center">
     <ul class="pagination">
       <li class="page-item">
         <button @click="prev" class="page-link prev-button">
@@ -104,5 +138,29 @@ loadBlogCards(currentPage);
         </button>
       </li>
     </ul>
-  </div>
+  </div> 
+  -->
 </template>
+<style scoped lang="scss">
+.artcl-row{
+  padding-inline: 8vw;
+  margin-bottom: 1vw;
+  .artcl-img{
+    width: 28vw;
+    height: 15vw;
+    border-radius: 11% ;
+  }
+  .desc-artcl{
+    padding-top: 1vw;
+    .h2-artcl{
+      color: #1077ac;
+    }
+    .p-artcl{
+
+    }
+  }
+}
+.news-row{
+  margin-bottom: 2vw;
+}
+</style>

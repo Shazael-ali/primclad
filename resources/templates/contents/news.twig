@@ -4,19 +4,23 @@
     <h1>{{"News" | t}}</h1>
     <div class="swiper3">
       <div class="swiper-wrapper">
-        {% for content in contents %} {% if content.attrs.top %}
+        {% for content in contents %} 
+          {% if content.attrs.top %}
 
-        <div class="swiper-slide">
+        <div class="swiper-slide caro-slidy ">
           <img class="carou-images" src="{{ content.attrs.imageT.url }}" alt="" />
           <div class="carou-content">
-            <h1>{{ content.local.title }}</h1>
+            <h1>
+              {{ content.local.title }}
+            </h1>
             <p>
               {{ content.local.excerpt }}
             </p>
           </div>
         </div>
 
-        {% endif %} {% endfor %}
+          {% endif %} 
+        {% endfor %}
       </div>
       <div class="swiper-button-prev"></div>
       <div class="swiper-button-next"></div>

@@ -3,11 +3,18 @@
     .content_info{
         width: 45vw ;
         padding-right: 15vw;
+        @media (max-width:767px){
+            padding-right: 0vw ;
+            padding-top: 3vh;
+        }
         .contact-data{
             width: fit-content ;
             font-size: 1.2em;
             margin-bottom: 3vw;
             a{
+                @media (max-width:767px){
+                    margin-left: 0px ;
+                }
                 text-decoration: none !important;
                 color: black !important ;
                 margin-left: 22px ;
@@ -16,7 +23,7 @@
     }
     .contact-section{
         display: flex;
-        padding: 3% 0%;
+        padding: 8vw 0%;
         @media (max-width:767px){
             flex-flow: column;
         }
@@ -52,6 +59,9 @@
         }
        
         h2{
+            @media (max-width:767px){
+               text-align: center;
+            }
             color: #1077AC !important;
             text-align: center !important;
             font-size: 30px;

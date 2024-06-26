@@ -98,7 +98,7 @@ const handleLinkClick = () => {
 <style lang="scss">
 .nav-menu {
   text-align: center;
-  padding-left: 0px;
+  padding-left: 0px !important;
 }
 
 ul {
@@ -110,6 +110,9 @@ li {
   flex-flow: column;
   margin-top: 3%;
   color: #1077ac;
+  a{
+    text-decoration: none !important;
+  }
 }
 
 .mobile-title {
