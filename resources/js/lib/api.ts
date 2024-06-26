@@ -1,6 +1,6 @@
 import { dangerToast } from "@/modules/bootstrap/lib/toast";
 import $ from "jquery";
-import { metadata } from "./metadata";
+import { language, metadata } from "./metadata";
 
 const ajax = $.ajax;
 
@@ -78,6 +78,7 @@ function request(path: string, options: RequestOptions) {
       if (window.sessionId) {
         xhr.setRequestHeader("session-id", window.sessionId);
       }
+      xhr.setRequestHeader("x-language", language());
     };
     settings.complete = (XMLHttpRequest, textStatus) => {
       if (["success", "nocontent"].includes(textStatus.toLowerCase())) {

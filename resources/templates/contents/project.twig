@@ -5,7 +5,7 @@
   <div class="projects">
     <div class="side-bar">
       <ul>
-        {% categories type="project" sort="-position,local.title" limit="20" %}
+        {% categories type="project"  limit="20" %}
         {% for item in categories %}
         <li class="li">
           <a
@@ -13,7 +13,7 @@
             class="category-link"
             data-cid="{{ item.id }}"
           >
-            {{ item.local.title }}
+            {{ item.local.title | t}}
           </a>
         </li>
         {% endfor %} {% endcategories %}

@@ -249,6 +249,9 @@ function languages(): array
 
 function language(): string
 {
+    if(request()->headers->has('x-language')){
+        app()->language =  request()->headers->get('x-language', 'en');
+    }
     return app()->language;
 }
 

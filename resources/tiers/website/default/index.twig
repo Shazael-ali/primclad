@@ -73,9 +73,9 @@
     </div>
   </div>
   {% endcontents %} 
-  {% contents sort='-position' type="project" %}
+  {% contents  type="project" %}
   <div class="latest-prj-sec container" >
-    <h2 class='h2-latest-prj'>Check Our Latest Projects</h2>
+    <h2 class='h2-latest-prj'>{{"Check Our Latest Projects" | t}}</h2>
     {% if isMobile() %}
     <div id="carouselExampleInterval" class="carousel slide"  data-bs-ride="carousel">
     <div class="carousel-inner caro-inner ">
@@ -117,16 +117,17 @@
     <div class="swiper-slide slid-prj-home">
       <div class="hole-card">
         <div class="card-pic">
-          <img
-            class="card-img-top"
-            src="{{ content.attrs.image.url }}"
-            alt=""
-          />
+          <img class="card-img-top" src="{{ content.attrs.image.url }}" alt="" />
         </div>
         <div class="card-body overloy">
-          <h5 class="card-title">{{ content.local.title }}</h5>
-          <div class='card-more-div'>
-            <a class='card-more-a' href="/default/content?id={{ content.id }}">
+          <h5 class="card-title">
+            {{ content.local.title }}
+          </h5>
+          <p class="card-desc">
+             {{ content.local.excerpt }}
+          </p>
+          <div class="card-more-div">
+            <a class="card-more-a" href="/default/content?id={{ content.id }}">
               More Details
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -148,8 +149,10 @@
     </div>
     {% endfor %}
   </div>
-  <div class="swiper-pagination"></div>
+  <div class="swiper-pagination">
+  </div>
 </div>
+
 <style>
 .slid-prj-home{
   margin-right:0px !important ; 
@@ -157,44 +160,53 @@
 </style>
 <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
 <script>
-  var swiper = new Swiper('.swiper-container', {
-    slidesPerView: 3,
-    spaceBetween: 30,
-     waitForTransition: true, 
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-     autoplay: {
-      delay: 5000,
-      disableOnInteraction: false,
-    },
-    breakpoints: {
-     
-      767: {
-        slidesPerView: 1,
-        spaceBetween: 20,
+  document.addEventListener('DOMContentLoaded', function() {
+    var swiper = new Swiper('.swiper-container', {
+      slidesPerView: 3,
+      spaceBetween: 30,
+      waitForTransition: true,
+      loop: true,
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
       },
-    
-      991: {
-        slidesPerView: 2,
-        spaceBetween: 30,
+      autoplay: {
+        delay: 500000,
+        disableOnInteraction: false,
       },
-    },
-  });
+      breakpoints: {
+        767: {
+          slidesPerView: 1,
+          spaceBetween: 20,
+        },
+        991: {
+          slidesPerView: 2,
+          spaceBetween: 30,
+        },
+      },
+      on: {
+        slideChange: function() {
+          if (this.activeIndex === 10) { 
+            setTimeout(function() {
+              swiper.slideTo(0); 
+            }, 500); 
+          }
+        },
+      }
+    });
 
- 
-  swiper.on('touchStart', function() {
-    swiper.autoplay.stop();
-  });
+    swiper.on('touchStart', function() {
+      swiper.autoplay.stop();
+    });
 
-
-  swiper.on('touchEnd', function() {
-    setTimeout(function() {
-      swiper.autoplay.start();
-    }, 5000);
+    swiper.on('touchEnd', function() {
+      setTimeout(function() {
+        swiper.autoplay.start();
+      }, 5000);
+    });
   });
 </script>
+
  {% endif %}
   </div>
     {# <div id="carouselExampleInterval" class="carousel slide"  data-bs-ride="carousel">

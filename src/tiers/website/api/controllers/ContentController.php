@@ -11,9 +11,6 @@ class ContentController extends Controller
 {
     public function actionArticles()
     {
-
-        // return $blogCards;
-
         $query =  Content::find()->where(['type' => 'news', 'status' => ContentStatus::ACTIVE->value])->andWhere(['=', new \yii\db\Expression('JSON_UNQUOTE(JSON_EXTRACT(attrs, "$.top"))'), '0']);
 
         return createObject([

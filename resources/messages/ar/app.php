@@ -17,7 +17,7 @@ return [
     "Powered by" => "نفّذ من قبل",
     "About" => "اعرف عنا",
     "Projects" => "مشاريع",
-    "News & Articles" => "اخبار و مستجدات",
+    "News" => "اخبار و مستجدات",
     "Contact US" => "اتصل بنا ",
     "News Articles" => "اخبار و مقالات",
     "Browse and learn more about PrimeClad latest articles and news.." =>" تصفح و تعرف على المزيد حول احدث المقالات و الاخبار الخاصة بPrime Clad",
@@ -32,9 +32,11 @@ return [
     "Values"=>"القيم",
     "Factory"=>"المصنع",
 
-    "Name"=>"الاسم",
-    "Phone"=>"الهاتف",
-    "Email"=>"البريد الالكتروني",
+    "Your Name"=>"اسمك",
+    "Phone Number"=>"الهاتف",
+    "Email Address"=>"البريد الالكتروني",
     "How can we help you ? "=>"كيف يمكننى مساعدتك ؟",
-    "Submit"=>"ارسال"
+    "Submit"=>"ارسال",
+    "Check Our Latest Projects"=>"احدث مشاريعنا",
+    "All"=>"كل",
 ];

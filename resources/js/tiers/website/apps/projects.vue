@@ -3,7 +3,7 @@ import { nextTick, onMounted } from "vue";
 import { api } from "@/lib/api";
 import { ref } from "vue";
 import $ from "jquery";
-import { metadata } from "@/lib/metadata";
+import { metadata, translate } from "@/lib/metadata";
 const imagesPath = metadata()?.url?.base.absolute;
 
 // Define your variables
@@ -92,8 +92,8 @@ onMounted(() => {
         <div class="col-md-12">
           <span>
             <div v-if="Cid == ''" class="title-projects">
-              <a href="/projects">Projects</a> /
-              <span class="subtitle-cat">All</span>
+              <a href="/projects">{{translate('Projects')}}</a> /
+              <span class="subtitle-cat">{{translate('All')}}</span>
             </div>
             <div v-else class="title-projects">
               <a href="/projects">Projects /</a>
@@ -108,16 +108,14 @@ onMounted(() => {
   <section class="">
     <section class="project-item">
       <div class="row">
-        <div class="col-md-6 prj-col" v-for="content in projects" :key="content.id">
+        <div class="col-md-3 prj-col" v-for="content in projects" :key="content.id">
           <div class="prj">
             <img :src="content.attrs.image.url" alt="" class="prj-img" />
             <div class="prj-desc">
                <h3 class="prj-name">{{ content.local.title }}</h3>
+               <p class="prj-p">{{ content.local.excerpt }}</p>
                <button class="prj-details-btn">
-                  <a :href="'/Contents/' + content.id">More Details </a>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="#1077ac" class="bi bi-arrow-right-short" viewBox="0 0 16 16">
-                       <path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"/>
-                  </svg>
+                  <a :href="'/Contents/' + content.id">Details </a>
               </button>
             </div>
           </div>
@@ -155,7 +153,7 @@ onMounted(() => {
         //  padding-top: 1vw ;
         //  padding-inline: 1vw;
         //  border: 3px solid #1077ac;
-         width: 27vw;
+         width: 19vw;
          height: fit-content ;
          margin: auto;
          .prj-img{
@@ -167,7 +165,7 @@ onMounted(() => {
           border: 3px solid #1077ac;
           border-radius: 0px 0px 20px 20px ;
           border-top: 0px ;
-          height: 13.5vh;
+          height: fit-content;
           padding-top: 0.6vw;
           .prj-name{
             color : #1077ac ;
@@ -177,14 +175,26 @@ onMounted(() => {
             margin: auto;
             width: fit-content;
           }
+          .prj-p{
+            padding-inline: 20px ;
+            display: -webkit-box ;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-top: 11px ;
+          }
           .prj-details-btn{
             border: #1077ac 2px solid;
-            border-radius: 20px ;
+            background-color: #1077ac ;
+            
+            border-radius: 9px ;
             margin: auto;
             display: block;
             margin-top: 1vw;
+            margin-bottom: 11px ;
             a{
               text-decoration: none;
+              color: white !important;
             }
           }
          }

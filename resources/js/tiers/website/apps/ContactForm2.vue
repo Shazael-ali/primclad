@@ -24,15 +24,15 @@ type Props = {
 
 const { redirectUrl = "" } = defineProps<Props>();
 
-class ContactForm extends Model {
+class email extends Model {
   get name(): Field {
-    return this.field("name", translate("Name"), this.initData?.name ?? "");
+    return this.field("name", translate("Your Name"), this.initData?.name ?? "");
   }
   get email(): Field {
-    return this.field("email", translate("Email"), this.initData?.email ?? "");
+    return this.field("email", translate("Email Address"), this.initData?.email ?? "");
   }
   get phone(): Field {
-    return this.field("phone", translate("Phone"), this.initData?.phone ?? "");
+    return this.field("phone", translate("Phone Number"), this.initData?.phone ?? "");
   }
   get message(): Field {
     return this.field(
@@ -50,29 +50,20 @@ class ContactForm extends Model {
 }
 // const button = ref<any>(null);
 
-const [model, newModel, destroyModel] = createModel(ContactForm);
+const [model, newModel, destroyModel] = createModel<email>(email);
 
 const send = () => {
-  console.log(model.value?.data);
-
-  model.value?.validate()?.then((valid: boolean) => {
-    if (valid) {
-      //   button.value?.start?.();
-      api()
-        .post("/test", model.value?.data ?? {})
-        .then(({ data }: any) => {
-          successToast("email sent successfuly");
-          destroyModel();
-          nextTick(() => {
-          newModel();
+  model.value?.validate().then((valid) => {
+    if(valid){
+      console.log(model.value?.data);
+      const formData = { ...model.value?.data }; 
+      api().post('contact/test', {formData}).then((res) => {console.log(res)
+        successToast(translate('success'));
+        destroyModel();
+        nextTick(() => {
+        newModel();
         });
-        })
-        .catch((err) => {
-          model.value?.addRemoteErrors?.(err);
-        })
-        .finally(() => {
-          //   button.value?.stop?.();
-        });
+      });
     }
   });
 };

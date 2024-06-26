@@ -135,7 +135,7 @@
 </div>
 <div class="sub-cat " data-target="projects-link">
 	<div class="text-ligne-2"></div>
-	{% categories type="project" sort="-position,local.title" limit="20" %}
+	{% categories type="project" limit="20" %}
 	{% for item in categories %}
 	  {{ item.local.title | link('/default/contents', { type: item.type, cid: item.id },{class:'category_names'}) }}
 	  {# <a    
@@ -153,7 +153,7 @@
 <div class="left left1 col-lg-6 col-12 ">
 	{{ "About"  | t | link('/default/content	',{id: 'cms.contents.default.about.1'}) }}
 	{{ "Projects" | t | link('/default/contents',{type:'project'}) }}
-	{{ "News & Articles" | t | link('/default/contents',{type:'news'}) }}
+	{{ "News" | t | link('/default/contents',{type:'news'}) }}
 	{{ "Contact US" | t | link('/default/content',{id: 'cms.contents.default.contact'})}}
 
 </div></div><div class="row right-row ">

@@ -15,35 +15,80 @@
     </div>
     {% endcontent %} {% content "cms.contents.default.about.2" %}
 
-    <div class="part2">
-      <div class="part2-1">
-        <div class="first_part">
-          <img src="{{ content.attrs.imageW.url }}" alt="" />
-          <h2 id="mission" style="color: #1077ac; margin-top: 5%">
-            {{ content.local.title }}
-          </h2>
-          <p class="p-style" style="width: 80%">{{ content.local.excerpt }}</p>
+        <div class="first_part row ">
+          <img src="{{ content.attrs.imageW.url }}" alt=""  class="img-mission col-lg-5"/>
+          <div class="col-lg-7 ">
+             <h2 id="mission" style="color: #1077ac; margin-top: 5%">
+               {{ content.local.title }}
+             </h2>
+             <p class="p-style" style="width: 80%">
+               {{ content.local.excerpt }}
+             </p>
+          </div>
         </div>
         {% endcontent %} {% content "cms.contents.default.about.3" %}
-        <div class="second_part">
-          <img src="{{ content.attrs.imageV.url }}" alt="\" />
-          <div style="margin-top: 10%; margin-left: 2%">
+        <div class="second_part row">
+        <div style="" class="vision col-lg-7">
             <h2 id="vision" style="color: #1077ac">
               {{ content.local.title }}
             </h2>
             <p class="p-style">{{ content.local.excerpt }}</p>
           </div>
+          <img src="{{ content.attrs.imageV.url }}" alt="\" class="vision-img col-lg-5"/>
+          
         </div>
-      </div>
-    </div>
+   
     {% endcontent %} {# {% %} #} {% contents type="values" limit="4" %}
 
     <div class="third_part text-center">
       <div class="third_p_1">
-        <h2 id="values" style="color: #1077ac">Values</h2>
-
+        <h2 id="factory" style="color: #1077ac">Values</h2>
         <div class="third-p-section">
-          {% for content in contents %} {% if loop.index is odd %}
+          {% for content in contents %} 
+          {% if loop.index is odd %}
+          <div class="line-num">
+            <div>
+              <div class="white-back">
+                {% if loop.index < 9 %}
+                <h1 class="number-on" style="color: #1077ac">
+                  0{{ loop.index }}
+                </h1>
+                {% else %}
+                <h1 class="number-on" style="color: #1077ac">
+                  {{ loop.index }}
+                </h1>
+                {% endif %}
+              </div>
+            </div>
+            <div class="third-p-2">
+              <p class="p-style">{{ content.local.excerpt }}</p>
+            </div>
+          </div>
+          {% else %}
+          <div class="line-num" style="margin-left:40% ;">
+          <div>
+              <div class="white-back">
+                {% if loop.index < 9 %}
+                <h1 class="number-on" style="color: #1077ac">
+                  0{{ loop.index }}
+                </h1>
+                {% else %}
+                <h1 class="number-on" style="color: #1077ac">
+                  {{ loop.index }}
+                </h1>
+                {% endif %}
+              </div>
+            </div>
+            <div class="third-p-2">
+              <p class="p-style">{{ content.local.excerpt }}</p>
+            </div>
+          </div>
+          {% endif %} 
+          {% endfor %}
+        </div>
+        {# <div class="third-p-section">
+          {% for content in contents %} 
+          {% if loop.index is odd %}
           <div class="line-num">
             <div>
               <div class="white-back">
@@ -81,10 +126,9 @@
               </div>
             </div>
           </div>
-        </div>
-        {% endif %} {% endfor %}
-
-        <img src="public\images\about3.webp" alt="\" />
+          {% endif %} 
+          {% endfor %}
+        </div> #}
       </div>
     </div>
     {% endcontents %} {% contents type="factory" limit="4" %}

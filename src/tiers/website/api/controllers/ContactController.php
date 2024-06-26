@@ -9,11 +9,11 @@ class ContactController extends Controller
 {
     public function actionTest()
     {
-        $postData = Yii::$app->request->post();
-        $name = $postData['name'];
-        $email = $postData['email'];
-        $phone = $postData['phone'];
-        $message = $postData['message'];
+        $formData = Yii::$app->request->post('formData');
+        $name = $formData['name'];
+        $email = $formData['email'];
+        $phone = $formData['phone'];
+        $message = $formData['message'];
         $htmlBody = "
             <html>
             <head>
