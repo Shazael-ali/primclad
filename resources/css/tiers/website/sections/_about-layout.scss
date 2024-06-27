@@ -140,19 +140,18 @@
         height: 100%;
         display: flex;
         overflow: hidden;
-  
         position: relative;
-        /* To contain the buttons within the carousel */
+        margin-bottom: 4vw;
         .carousel-inner {
             display: flex;
             overflow: visible;
             transition: transform 0.5s ease;
+            height: 27vw ;
             .eee {
                 position: relative;
-                min-width: 50%;
-                /* To display three images side by side */
+                width: 30vw;
                 height: 100%;
-                padding: 5%;
+                margin-inline: 2vw;
             @media (max-width:767px){
                 min-width: 100%;
             }
@@ -182,7 +181,7 @@
         font-size: 70px;
         font-weight: bolder;
         text-align: center;
-        /* font-family: sans-serif; */
+        margin-bottom: 4vw;
       }
 
       
@@ -195,7 +194,6 @@
         align-items: center;
         width: 80%;
         right: 0;
-        /* Set the alpha value here */
         padding: 10px;
       }
     
@@ -206,9 +204,9 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        width: 90%;
+        width: 70%;
+        margin: auto;
         right: 0;
-        padding-left: 15%;
         color: #ffffff;
         z-index: 10;
         opacity: 0;
@@ -216,8 +214,8 @@
         transition: opacity 0.5s, transform 0.5s;
       }
       .ratios{
-        height: 20vw ;
-        width: 10vw;
+        height: 100%;
+        width: 100%;
       }
       .ratios {
         &:after {
@@ -225,7 +223,6 @@
             position: absolute;
             width: 80%;
             height: 0;
-            /* Change 'top' to 'bottom' */
             left: 10%;
             background: rgba(5, 5, 5, 0.3);
             opacity: 0;
@@ -243,12 +240,8 @@
             opacity: 1;
           }
           &::after {
-            height: 86.7%;
-      
-            /* Remove the black background */
+            height: 100%;
             opacity: 1;
-            /* Set opacity to 0 to make the background disappear */
-            /* Remove the transition properties if you don't want the fading effect */
             transition: height 1s;
             -webkit-transition: height 1s;
           }
@@ -362,7 +355,7 @@
       }
 
       .carousel-inner .eee {
-        min-width: 100%;
+       
         /* Display one image in full screen */
       }
 

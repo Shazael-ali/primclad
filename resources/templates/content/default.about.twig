@@ -131,18 +131,19 @@
         </div> #}
       </div>
     </div>
-    {% endcontents %} {% contents type="factory" limit="4" %}
+    {% endcontents %} 
+    {% contents type="factory" %}
     <h1 id="factory">Factory</h1>
     <div class="carousel container">
       <button style="z-index: 2; background-color: none" class="carousel-prev">
         &lt; |
       </button>
 
-      <div class="carousel-inner">
+      <div class="carousel-inner factory-carousel">
         {% for content in contents %}
         <div class="eee">
           <div class="ratios ratios-1x1">
-            <img class="carou-img" src="{{ content.attrs.image.url }}" alt="" />
+            <img class="" src="{{ content.attrs.image.url }}" alt="" />
             <div class="overlays">
               <h2 class="title">{{ content.local.title }}</h2>
               <p class="description">{{ content.local.excerpt }}</p>
