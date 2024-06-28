@@ -21,12 +21,19 @@
           <div class="col-12 col-lg-6 details-image">
 		   <div class="swiper-container gallery-top">
 			<div class="swiper-wrapper">
+			{% if content.attrs.gallery %}
 			{% for image in content.attrs.gallery %}
 					<div class="swiper-slide slidy-up">
 					    <div class="swiper-slide-container slidy " style='background-image: url("{{image.url}}");'> 
 						</div>
 					</div>
 			{% endfor %}
+			{% else %}
+			        <div class="swiper-slide slidy-up">
+					    <div class="swiper-slide-container slidy " style='background-image: url("{{content.image.url}}");'> 
+						</div>
+					</div>
+			{% endif %}
                     {# <div class="swiper-slide slidy-up">
 					    <div class="swiper-slide-container slidy" style='background-image: url("{{ 'images/2.jpg' | alias }}");'> </div></div>
                     <div class="swiper-slide slidy-up"><div class="swiper-slide-container slidy" style='background-image: url("{{ 'images/3.jpg' | alias }}");'> </div></div> #}

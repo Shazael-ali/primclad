@@ -31,5 +31,5 @@
   content.attrs.top == '0' %} {% set i = i + 1 %} {% endif %} {% endfor %} {%
   endcontents %} {% endcontents %} {% set totalPages = ( i / 4 ) | round(0,
   'ceil') %}
-  {{ "website/Articles" | vue({length:  contentLength , totalPages : totalPages }) }}
+  {{ "website/Articles" | vue ({length:  contentLength , totalPages : totalPages }) }}
 </div>

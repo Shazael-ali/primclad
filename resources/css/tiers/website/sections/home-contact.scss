@@ -2,7 +2,6 @@
     background-color: #e9eff2;
     .content_info{
         width: 45vw ;
-        padding-right: 15vw;
         @media (max-width:767px){
             padding-right: 0vw ;
             padding-top: 3vh;
@@ -10,7 +9,7 @@
         .contact-data{
             width: fit-content ;
             font-size: 1.2em;
-            margin-bottom: 4vw !important;
+            margin-bottom: 20px  !important;
             a{
                 @media (max-width:767px){
                     margin-left: 0px ;
@@ -19,6 +18,11 @@
                 color: black !important ;
                 margin-left: 22px ;
             }
+        }
+        .mapi{
+            border-radius: 20px ;
+            width: 28vw;
+            height: 16vw;
         }
     }
     .contact-section{

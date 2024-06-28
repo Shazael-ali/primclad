@@ -3,6 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <section style="margin-top: 60px">
   <div class="projects">
+ {# <div class="active">{{ language() }}</div> #}
     <div class="side-bar">
       <ul>
         {% categories type="project"  limit="20" %}
@@ -19,8 +20,17 @@
         {% endfor %} {% endcategories %}
       </ul>
     </div>
-    <div class="card-cont container">
-      {{ "website/projects" | vue }}
-    </div>
+    <div class="card-cont container" data-lang="{{ language() }}">
+  {% set lang = language() %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const container = document.querySelector('.card-cont');
+      const lang = container.getAttribute('data-lang');
+      console.log("hon", lang);
+    });
+  </script>
+  {{ "website/projects" | vue ({langu: lang }) }}
+</div>
+
   </div>
 </section>

@@ -24,7 +24,7 @@
         min-height: $minHeight;
         .container{
             .row-menu{
-                width: 83vw;
+                width: 85.5vw;
                 .frontt{
                     z-index: 10000;
                 }
@@ -301,6 +301,7 @@
             a{
                 text-decoration: none;
                 padding-right: 7px;
+                margin-right: 7px;
                 @media (max-width: 750px) {
                   padding-right: 0px;
             }  
@@ -430,10 +431,10 @@
     }
 
     .text-ligne-1::before {
-        content: 'AboutUs';
+        content: '';
     }
     .text-ligne-2::before {
-        content: 'Projects';
+        content: '';
     }
 }
 

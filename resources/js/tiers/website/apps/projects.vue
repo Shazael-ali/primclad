@@ -1,11 +1,18 @@
 <script setup lang="ts">
-import { nextTick, onMounted } from "vue";
+import { nextTick, onMounted, defineProps } from "vue";
 import { api } from "@/lib/api";
 import { ref } from "vue";
 import $ from "jquery";
 import { metadata, translate } from "@/lib/metadata";
-const imagesPath = metadata()?.url?.base.absolute;
 
+const props = defineProps({
+  langu: {
+    type: String,
+    required: true,
+  },
+});
+
+const imagesPath = metadata()?.url?.base.absolute;
 const projects = ref<any>([]);
 const categoriesExcerpt = ref();
 const categoriesSubtitle = ref();
@@ -13,19 +20,20 @@ const categoriesImage = ref();
 const Cid = ref("");
 
 const loadProjects = (cid = "") => {
+  let apiUrl = `/projects?expand=local,categories,categories.local&sort=position,local.title&cid=${cid}&lang=${props.langu}`;
+
+  console.log('Lang prop value:', props.langu);
+  console.log('API URL:', apiUrl);
+
   api()
-    .get(
-      `/projects?expand=local,categories,categories.local&sort=position,local.title&cid=${cid}`
-    )
+    .get(apiUrl)
     .then((response: any) => {
       const data = response.data;
+      console.log('Response data:', data);
+
       $(".project-item").fadeOut(200, function () {
         projects.value = data;
-        // categoriesExcerpt.value = data[0]?.categories.at(0).local.excerpt;
-        // categoriesImage.value = data[0]?.categories.at(0).attrs.image.url;
         categoriesSubtitle.value = data[0]?.categories[0].local.title;
-        // console.log(categoriesExcerpt);
-        // console.log(categoriesImage);
         nextTick(() => {
           $(".project-item").fadeIn(200);
         });
@@ -35,6 +43,7 @@ const loadProjects = (cid = "") => {
       console.error("API call failed:", error);
     });
 };
+
 const init = () => {
   const items = document.querySelectorAll(".category-link");
   items.forEach((item: any) => {
@@ -50,21 +59,16 @@ const init = () => {
       Cid.value = cid;
 
       console.log("cidii" + Cid.value);
-      loadProjects(cid); // Use data-cid from the clicked element
+      loadProjects(cid);
 
-      // Modify the URL to /course-page without cid parameter
-      history.pushState({}, document.title, "/projects");
+      history.pushState({}, document.title, `/${props.langu === 'ar' ? 'ar/' : ''}projects`);
     });
   });
 
-  // Check if the URL is '/course-page' and load courses for the first cid if no cid parameter is present
   const urlParams = new URLSearchParams(window.location.search);
   const urlCid = urlParams.get("cid");
-  if (window.location.pathname === "/projects" && urlCid === null) {
-    const coursesLink = document.querySelector(".category-link");
-    if (coursesLink) {
-      loadProjects(); // Load projects for the first cid found
-    }
+  if ((window.location.pathname === "/projects" || window.location.pathname === "/ar/projects") && urlCid === null) {
+    loadProjects();
   }
 };
 
@@ -78,11 +82,13 @@ onMounted(() => {
       elementWithUrlCid.classList.add("active");
       loadProjects(urlCid);
     }
+  } else {
+    loadProjects();
   }
 });
 </script>
 <template>
-  
+
   <section class="">
     <div class="tab-content py-3" id="myTabContent">
       <div data-slug="front-line">
@@ -111,14 +117,15 @@ onMounted(() => {
           <div class="prj">
             <img :src="content.attrs.image.url" alt="" class="prj-img" />
             <div class="prj-desc">
-               <h3 class="prj-name">{{ content.local.title }}</h3>
+               <h3 class="prj-name">
+                  {{ content.local.title }}
+               </h3>
                <!-- <p class="prj-p">{{ content.local.excerpt }}</p> -->
                <button class="prj-details-btn">
                   <a :href="'/Contents/' + content.id">{{translate('Details')}} </a>
-              </button>
+               </button>
             </div>
           </div>
-
           <!-- <div class="project-card">
              <div class="front">
               <img :src="content.attrs.image.url" alt="" />
@@ -141,6 +148,7 @@ onMounted(() => {
       </div>
     </section>
   </section>
+
 </template>
 <style scoped lang="scss">
 .prj-col{
@@ -168,7 +176,7 @@ onMounted(() => {
           padding-top: 0.6vw;
           .prj-name{
             color : #1077ac ;
-            font-size : 1.3em;
+            font-size : 1.5em;
             font-family: "PT Sans", sans-serif;
             font-weight: bold;
             margin: auto;
