@@ -16,20 +16,20 @@
 {{ seo('home-' ~ language(), this.title, "", [], true) }}
 {{ "about-layout" | layoutClass }}
 <div class="home-page">
-  <div data-aos="zoom-in-up" data-aos-duration="1000">
+  {# <div data-aos="zoom-in-up" data-aos-duration="1000"> #}
     {% include "default.home.1.twig" %}
-  </div>
-  {% contents type="project" %}
-  <div class="swiper container" data-aos="zoom-in-up" data-aos-duration="1000">
+  {# </div> #}
+ 
+  <div class="swiper container" id="featuresSwiper">
     <div class="swiper-wrapper">
-      {% for content in contents %}
-
+    {% contents  type="project" %}
+     {% for content in contents %} 
       <div class="swiper-slide">
         <div class="item">
           <div class="icon-container">
             <img
               class="image"
-              src="public\images\speaker.png"
+              src="{{ 'images/speaker.png' | alias }}"
               alt="News Icon"
             />
             <div class="line"></div>
@@ -51,7 +51,7 @@
       <div class="swiper-slide">
         <div class="item">
           <div class="icon-container">
-            <img class="image" src="public\images\war2a.png" alt="News Icon" />
+            <img class="image" src="{{ 'images/war2a.png' | alias }}" alt="News Icon" />
             <div class="line"></div>
           </div>
           <div class="title">{{"Projects" | t}}</div>
@@ -68,11 +68,26 @@
           </div>
         </div>
       </div>
-
       {% endfor %}
+       {% endcontents %}
     </div>
   </div>
-  {% endcontents %} 
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var featuresSwiper = new Swiper('#featuresSwiper', {
+      loop: true, 
+      slidesPerView: "auto", 
+      spaceBetween: 30,
+      autoplay: {
+        delay: 3000, 
+      },
+      speed: 3000, 
+    });
+  });
+</script>
+<style>
+   
+</style>
   {% contents  type="project" %}
   <div class="latest-prj-sec container" >
     <h2 class='h2-latest-prj'>{{"Check Our Latest Projects" | t}}</h2>
@@ -123,12 +138,30 @@
           <h5 class="card-title">
             {{ content.local.title }}
           </h5>
-          <p class="card-desc">
+          {# <p class="card-desc">
              {{ content.local.excerpt }}
-          </p>
+          </p> #}
           <div class="card-more-div">
+          {% if language() == "ar" %}
             <a class="card-more-a" href="/default/content?id={{ content.id }}">
-              More Details
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-arrow-right"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"
+                />
+              </svg>
+              {{"More Details" | t}}
+            </a>
+          {% else %}
+            <a class="card-more-a" href="/default/content?id={{ content.id }}">
+              {{"More Details" | t}}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
@@ -143,6 +176,7 @@
                 />
               </svg>
             </a>
+          {% endif %}
           </div>
         </div>
       </div>
@@ -171,7 +205,7 @@
         prevEl: '.swiper-button-prev',
       },
       autoplay: {
-        delay: 500000,
+        delay: 5000,
         disableOnInteraction: false,
       },
       breakpoints: {
@@ -209,49 +243,12 @@
 
  {% endif %}
   </div>
-    {# <div id="carouselExampleInterval" class="carousel slide"  data-bs-ride="carousel">
-      <div class="carousel-inner">
-        {% set count = 0  %}
-        {% for content in contents %} 
-          {% if loop.index0 == 0 %}
-            <div class="carousel-item active">
-           {% else %}
-            <div class="carousel-item ">
-           {% endif %}
-            {% set count = count + 1 %}
-             <div class="hole-card">
-               <div class="card-pic">
-                 <img
-                        class="card-img-top"
-                        src="{{ content.attrs.image.url }}"
-                        alt=""
-                 />
-               </div>
-               <div class="card-body overloy">
-                 <h5 class="card-title ">
-                        {{ content.local.title }}
-                 </h5>
-                 <div class='card-more-div'>
-                   <a class='card-more-a' href="/default/content?id={{ content.id }}">
-                        More Details  
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
-                        </svg>
-                   </a>
-                 </div>
-               </div>
-             </div>
-          </div>
-        {% endfor %}
-      </div>
-    </div> #}
     {% endcontents %}
     <div class="contact-container">
       <div class="contact-section container">
       <div
         class="contact-from container"
-        data-aos="fade-down-right"
-        data-aos-duration="1000">
+        >
         <h1 >{{"Any Questions ?" | t}}</h1>
         <div>
           {{ "website/ContactForm2" | vue }}
@@ -260,8 +257,7 @@
       {% content "cms.contents.default.contact" %}
       <div
         class="content_info "
-        data-aos="zoom-in-up"
-        data-aos-duration="1000">
+        >
         <h2>{{"Contact Us" | t}}</h2>
         <p class='contact-data'>
            <svg xmlns="http://www.w3.org/2000/svg" class="row" style='margin:auto; margin-bottom:11px; ' width="26" height="26" fill="#E74947" class="bi bi-envelope" viewBox="0 0 16 16">

@@ -57,8 +57,8 @@ const send = () => {
     if(valid){
       console.log(model.value?.data);
       const formData = { ...model.value?.data }; 
-      api().post('contact/test', {formData}).then((res) => {console.log(res)
-        successToast(translate('success'));
+      api().post('/form/send-form', {formData}).then((res) => {console.log(res)
+        successToast(translate('successvue'));
         destroyModel();
         nextTick(() => {
         newModel();
@@ -123,9 +123,12 @@ onUnmounted(() => {
 }
 .form-row1{
   @media (max-width:767px){
-    height: 167px ;
+    height: 167px !important ;
   }
-  height: 5.5vw;
+  @media (max-width:990px){
+    height:169px !important;
+  }
+  height: 83px !important;
 }
 .field-wrapper-name{
   @media (max-width:767px){
@@ -170,6 +173,7 @@ onUnmounted(() => {
   width: 15vw !important;
   border: 0px !important;
   box-shadow:  1px 1px 1px #bcbbbb !important;
+  border-radius: 9px !important;
 }
 #ContactForm2 {
   @media (max-width:767px){
@@ -197,6 +201,7 @@ onUnmounted(() => {
     .field-wrapper-message,
     .field-wrapper-email {
       width: 100%;
+      height: 96px;
       .input-group {
         height: 100%;
         input {
@@ -230,7 +235,7 @@ onUnmounted(() => {
       }
       .mail {
         width: 100%;
-        height: 20%;
+        height: 41%;
       }
       .message {
         @media (max-width:767px){

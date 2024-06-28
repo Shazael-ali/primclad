@@ -1,7 +1,7 @@
 {# #}
 <section class="about_section">
   {% content "cms.contents.default.about.1" %}
-  <div class="about container">
+رشمع  <div class="about container">
     <div class="part1">
       <div>
         <h1 id="overview">
@@ -42,7 +42,7 @@
 
     <div class="third_part text-center">
       <div class="third_p_1">
-        <h2 id="factory" style="color: #1077ac">Values</h2>
+        <h2 id="factory" style="color: #1077ac">{{"Values" | t}}</h2>
         <div class="third-p-section">
           {% for content in contents %} 
           {% if loop.index is odd %}
@@ -65,24 +65,45 @@
             </div>
           </div>
           {% else %}
-          <div class="line-num" style="margin-left:40% ;">
-          <div>
-              <div class="white-back">
-                {% if loop.index < 9 %}
-                <h1 class="number-on" style="color: #1077ac">
-                  0{{ loop.index }}
-                </h1>
-                {% else %}
-                <h1 class="number-on" style="color: #1077ac">
-                  {{ loop.index }}
-                </h1>
-                {% endif %}
-              </div>
-            </div>
-            <div class="third-p-2">
-              <p class="p-style">{{ content.local.excerpt }}</p>
-            </div>
-          </div>
+             {% if language() == "ar" %}
+             <div class="line-num" style="margin-right:40% ;">
+               <div>
+                 <div class="white-back">
+                   {% if loop.index < 9 %}
+                   <h1 class="number-on" style="color: #1077ac">
+                     0{{ loop.index }}
+                   </h1>
+                   {% else %}
+                   <h1 class="number-on" style="color: #1077ac">
+                     {{ loop.index }}
+                   </h1>
+                   {% endif %}
+                 </div>
+               </div>
+               <div class="third-p-2">
+                 <p class="p-style">{{ content.local.excerpt }}</p>
+               </div>
+             </div>
+             {% else %}
+             <div class="line-num" style="margin-left:40% ;">
+               <div>
+                 <div class="white-back">
+                   {% if loop.index < 9 %}
+                   <h1 class="number-on" style="color: #1077ac">
+                     0{{ loop.index }}
+                   </h1>
+                   {% else %}
+                   <h1 class="number-on" style="color: #1077ac">
+                     {{ loop.index }}
+                   </h1>
+                   {% endif %}
+                 </div>
+               </div>
+               <div class="third-p-2">
+                 <p class="p-style">{{ content.local.excerpt }}</p>
+               </div>
+             </div>
+             {% endif %}
           {% endif %} 
           {% endfor %}
         </div>
@@ -131,19 +152,16 @@
         </div> #}
       </div>
     </div>
-    {% endcontents %} 
-    {% contents type="factory" %}
-    <h1 id="factory">Factory</h1>
+    {% endcontents %} {% contents type="factory" limit="4" %}
+    <h1 id="factory">{{"Factory" | t }}</h1>
     <div class="carousel container">
-      <button style="z-index: 2; background-color: none" class="carousel-prev">
-        &lt; |
-      </button>
+    
 
-      <div class="carousel-inner factory-carousel">
+      <div class="carousel-inner">
         {% for content in contents %}
         <div class="eee">
           <div class="ratios ratios-1x1">
-            <img class="" src="{{ content.attrs.image.url }}" alt="" />
+            <img class="carou-img" src="{{ content.attrs.image.url }}" alt="" />
             <div class="overlays">
               <h2 class="title">{{ content.local.title }}</h2>
               <p class="description">{{ content.local.excerpt }}</p>
@@ -154,7 +172,7 @@
         {% endfor %}
       </div>
 
-      <button class="carousel-next">| &gt;</button>
+     
     </div>
 
     {% endcontents %}

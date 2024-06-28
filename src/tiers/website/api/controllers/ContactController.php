@@ -16,11 +16,10 @@ class ContactController extends Controller
     $phone = $formData['phone'];
     $message = $formData['message'];
 
-    $htmlBody = "
-        <html>
+    $htmlBody = 
+       "<html>
         <head>
             <style>
-                /* ... (CSS styles) */
             </style>
         </head>
         <body>
@@ -33,11 +32,9 @@ class ContactController extends Controller
                 <p>$message</p>
             </div>
         </body>
-        </html>
-    ";
+        </html>";
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        // Handle invalid email error
         return "Invalid email address";
     }
 

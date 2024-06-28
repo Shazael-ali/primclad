@@ -96,22 +96,22 @@
 				<p class="description" > {{content.local.excerpt}}  </p>
 			{% if content.attrs.location %}
 			<div class="location">
-             <span> Location :  </span>  {{content.attrs.location}}
+             <span> {{"Location" | t}} :  </span>  {{content.attrs.location}}
 			</div>
 			{% endif %}
 			{% if content.attrs.year %}
 			<div class="year">
-             <span>Year :  </span>   {{content.attrs.year}}
+             <span>{{"Year" | t}} :  </span>   {{content.attrs.year}}
 			</div>
 			{% endif %}
 			{% if content.attrs.bua %}
 			<div class="bua">
-             <span>BUA :  </span> {{content.attrs.bua}}
+             <span>{{"BUA :" | t}}  </span> {{content.attrs.bua}}
 			</div>
 			{% endif %}
 			{% if content.attrs.projectValue %}
 			<div class="projectValue">
-              <span>Project Value :  </span>{{content.attrs.projectValue}}
+              <span>{{"Project Value" | t}} :  </span>{{content.attrs.projectValue}}
 			</div>
 			{% endif %}
 

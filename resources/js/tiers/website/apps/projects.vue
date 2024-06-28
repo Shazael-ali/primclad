@@ -6,7 +6,6 @@ import $ from "jquery";
 import { metadata, translate } from "@/lib/metadata";
 const imagesPath = metadata()?.url?.base.absolute;
 
-// Define your variables
 const projects = ref<any>([]);
 const categoriesExcerpt = ref();
 const categoriesSubtitle = ref();
@@ -96,7 +95,7 @@ onMounted(() => {
               <span class="subtitle-cat">{{translate('All')}}</span>
             </div>
             <div v-else class="title-projects">
-              <a href="/projects">Projects /</a>
+              <a href="/projects">{{translate('Projects')}} /</a>
               <span class="subtitle-cat"> {{ categoriesSubtitle }}</span>
             </div>
           </span>
@@ -113,9 +112,9 @@ onMounted(() => {
             <img :src="content.attrs.image.url" alt="" class="prj-img" />
             <div class="prj-desc">
                <h3 class="prj-name">{{ content.local.title }}</h3>
-               <p class="prj-p">{{ content.local.excerpt }}</p>
+               <!-- <p class="prj-p">{{ content.local.excerpt }}</p> -->
                <button class="prj-details-btn">
-                  <a :href="'/Contents/' + content.id">Details </a>
+                  <a :href="'/Contents/' + content.id">{{translate('Details')}} </a>
               </button>
             </div>
           </div>
@@ -169,11 +168,12 @@ onMounted(() => {
           padding-top: 0.6vw;
           .prj-name{
             color : #1077ac ;
-            font-size : 1.6em;
+            font-size : 1.3em;
             font-family: "PT Sans", sans-serif;
             font-weight: bold;
             margin: auto;
-            width: fit-content;
+            width: 100%;
+            text-align: center;
           }
           .prj-p{
             padding-inline: 20px ;
