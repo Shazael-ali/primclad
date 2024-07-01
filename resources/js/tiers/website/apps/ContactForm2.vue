@@ -58,7 +58,7 @@ const send = () => {
       console.log(model.value?.data);
       const formData = { ...model.value?.data }; 
       api().post('/form/send-form', {formData}).then((res) => {console.log(res)
-        successToast(translate('successvue'));
+        successToast(translate('Submited'));
         destroyModel();
         nextTick(() => {
         newModel();

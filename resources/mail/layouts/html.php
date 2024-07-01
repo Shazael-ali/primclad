@@ -14,7 +14,7 @@ if (isset($message)) {
     $cid = $message->embed($logo);
    } 
    else {
-    $cid = $baseUrl . '/images/mail-logo.png';
+    $cid = $baseUrl . '/images/logo.svg';
    }
 
 try {

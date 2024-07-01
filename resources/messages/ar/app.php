@@ -25,7 +25,7 @@ return [
     "Contact Us"=>"معلومات الاتصال",
     "News"=>"أخبارنا",
     "News Articles"=> "الاخبار",
-    
+    "Submited"=>"تم أرسال",
     "Overview"=>"من نحن ؟",
     "Missions"=>"رسالتنا",
     "Visons"=>"رؤيتنا",

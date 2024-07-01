@@ -142,6 +142,8 @@ loadBlogCards(currentPage);
   -->
 </template>
 <style scoped lang="scss">
+.artcls-section{
+  padding-bottom: 26px ;
 .artcl-row{
   padding-inline: 8vw;
   margin-bottom: 1vw;
@@ -160,6 +162,9 @@ loadBlogCards(currentPage);
     }
   }
 }
+}
+
+
 .news-row{
   margin-bottom: 2vw;
 }

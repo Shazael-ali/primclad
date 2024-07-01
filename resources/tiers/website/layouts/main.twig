@@ -129,17 +129,26 @@
 	</div> #}
 
 </div></div><div class="subs">
-<div class="sub-cat " data-target="about-link">
+<div class="sub-cat-abt " data-target="about-link">
 	<div class="text-ligne-1"></div>
 	{{ "Overview" | t | link('/about#overview', {}, {class: 'category_names scroll-to'}) }}
 	{{ "Missions" | t | link('/about#mission', {}, {class: 'category_names scroll-to'}) }}
 	{{ "Visons" | t | link('/about#vision', {}, {class: 'category_names scroll-to'}) }}
 	{{ "Values" | t | link('/about#values', {}, {class: 'category_names scroll-to'}) }}
 	{{ "Factory" | t | link('/about#factory', {}, {class: 'category_names scroll-to'}) }}
-
+{% if language() == "ar" %}
+<style>
+.sub-cat-abt a {
+	 margin-right: 31vw ;
+}
+.sub-cat-prj a {
+	 margin-right: 41vw;
+}
+</style>
+{% endif %}
 	
 </div>
-<div class="sub-cat " data-target="projects-link">
+<div class="sub-cat-prj " data-target="projects-link">
 	<div class="text-ligne-2"></div>
 	{% categories type="project" limit="20" %}
 	{% for item in categories %}
@@ -153,20 +162,20 @@
 	  {% endfor %}
 	{% endcategories %}
 </div></div></header>{% endif %}<main class="body-wrapper">{{ content | raw }}</main><footer class="footer-wrapper"><div class="container"><div class="row footer-1">
-<div class="col-lg-6 col-12">
+<div class="col-lg-6 col-md-6 col-12">
 	<div class="footer-logo"></div>
 </div>
-<div class="left left1 col-lg-6 col-12 ">
+<div class="left left1 col-lg-6 col-md-6 col-12 ">
 	{{ "About"  | t | link('/default/content	',{id: 'cms.contents.default.about.1'}) }}
 	{{ "Projects" | t | link('/default/contents',{type:'project'}) }}
 	{{ "News" | t | link('/default/contents',{type:'news'}) }}
-	{{ "Contact US" | t | link('/default/content',{id: 'cms.contents.default.contact'})}}
+	{{ "Contact us" | t | link('/default/content',{id: 'cms.contents.default.contact'})}}
 
 </div></div><div class="row right-row ">
-<div class="col-lg-6 col-12 ">
+<div class="col-lg-6 col-12 col-md-6">
 	{{"All rights are reserved" | t }}
 </div>
-<div class="col-lg-6 col-12 left powerdd">
+<div class="col-lg-6 col-md-6 col-12 left powerdd">
 	{{"Powered by" | t}}
 	<a href="https://codendot.com" class="a-c">
 		<b>{{"Codendot" | t}}</b>

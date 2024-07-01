@@ -23,8 +23,8 @@
         z-index: 20;
         min-height: $minHeight;
         .container{
+            width: 86vw !important;
             .row-menu{
-                width: 85.5vw;
                 .frontt{
                     z-index: 10000;
                 }
@@ -45,7 +45,11 @@
                     z-index: 10000;
                     margin: auto;
                     width: fit-content;      
-                    .sub-cat{
+                    .sub-cat-abt{
+                        position: relative;
+                        // width: 30vw ;
+                       }
+                       .sub-cat-prj{
                         position: relative;
                         // width: 30vw ;
                        }
@@ -158,10 +162,11 @@
         .subs {
             position: relative;
     
-            .sub-cat {
+            .sub-cat-abt {
                 position: absolute;
                 top: -240px;
-                height: 0;
+                height: 16vw;
+                padding-bottom: 1vw;
                 width: 100vw;
                 left: 0;
                 opacity: 0;
@@ -170,20 +175,19 @@
                 flex-flow: column;
                 justify-content: center;
                 color: rgb(49, 49, 131);
-                //font-size: 23px;
                 font-weight: bold;
                 background: $white;
                 transition: height 0.3s ease, opacity 0.3s ease;
                 a{
                     text-decoration: none !important;
+                    width: 112px;
+                    margin-left: 31vw;
                 }
 
                 .category_names {
                     font-size: 20px;
-                    margin-top: 1%;
-                    color:  $primary;
-                    // width: 0%;
-                 
+                    margin-bottom: 1vw;
+                    color:  $primary;    
                   }
                 .active-sub{
                     color: aqua;
@@ -192,10 +196,7 @@
                 &.active {
                     top:0px ;
                     opacity: 1;
-                    /* Change opacity to 1 to make the dropdown visible */
-                    height: 40vh;
-                    /* Set the maximum height you want */
-                    // transform: translateY(0);
+                    height: fit-content;
                 }
 
                 >a {
@@ -203,7 +204,48 @@
                     // width: 0%;
                 }
             }
+            .sub-cat-prj {
+                position: absolute;
+                top: -240px;
+                height: 16vw;
+                padding-bottom: 1vw;
+                width: 100vw;
+                left: 0;
+                opacity: 0;
+                text-align: center;
+                display: flex;
+                flex-flow: column;
+                justify-content: center;
+                color: rgb(49, 49, 131);
+                font-weight: bold;
+                background: $white;
+                transition: height 0.3s ease, opacity 0.3s ease;
+                a{
+                    text-decoration: none !important;
+                    width: 112px;
+                    margin-left: 41vw;
+                }
 
+                .category_names {
+                    font-size: 20px;
+                    margin-bottom: 1vw;
+                    color:  $primary;    
+                  }
+                .active-sub{
+                    color: aqua;
+                }
+
+                &.active {
+                    top:0px ;
+                    opacity: 1;
+                    height: fit-content;
+                }
+
+                >a {
+                    text-decoration: none;
+                    // width: 0%;
+                }
+            }
 
         }
         
@@ -271,7 +313,7 @@
             @media (max-width: 767px) {
                 display: none;
             }
-            width: 7vw ;
+            width: 100px ;
             display: block;
             background: $logo;
             background-size: 100px 75px;
@@ -364,8 +406,8 @@
                         width: 83px !important;
                     }
                       border: 0px solid #1077AC;
-                      width: 20.4vw;
-                      height: 9.5vw;
+                      width: 83px;
+                      height: 45px;
                       border-radius: 20px;
                       color: #1077AC;
                       padding: 5px;

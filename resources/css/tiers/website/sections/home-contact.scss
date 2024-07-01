@@ -23,6 +23,10 @@
             border-radius: 20px ;
             width: 28vw;
             height: 16vw;
+            @media (max-width:991px){
+                height: 119vw;
+                width: 81vw;
+            }
         }
     }
     .contact-section{
@@ -69,7 +73,7 @@
             color: #1077AC !important;
             text-align: center !important;
             font-size: 30px;
-            margin-bottom: 4.1vw !important;
+            margin-bottom: 2.9vw !important;
             margin-top: 2rem;
             font-weight: 600 !important;
             font-family: "PT Sans", sans-serif;

@@ -5,12 +5,18 @@
       .swiper-slide{
         padding: 0px;
         width: 24vw !important;
+        @media (max-width: 767px) {
+           width: 65vw !important;
+        }
       }
      
         .title {
           color: #1077AC;
           font-size: 27px;
           font-weight: bold;
+          @media (max-width: 991px) {
+            font-size:1.5em ;
+          }
         }
     
         .arrow-icon {
@@ -41,6 +47,15 @@
         margin: 5%;
         border: 2px solid white;
         box-shadow: 3px 3px 3px 3px gainsboro;
+        @media (max-width: 991px) {
+          padding-bottom: 0px !important;
+          height: 310px !important;
+        }
+        .title{
+          @media (max-width: 991px) {
+            font-size:1.5em ;
+          }
+        }
         &:hover {
           background-color: white;
           transition: 0.5s;
