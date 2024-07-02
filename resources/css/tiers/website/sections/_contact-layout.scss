@@ -1,5 +1,8 @@
 .contact-container{
     .contact-section{
+        @media(max-width:1200px){
+        padding-block: 11vw  !important;
+    }
         .contact-from{
           @media(max-width:767px){
             margin-top: 19vw;
