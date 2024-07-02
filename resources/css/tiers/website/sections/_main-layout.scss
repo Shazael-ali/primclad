@@ -181,7 +181,7 @@
                 a{
                     text-decoration: none !important;
                     width: 112px;
-                    margin-left: 31vw;
+                    margin-left: 29.5vw;
                 }
 
                 .category_names {
@@ -229,7 +229,7 @@
                 .category_names {
                     font-size: 20px;
                     margin-bottom: 1vw;
-                    color:  $primary;    
+                    color:  #1077AC !important;    
                   }
                 .active-sub{
                     color: aqua;
@@ -394,7 +394,7 @@
                 align-items: center;
                 gap: 0px;
                 margin-right: 3%;
-    
+                margin-left: 2vw;
                 >a {
                     iconify-icon {
                         font-size: 24px;

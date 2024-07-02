@@ -3,7 +3,7 @@ import { language } from "@/lib/metadata";
 import Offcanvas from "@/modules/bootstrap/components/Offcanvas.vue";
 import ToggleButton from "@/modules/bootstrap/components/ToggleButton.vue";
 import { defineProps, ref } from "vue";
-
+import { metadata, translate } from "@/lib/metadata";
 interface Item {
   label: string;
   url: string;
@@ -64,7 +64,7 @@ const handleLinkClick = () => {
       >
         <ul class="nav-menu">
           <li v-for="(item, i) in list" :key="i">
-            <a :href="item.url" class="mobile-title">{{ item.label }}</a>
+            <a :href="item.url" class="mobile-title">{{translate(item.label) }}</a>
             <div v-if="item.label === 'Products'" class="categories-item"></div>
             <span
               v-if="item.subtitles && item.label === 'About'"
@@ -79,7 +79,7 @@ const handleLinkClick = () => {
                   @click="handleLinkClick"
                   :href="subtitle.url"
                   class=".scroll-to"
-                  >{{ subtitle.label }}</a
+                  >{{ translate(subtitle.label) }}</a
                 >
               </span>
             </span>

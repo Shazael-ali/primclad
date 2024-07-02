@@ -28,7 +28,10 @@ return [
     "Submited"=>"تم أرسال",
     "Overview"=>"من نحن ؟",
     "Missions"=>"رسالتنا",
-    "Visons"=>"رؤيتنا",
+    "Visions"=>"رؤيتنا",
+    "Mission"=>"رسالتنا",
+    "Vision"=>"رؤيتنا",
+
     "Values"=>"قيمنا",
     "Factory"=>"مصنعنا",
 

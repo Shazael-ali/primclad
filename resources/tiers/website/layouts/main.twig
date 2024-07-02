@@ -44,10 +44,14 @@
 			   <div class='language-btn'>
 	           <select id="language-selector">
 			       {# <option>Lang</option> #}
-                   {% for item in languages() %}
+                  {% for item in languages() %}
                        <option value="{{ url.current({language: item.value}) }}" 
 				        	{% if item.value == language()%}selected{% endif %}>
+							{% if item.label == "Arabic"%}
+							العربية
+							{% else %}
                             {{ item.label }}
+							{% endif %}
                        </option>
                    {% endfor %}
                </select>

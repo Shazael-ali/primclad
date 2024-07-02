@@ -160,6 +160,7 @@ loadBlogCards(currentPage);
     padding-top: 1vw;
     .h2-artcl{
       color: #1077ac;
+      margin-top: 17px;
     }
     .p-artcl{
 
