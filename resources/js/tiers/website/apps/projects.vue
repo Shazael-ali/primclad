@@ -171,7 +171,7 @@ onMounted(() => {
          margin: auto;
          .prj-img{
           width: 100%;
-          height: 20vw;
+          height: 15vw;
           border-radius: 20px 20px 0px 0px ;
          }
          .prj-desc{

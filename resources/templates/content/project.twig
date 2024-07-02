@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 	{%  content get('id') %}
 	<div class="top-title container">
-	 <a href="/projects">Projects</a>	 /          <a href="/projects?cid={{content.categories | map(cat => cat.id) | join(', ') }}">
+	 <a href="/projects">{{"Projects" | t}}</a>	 /          <a href="/projects?cid={{content.categories | map(cat => cat.id) | join(', ') }}">
 			{{content.categories | map(cat => cat.local.title) | join(', ') }} </a> / <span>{{content.local.title}}</span> 
 
 	</div>
@@ -123,7 +123,7 @@
 			{% endif %}
 
 		</div>
-		<div class="buttons col-12 col-lg-1">
+		{# <div class="buttons col-12 col-lg-1">
 		     <div class='row button-row'>
 			   <div class='prev-btn col-12' style="background-image: url('{{ 'images/Arrow.svg' | alias }}');transform: rotate(180deg);" >
 				{% if content.attrs.previousId %}
@@ -136,7 +136,7 @@
 				{% endif %}
 			   </div> 
 			 </div> 
-		</div>
+		</div> #}
 		</div>
 			{# <h1 class="gallery-tit">Project Gallery</h1>
 
