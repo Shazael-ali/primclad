@@ -22,7 +22,7 @@ return [
     "Browse and learn more about PrimeClad latest articles and news.." =>" تصفح و تعرف على المزيد حول أحدث المقالات و ألاخبار الخاصة بPrime Clad",
     "Check out our large variety of projects in all kinds of aluminum,stainless steel and building envelope works.."=>"اطلع على مجموعة كبيرة  و متنوعة من المشاريع في جميع انواع اعمال الالمنيومو الفولاذ المقاوم للصدأ و أغلفة المباني" ,
     "Any Questions ?"=>"هل لديك أسئلة ؟",
-    "Contact Us"=>"معلومات الاتصال",
+    "Contact us"=>"معلومات الاتصال",
     "News"=>"أخبارنا",
     "News Articles"=> "الاخبار",
     "Submited"=>"تم أرسال",

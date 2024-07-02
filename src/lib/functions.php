@@ -789,11 +789,11 @@ function sideMenu()
             'url' =>  Url::toRoute(['/projects'])
         ],
         [
-            'label' => 'News & Articles',
+            'label' => 'News',
             'url' =>  Url::toRoute(['/news'])
         ],
         [
-            'label' => 'Contact Us',
+            'label' => 'Contact us',
             'url' =>  Url::toRoute(['/contact-us'])
         ],
 

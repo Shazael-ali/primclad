@@ -7,17 +7,18 @@ import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
 import { StringRule } from "@/modules/form/rules/string";
+import { EmailRule } from "@/modules/form/rules/email";
 import { mdiAccount, mdiFormTextboxPassword, mdiSend } from "@mdi/js";
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
 import Icon from "@/components/Icon.vue";
 import { api } from "@/lib/api";
 import { metadata, translate } from "@/lib/metadata";
 import { isDark } from "@/modules/theme";
- import { createApp } from "vue";
+import { createApp } from "vue";
 import RecaptchaInput from "@/modules/form/components/RecaptchaInput.vue";
 import { successToast } from "@/modules/bootstrap/lib/toast";
-
 import App from "vue";
+import { PhoneRule } from "@/modules/form/rules/phone";
 type Props = {
   redirectUrl?: string;
 };
@@ -45,6 +46,8 @@ class email extends Model {
     return [
       [[this.name, this.phone, this.email, this.message], StringRule],
       [[this.name, this.phone, this.email, this.message], RequiredRule],
+      [[this.email], EmailRule],
+      [[this.phone], PhoneRule],
     ];
   }
 }

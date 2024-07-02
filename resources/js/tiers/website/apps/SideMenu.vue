@@ -49,8 +49,10 @@ const handleLinkClick = () => {
     class="btn-side"
   >
     <iconify-icon style="color: #1077ac" icon="mdi:menu"></iconify-icon>
-    <template #content="{ element, closed }">
+    <template  #content="{ element, closed }">
       <Offcanvas
+      style="width: 100% !important;"
+      class="Offcanvas"
         backdrop
         :ref="
           (el) => {
@@ -138,5 +140,8 @@ span {
 
 .subtitle {
   margin-top: 7%;
+}
+.Offcanvas{
+    width: 100%;
 }
 </style>

@@ -88,32 +88,32 @@ loadBlogCards(currentPage);
   </div> -->
   <div class="artcls-section">
     <div class="row artcl-row">
-      <img class="col-4 artcl-img"  :src="cards[0]?.attrs.imageV.url"  alt="">
-      <div class="desc-artcl col-4">
+      <img class="col-lg-4 col-12 artcl-img"  :src="cards[0]?.attrs.imageV.url"  alt="">
+      <div class="col-lg-4 col-12 desc-artcl">
         <h4 class="h2-artcl">{{ cards[0]?.local.title }}</h4>
         <p class="p-artcl">{{ cards[0]?.local.excerpt }}</p>
       </div>
     </div>
     <div v-if="cards[1]" class="row artcl-row ">
-      <div class="col-4"></div>
-      <img class="col-4 artcl-img"  :src="cards[1]?.attrs.imageV.url"  alt="">
-      <div class="desc-artcl col-4">
+      <div class="col-lg-4 col-12"></div>
+      <img class="col-lg-4 col-12 artcl-img"  :src="cards[1]?.attrs.imageV.url"  alt="">
+      <div class="desc-artcl col-lg-4 col-12">
         <h4 class="h2-artcl">{{ cards[1]?.local.title }}</h4>
         <p class="p-artcl">{{ cards[1]?.local.excerpt }}</p>
       </div>
       
     </div>
     <div v-if="cards[2]" class="row artcl-row">
-      <img class="col-4 artcl-img"  :src="cards[2]?.attrs.imageV.url"  alt="">
-       <div class="desc-artcl col-4">
+      <img class="col-lg-4 col-12 artcl-img"  :src="cards[2]?.attrs.imageV.url"  alt="">
+       <div class="desc-artcl col-lg-4 col-12">
         <h4 class="h2-artcl">{{ cards[2]?.local.title }}</h4>
         <p class="p-artcl">{{ cards[2]?.local.excerpt }}</p>
       </div>
     </div>
     <div v-if="cards[3]" class="row artcl-row">
-      <div class="col-4"></div>
-      <img class="col-4 artcl-img"  :src="cards[3]?.attrs.imageV.url"  alt="">
-       <div class="desc-artcl col-4">
+      <div class="col-lg-4 col-12"></div>
+      <img class="col-lg-4 col-12 artcl-img"  :src="cards[3]?.attrs.imageV.url"  alt="">
+       <div class="desc-artcl col-lg-4 col-12">
         <h4 class="h2-artcl">{{ cards[3]?.local.title }}</h4>
         <p class="p-artcl">{{ cards[3]?.local.excerpt }}</p>
       </div>
@@ -148,6 +148,10 @@ loadBlogCards(currentPage);
   padding-inline: 8vw;
   margin-bottom: 1vw;
   .artcl-img{
+    @media(max-width:767px){
+    width: 87vw;
+    height: 40vw;
+  }
     width: 28vw;
     height: 15vw;
     border-radius: 11% ;
