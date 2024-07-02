@@ -113,7 +113,7 @@ onMounted(() => {
   <section class="">
     <section class="project-item">
       <div class="row">
-        <div class="col-xl-3 col-lg-4 col-12 col- prj-col" v-for="content in projects" :key="content.id">
+        <div class="col-xl-3 col-lg-4 col-12 col-md-6 prj-col" v-for="content in projects" :key="content.id">
           <div class="prj">
             <img :src="content.attrs.image.url" alt="" class="prj-img" />
             <div class="prj-desc">
@@ -155,9 +155,14 @@ onMounted(() => {
   height: fit-content;
   margin-bottom: 3vw ;
       .prj{
+        width: 100%;
         @media (max-width:767px){
           width: 100%;
           margin-bottom: 29px;
+        }
+        @media (max-width:1150px){
+          width: 100%;
+         
         }
          background-color: #e9edee;
          border-radius: 20px;
@@ -166,7 +171,7 @@ onMounted(() => {
          margin: auto;
          .prj-img{
           width: 100%;
-          height: 30vh;
+          height: 20vw;
           border-radius: 20px 20px 0px 0px ;
          }
          .prj-desc{
