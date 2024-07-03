@@ -8,16 +8,10 @@
     --font-about: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 .main-layout {
-
-// font-family:var(--font-about);
-
     $minHeight: 120px;
     $logo: url('#{$imagesPath}/logo.svg') no-repeat center left;
-
-
     .header-wrapper {
         position: fixed;
-        //position: relative;
         width: 100%;
         background-color: white;
         z-index: 20;
@@ -47,57 +41,14 @@
                     width: fit-content;      
                     .sub-cat-abt{
                         position: relative;
-                        // width: 30vw ;
                        }
                        .sub-cat-prj{
                         position: relative;
-                        // width: 30vw ;
                        }
-                    // a{
-                    //     &:hover{
-                    //         .category_names{
-                    //             width: 100% !;
-                    //         }
-                    //     }
-                    // }  
-        
-                //    .sub-cat::after{
-                //     content: "";
-                //     position: absolute;
-                //     left: 10px;
-                //     background-color: rebeccapurple;
-                //     width: 50px;
-                //     height: 50px;
-        
-                //    }
-                    // .sub_cat {
-                    //     position: absolute;
-                    //     top: 100%;
-                    //     width: 100vw;
-                    //     height: 60vh;
-                    //     left: -37vw;
-                    //     justify-content: center;
-                    //     /* color: #313183; */
-                    //     font-size: 23px;
-                    //     opacity: 0;
-                    //     font-weight: 700;
-                    //     align-items: center;
-                    //     display: flex;
-                    //     flex-flow: column;
-                    //     background-color: white;
-                    //     color: #1077AC;
-        
-                    //     >a {
-                    //         text-decoration: none;
-                    //         color: #1077AC;
-                    //     }
-        
-                    // }
                     .row-menu{
                         z-index: 10000000;
                     }
                     a {
-                        // width: 100%;
                         text-decoration: none !important;
                         position: relative;
                         font-size: 22px;
@@ -108,29 +59,16 @@
                         min-height: $minHeight;
                         height: 100%;
                         z-index: 10000;
-                        color:rgb(49, 49, 131);;
+                        color:rgb(16, 119, 172) !important;
                         z-index: 1100;
-                        
-        
-                        // &:hover {
-                        //     color: red;
-                        //     &:not(:hover) {
-                        //         color: gray;
-                        //     }
-                        // }
-                        
-                       
-                    }
-                   
+                    } 
                 }
                 .logo-container {
                     display: flex;
                     justify-content: end;
                     align-items: center;
                     gap: 12px;
-        
-                    >a {
-                        
+                    >a {  
                         iconify-icon {
                             font-size: 24px;
                         }
@@ -153,15 +91,13 @@
                             font-weight: 600;
                             border: 2px solid #1077AC;
                         }
-                      }
-                      
+                      } 
                     }
                 }
             }
         } 
         .subs {
             position: relative;
-    
             .sub-cat-abt {
                 position: absolute;
                 top: -240px;
@@ -175,7 +111,6 @@
                 flex-flow: column;
                 justify-content: center;
                 color: #1077AC !important;
-                
                 font-weight: bold;
                 background: $white;
                 transition: height 0.3s ease, opacity 0.3s ease;
@@ -203,7 +138,6 @@
 
                 >a {
                     text-decoration: none;
-                    // width: 0%;
                 }
             }
             .sub-cat-prj {
@@ -224,33 +158,27 @@
                 transition: height 0.3s ease, opacity 0.3s ease;
                 a{
                     text-decoration: none !important;
-                    width: 112px;
+                    width: 118px;
                     margin-left: 41vw;
                 }
-
                 .category_names {
                     font-size: 20px;
                     margin-bottom: 1vw;
                     color:  #1077AC !important;    
-                  }
+                }
                 .active-sub{
                     color: aqua;
                 }
-
                 &.active {
                     top:0px ;
                     opacity: 1;
                     height: fit-content;
                 }
-
                 >a {
                     text-decoration: none;
-                    // width: 0%;
                 }
             }
-
-        }
-        
+        }   
     }
 
     .body-wrapper {
@@ -288,24 +216,16 @@
                     width: 80%;
                     height: 70%;
                     margin: auto;
-                
                 }
             }
-    
         }
-        
-      
-        // background-color: blue;
     }
-
     .footer-wrapper {
-
         position: relative;
         z-index: 1;
         margin-top: auto;
         min-height: 112px;
         background-color: white;
-
         a {
             color: black !important;
             text-decoration: none !important;
@@ -354,16 +274,11 @@
                     display: flex;
                     flex-flow: column;
             }       
-            
-
-
         }
         .row{
             padding: 5px 0px;
         }
-
     }
-    
     .mobile-header{
         a{
             text-decoration: none !important;
@@ -448,7 +363,6 @@
         left: 25%;
         bottom: 0;
     }
-
     .text-ligne-1::before {
         opacity: 1;
         display: flex;
@@ -473,7 +387,6 @@
         transform: rotate(270deg);
         left: -1rem;
     }
-
     .text-ligne-1::before {
         content: '';
     }
