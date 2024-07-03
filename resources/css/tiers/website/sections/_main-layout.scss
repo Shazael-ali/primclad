@@ -100,7 +100,7 @@
                         // width: 100%;
                         text-decoration: none !important;
                         position: relative;
-                        font-size: 14px;
+                        font-size: 22px;
                         display: flex;
                         flex-direction: row;
                         justify-content: center;
@@ -108,7 +108,7 @@
                         min-height: $minHeight;
                         height: 100%;
                         z-index: 10000;
-                        color: $primary;
+                        color:rgb(49, 49, 131);;
                         z-index: 1100;
                         
         
@@ -174,7 +174,8 @@
                 display: flex;
                 flex-flow: column;
                 justify-content: center;
-                color: rgb(49, 49, 131);
+                color: #1077AC !important;
+                
                 font-weight: bold;
                 background: $white;
                 transition: height 0.3s ease, opacity 0.3s ease;
@@ -182,6 +183,7 @@
                     text-decoration: none !important;
                     width: 112px;
                     margin-left: 29.5vw;
+                    color: #1077AC !important;
                 }
 
                 .category_names {

@@ -1,13 +1,27 @@
 import { Rule } from "../lib/rule";
-import { isValidPhoneNumber } from "libphonenumber-js";
 
 export class PhoneRule extends Rule {
   get defaultMessage(): string {
     return "Invalid {attribute}";
   }
+
   validate(): Promise<boolean> {
     return new Promise((resolve) => {
-      resolve(isValidPhoneNumber(this.field.value));
+      const phoneNumber = this.field.value;
+
+      // If the field is empty, consider it valid
+      if (phoneNumber.trim() === "") {
+        resolve(true);
+        return;
+      }
+
+      const regex = /^(\+)?[0-9]+$/;
+
+      if (regex.test(phoneNumber)) {
+        resolve(true);
+      } else {
+        resolve(false);
+      }
     });
   }
 }

@@ -19,6 +19,7 @@ import RecaptchaInput from "@/modules/form/components/RecaptchaInput.vue";
 import { successToast } from "@/modules/bootstrap/lib/toast";
 import App from "vue";
 import { PhoneRule } from "@/modules/form/rules/phone";
+import { PhoneyousRule } from "@/modules/form/rules/phoneyous";
 type Props = {
   redirectUrl?: string;
 };
@@ -206,7 +207,7 @@ onUnmounted(() => {
       width: 100%;
       height: 96px;
       .input-group {
-        height: 100%;
+        height: 40%;
         input {
           font-size: 13px;
           background-color: #fff;
@@ -238,7 +239,7 @@ onUnmounted(() => {
       }
       .mail {
         width: 100%;
-        height: 41%;
+        height: 37px;
       }
       .message {
         @media (max-width:767px){
