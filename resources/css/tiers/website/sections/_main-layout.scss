@@ -58,8 +58,7 @@
                         align-items: center;
                         min-height: $minHeight;
                         height: 100%;
-                        z-index: 10000;
-                        color:rgb(16, 119, 172) !important;
+                        color:#1077ac !important;
                         z-index: 1100;
                     } 
                 }
@@ -180,7 +179,6 @@
             }
         }   
     }
-
     .body-wrapper {
         position: relative;
         z-index: 2;
