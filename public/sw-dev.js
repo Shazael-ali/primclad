@@ -121,7 +121,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "966d9cc7b1bae6746af6c414ad0731f9"
   }, {
     "url": "images/logo.png",
-    "revision": "ac2f6b55dded594370e1bd64201f2500"
+    "revision": "24b170e4896db76fc4480ccdc887df72"
   }, {
     "url": "images/logo.svg",
     "revision": "2fbaf4e821fdb974aa2d4428d8c71665"
