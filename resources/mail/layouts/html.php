@@ -14,7 +14,7 @@ if (isset($message)) {
     $cid = $message->embed($logo);
    } 
    else {
-    $cid = $baseUrl . '/images/next.png';
+    $cid = $baseUrl . '/images/logo.png';
    }
 
 try {
