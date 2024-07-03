@@ -10,11 +10,11 @@ use yii\helpers\Url;
 $baseUrl = urlManager()->getBaseUrl();
 
 if (isset($message)) {
-    $logo = alias('@public/images/logo.svg');
+    $logo = alias('@public/images/logo.png');
     $cid = $message->embed($logo);
    } 
    else {
-    $cid = $baseUrl . '/images/logo.svg';
+    $cid = $baseUrl . '/images/next.png';
    }
 
 try {
