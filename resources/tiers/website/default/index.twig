@@ -24,6 +24,7 @@
     <div class="swiper-wrapper">
     {% contents  type="project" %}
      {% for content in contents %} 
+       {% for content in contents %} 
       <div class="swiper-slide">
         <div class="item">
           <div class="icon-container">
@@ -68,8 +69,9 @@
           </div>
         </div>
       </div>
+        {% endfor %}
       {% endfor %}
-       {% endcontents %}
+    {% endcontents %}
     </div>
   </div>
   <script>
