@@ -41,7 +41,7 @@ return [
     "How can we help you ? "=>"كيف يمكننا مساعدتك ؟",
     "Submit"=>"أرسال",
     "Check Our Latest Projects"=>"أحدث مشاريعنا",
-    "All"=>"كل",
+    "All"=>"الكل",
     "More Details"=>"تفاصيل",
     "Details"=>"تفاصيل",
     "Location"=>"الموقع",

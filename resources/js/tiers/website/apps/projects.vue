@@ -173,6 +173,9 @@ onMounted(() => {
           width: 100%;
           height: 15vw;
           border-radius: 20px 20px 0px 0px ;
+          @media (max-width:767px){
+          height: 54vw;
+        }
          }
          .prj-desc{
           border: 3px solid #1077ac;
