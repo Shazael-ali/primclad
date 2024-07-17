@@ -232,10 +232,15 @@
         position: relative;
         margin-bottom: 4vw;
         .carousel-inner {
+          margin-top: 0%;
+          padding-inline: 1vw;
             display: flex;
             overflow: visible;
             transition: transform 0.5s ease;
             height: 27vw ;
+            .title{
+              color: white !important;
+            }
             .eee {
                 position: relative;
                 width: 30vw;
@@ -246,6 +251,7 @@
                 margin: auto;
                 margin-bottom: 31px;
                 margin-bottom: 6vw ;
+  
               }
             }
           }
