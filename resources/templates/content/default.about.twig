@@ -1,4 +1,5 @@
 {# #}
+<div id="overview"></div>
 <section class="about_section">
 <div class="about container">
   {% content "cms.contents.default.about.1" %}
@@ -13,12 +14,13 @@
         {% endif %}
       </div>
       <p>
+      <div id="mission"></div>
         {{ content.local.excerpt | nl2br }}
+  
       </p>
     </div>
     {% endcontent %}
     {% content "cms.contents.default.about.2" %}
-
         <div class="first_part row ">
           <img src="{{ content.attrs.imageW.url }}" alt=""  
           class="img-mission col-lg-5 col-md-5 col-12"/>
@@ -28,6 +30,7 @@
              </h2>
              <p class="p-style" style="width: 80%">
                {{ content.local.excerpt }}
+               <div id="vision"></div>
              </p>
           </div>
         </div>
@@ -40,12 +43,14 @@
             <p class="p-style">
               {{ content.local.excerpt }}
             </p>
-          </div>
+          </div>         
+          <div id="values"></div>
           <img src="{{ content.attrs.imageV.url }}" 
                alt="\" 
                class="vision-img col-lg-5 col-md-5 col-12"
           />
         </div>
+      
         <div class="second_part_v2 row">
            <img src="{{ content.attrs.imageV.url }}" 
                 alt="\" 
@@ -59,15 +64,16 @@
               {{ content.local.excerpt }}
             </p>
           </div>
-          
+           
         </div>
    
     {% endcontent %} 
+  
     {% contents type="values" limit="4" %}
 
     <div class="third_part text-center">
       <div class="third_p_1">
-        <h2 id="factory" style="color: #1077ac">{{"Values" | t}}</h2>
+        <h2 style="color: #1077ac">{{"Values" | t}}</h2>
         <div class="third-p-section">
           {% for content in contents %} 
           {% if isMobile() %}
@@ -144,14 +150,17 @@
                    {% endif %}
                  </div>
                </div>
+               
                <div class="third-p-2">
                  <p class="p-style">{{ content.local.excerpt }}</p>
+                
                </div>
              </div>
              {% endif %}
           {% endif %} 
           {% endif %}
           {% endfor %}
+           <div id="factory"></div>
         </div>
       </div>
     </div>

@@ -19,8 +19,38 @@
   {# <div data-aos="zoom-in-up" data-aos-duration="1000"> #}
     {% include "default.home.1.twig" %}
   {# </div> #}
- 
-  <div class="swiper container" id="featuresSwiper">
+{% if isMobile() %}
+<div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    {% contents type="project" %}
+    {% for content in contents %}
+        {% if loop.index0 == 0 %}
+        <div class="carousel-item active">
+        {% else %}
+        <div class="carousel-item">
+        {% endif %}
+          <div class="item">
+            <div class="icon-container">
+              <img class="image" src="{{ 'images/speaker.png' | alias }}" alt="News Icon" />
+              <div class="line"></div>
+            </div>
+            <div class="title">{{ "News" | t }}</div>
+            <div class="description">
+              {{ "Browse and learn more about PrimeClad latest articles and news.." | t }}
+            </div>
+            <div class="arrow-container">
+              <a href="/news">
+                <iconify-icon class="arrow-icon" icon="mdi:arrow-right"></iconify-icon>
+              </a>
+            </div>
+          </div>
+        </div>
+    {% endfor %}
+    {% endcontents %}
+  </div>
+</div>
+{% else %}
+    <div class="swiper container" id="featuresSwiper">
     <div class="swiper-wrapper">
     {% contents  type="project" %}
      {% for content in contents %} 
@@ -74,11 +104,11 @@
     {% endcontents %}
     </div>
   </div>
-  <script>
+<script>
   document.addEventListener('DOMContentLoaded', function() {
     var featuresSwiper = new Swiper('#featuresSwiper', {
       loop: true, 
-      slidesPerView: "auto", 
+      slidesPerView: auto, 
       spaceBetween: 30,
       autoplay: {
         delay: 5000, 
@@ -86,9 +116,7 @@
     });
   });
 </script>
-<style>
-   
-</style>
+  {% endif %}
   {% contents  type="project" %}
   <div class="latest-prj-sec container" >
     <h2 class='h2-latest-prj'>{{"Check Our Latest Projects" | t}}</h2>
@@ -327,7 +355,6 @@
 </style>
         </p>
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3292.9630511438404!2d35.768550576320486!3d34.376860000519095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1521fb406c7c648f%3A0x71f3e88cf8fddd51!2sPrimeclad!5e0!3m2!1sen!2slb!4v1719578405432!5m2!1sen!2slb" 
-                
                 style="border:0;" 
                 allowfullscreen="" 
                 loading="lazy" 

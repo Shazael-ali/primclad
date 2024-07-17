@@ -150,7 +150,33 @@
 }
 </style>
 {% endif %}
-	
+	<script>
+  function scrollToSection(event) {
+    event.preventDefault(); // Prevent the default link behavior
+
+    const targetLink = event.currentTarget.getAttribute('href');
+    const targetSectionId = targetLink.split('#')[1];
+
+    // Navigate to the /about page
+    window.location.href = '/about#' + targetSectionId;
+
+    // Wait for the page to load and then activate the ScrollSpy
+    window.addEventListener('load', function() {
+      const scrollSpyElements = document.querySelectorAll('[data-bs-spy="scroll"]');
+      scrollSpyElements.forEach(function(element) {
+        const scrollSpy = new bootstrap.ScrollSpy(element, {
+          offset: 56, // Adjust the offset as needed
+          target: '#' + targetSectionId
+        });
+      });
+    });
+  }
+
+  // Attach the click event listener to all links with the 'scroll-to' class
+  document.querySelectorAll('.scroll-to').forEach(function(link) {
+    link.addEventListener('click', scrollToSection);
+  });
+</script>
 </div>
 <div class="sub-cat-prj " data-target="projects-link">
 	<div class="text-ligne-2"></div>

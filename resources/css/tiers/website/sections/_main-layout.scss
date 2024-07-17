@@ -115,9 +115,10 @@
                 transition: height 0.3s ease, opacity 0.3s ease;
                 a{
                     text-decoration: none !important;
-                    width: 112px;
-                    margin-left: 29.5vw;
-                    color: #1077AC !important;
+                    width: 100%;
+                    /* margin-right: 2vw; */
+                    color: #1077ac !important;
+                    padding-right: 506px;
                 }
 
                 .category_names {
@@ -281,7 +282,7 @@
         a{
             text-decoration: none !important;
         }
-        height: 120px;
+        height: 106px;
         align-items: center;
         display: flex;
         flex-flow: row;
@@ -297,7 +298,7 @@
                 display: block;
                 background: $logo;
                 background-size: 100px 75px;
-                min-height: $minHeight;
+                height: 59px;
                 width: 27vw;
                 text-decoration: none;
             }
@@ -308,8 +309,8 @@
                 justify-content: end;
                 align-items: center;
                 gap: 0px;
-                margin-right: 3%;
-                margin-left: 2vw;
+                margin-right: 2%;
+                // margin-left: 2vw;
                 >a {
                     iconify-icon {
                         font-size: 24px;

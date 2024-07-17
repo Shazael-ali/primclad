@@ -24,6 +24,7 @@
             width: 28vw;
             height: 16vw;
             @media (max-width:991px){
+                border-radius: 0px !important;
                 height: 119vw;
                 width: 81vw;
             }
@@ -36,6 +37,7 @@
             flex-flow: column;
         }
         .contact-from{
+        font-family: Oswald, sans-serif;
         width: 60%;
         display: flex;
         padding: auto;
