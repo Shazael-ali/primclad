@@ -13,22 +13,28 @@
         <img src="{{ content.attrs.imageDown.url }}" alt="" />
         {% endif %}
       </div>
-      <p>
-      <div id="mission"></div>
+      
+      <p class="overview-p">
         {{ content.local.excerpt | nl2br }}
-  
+        <span id="mission"></span>
       </p>
+    
     </div>
+     
     {% endcontent %}
+   
     {% content "cms.contents.default.about.2" %}
-        <div class="first_part row ">
+      
+        <div class="first_part row " >
+        
           <img src="{{ content.attrs.imageW.url }}" alt=""  
           class="img-mission col-lg-5 col-md-5 col-12"/>
+          
           <div class="col-lg-7 col-md-7 col-12">
-             <h2 id="mission" style="color: #1077ac; margin-top: 5%">
+             <h2  style="color: #1077ac; margin-top: 5%">
                {{ content.local.title }}
              </h2>
-             <p class="p-style" style="width: 80%">
+             <p class="p-style"  style="width: 80%">
                {{ content.local.excerpt }}
                <div id="vision"></div>
              </p>
