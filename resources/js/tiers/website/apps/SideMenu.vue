@@ -4,55 +4,60 @@ import Offcanvas from "@/modules/bootstrap/components/Offcanvas.vue";
 import ToggleButton from "@/modules/bootstrap/components/ToggleButton.vue";
 import { defineProps, ref } from "vue";
 import { metadata, translate } from "@/lib/metadata";
+
 interface Item {
   label: string;
   url: string;
+  subtitles?: { label: string; url: string }[];
 }
 
-// const {} = defineProps<Props>();
 type Props = {
   list: Item[];
-  categories: [];
+  categories: any[];
 };
+
 const { list, categories } = defineProps<Props>();
 const offcanvasElt = ref<any>(null);
-// const scrollTo = (id) => {
-//     const section = document.getElementById(id);
-//     console.log('id', id);
 
-//     console.log('target', section);
-
-//     offcanvasElt.value.close()
-//     if (section) {
-//         section.scrollIntoView({
-//             behavior: 'smooth',
-//             block: 'start',
-//             inline: 'nearest'
-//         })
-//     }
-// }
-
-// const offcanvas = ref<any>(null)
 const canvasEl = (el: any, element: any) => {
   element(el);
   offcanvasElt.value = el;
 };
 
-const handleLinkClick = () => {
-  // e.preventDefault();
+const handleLinkClick = (event: Event, url: string) => {
+  event.preventDefault();
   offcanvasElt.value.close();
+
+  const sectionId = url.split('#')[1];
+  
+  setTimeout(() => {
+    const targetElement = document.getElementById(sectionId);
+    if (targetElement) {
+      const headerHeight = 100; 
+      const elementPosition = targetElement.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    } else {
+      console.error(`Element with id "${sectionId}" not found`);
+    }
+  }, 300); 
 };
 </script>
+
 <template>
   <ToggleButton
     style="background-color: unset; border: 0px; font-size: 36px"
     class="btn-side"
   >
     <iconify-icon style="color: #1077ac" icon="mdi:menu"></iconify-icon>
-    <template  #content="{ element, closed }">
+    <template #content="{ element, closed }">
       <Offcanvas
-      style="width: 100% !important;"
-      class="Offcanvas"
+        style="width: 100% !important;"
+        class="Offcanvas"
         backdrop
         :ref="
           (el) => {
@@ -64,7 +69,7 @@ const handleLinkClick = () => {
       >
         <ul class="nav-menu">
           <li v-for="(item, i) in list" :key="i">
-            <a :href="item.url" class="mobile-title">{{translate(item.label) }}</a>
+            <a :href="item.url" class="mobile-title">{{ translate(item.label) }}</a>
             <div v-if="item.label === 'Products'" class="categories-item"></div>
             <span
               v-if="item.subtitles && item.label === 'About'"
@@ -76,11 +81,10 @@ const handleLinkClick = () => {
                 class="subtitle"
               >
                 <a
-                  @click="handleLinkClick"
+                  @click="(event) => handleLinkClick(event, subtitle.url)"
                   :href="subtitle.url"
-                  class=".scroll-to"
-                  >{{ translate(subtitle.label) }}</a
-                >
+                  class="scroll-to"
+                >{{ translate(subtitle.label) }}</a>
               </span>
             </span>
             <span

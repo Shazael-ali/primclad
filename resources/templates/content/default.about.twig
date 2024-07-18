@@ -1,92 +1,59 @@
 {% if isMobile() %}
 {# #}
-<div id="overview"></div>
 <section class="about_section">
-<div class="about container">
-  {% content "cms.contents.default.about.1" %}
-    <div class="part1" >
-      <div>
-        <h1>
-          {{ content.local.title }}
-        </h1>
-        {% if isMobile() %}
-        {% else %}
-        <img src="{{ content.attrs.imageDown.url }}" alt="" />
-        {% endif %}
+  <div class="about container">
+    {% content "cms.contents.default.about.1" %}
+      <div class="part1" id="overview">
+        <div>
+          <h1>{{ content.local.title }}</h1>
+          {% if not isMobile() %}
+            <img src="{{ content.attrs.imageDown.url }}" alt="" />
+          {% endif %}
+        </div>
+        <p class="overview-p">{{ content.local.excerpt | nl2br }}</p>
       </div>
-      <span id="mission" style="position:absolute; bottom:283px; "></span>
-      <p class="overview-p">
-        {{ content.local.excerpt | nl2br }}
-        
-      </p>
-    <span id="vision" style="position:absolute; bottom:23px; "></span>
-    </div>
-     
     {% endcontent %}
    
     {% content "cms.contents.default.about.2" %}
+      <div class="first_part row" id="mission">
+        <img src="{{ content.attrs.imageW.url }}" alt="" class="img-mission col-lg-5 col-md-5 col-12"/>
+        <div class="col-lg-7 col-md-7 col-12">
+          <h2 style="color: #1077ac; margin-top: 5%">{{ content.local.title }}</h2>
+          <p class="p-style" style="width: 80%">{{ content.local.excerpt }}</p>
+        </div>
+      </div>
+    {% endcontent %}
+
+    {# {% content "cms.contents.default.about.3" %}
+      <div class="second_part row" id="vision">
+        <div class="vision col-lg-7 col-md-7 col-12">
+          <h2 style="color: #1077ac">{{ content.local.title }}</h2>
+          <p class="p-style">{{ content.local.excerpt }}</p>
+        </div>         
+        <img src="{{ content.attrs.imageV.url }}" alt="\" class="vision-img col-lg-5 col-md-5 col-12"/>
+      </div>
+    {% endcontent %} #}
+
+    {% content "cms.contents.default.about.3" %}
+      {# <div class="second_part row"id="mission">
+        <div class="vision col-lg-7 col-md-7 col-12">
+          <h2 style="color: #1077ac">{{ content.local.title }}</h2>
+          <p class="p-style">{{ content.local.excerpt }}</p>
+        </div>         
+        <img src="{{ content.attrs.imageV.url }}" alt="\" class="vision-img col-lg-5 col-md-5 col-12"/>
+      </div> #}
       
-        <div class="first_part row " >
-       
-          <img src="{{ content.attrs.imageW.url }}" alt=""  
-          class="img-mission col-lg-5 col-md-5 col-12"/>
-          
-          <div class="col-lg-7 col-md-7 col-12">
-             <h2  style="color: #1077ac; margin-top: 5%">
-               {{ content.local.title }}
-             </h2>
-             <p class="p-style"  style="width: 80%">
-               {{ content.local.excerpt }}
-             </p>
-          </div>
-          <span id="values" style=" 
-        position:absolute; bottom:0px;"></span>
-        <span id="factory" style=" 
-        position:absolute; bottom:-140px;"></span>
+      <div class="second_part_v2 row"id="vision">
+        <img src="{{ content.attrs.imageV.url }}" alt="\" class="vision-img col-lg-5 col-md-5 col-12"/>
+        <div class="vision col-lg-7 col-md-7 col-12">
+          <h2 style="color: #1077ac">{{ content.local.title }}</h2>
+          <p class="p-style">{{ content.local.excerpt }}</p>
         </div>
-        
-        {% endcontent %}
-         {% content "cms.contents.default.about.3" %}
-        <div class="second_part row">
-        
-          <div style="" class="vision col-lg-7 col-md-7 col-12">
-          
-            <h2 style="color: #1077ac">
-            
-              {{ content.local.title }}
-            </h2>
-            
-            
-            <p class="p-style">
-              {{ content.local.excerpt }}
-            </p>
-          </div>         
-          <img src="{{ content.attrs.imageV.url }}" 
-               alt="\" 
-               class="vision-img col-lg-5 col-md-5 col-12"
-          />
-        </div>
-      
-        <div class="second_part_v2 row">
-           <img src="{{ content.attrs.imageV.url }}" 
-                alt="\" 
-                class="vision-img col-lg-5 col-md-5 col-12"/>
-          <div style="" class="vision col-lg-7 col-md-7 col-12">
-            <h2 style="color: #1077ac">
-              {{ content.local.title }}
-            </h2>
-            <p class="p-style">
-              {{ content.local.excerpt }}
-            </p>
-          </div>
-           
-        </div>
-   
-    {% endcontent %} 
+      </div>
+    {% endcontent %}
   
     {% contents type="values" limit="4" %}
- 
-    <div class="third_part text-center">
+      <div class="third_part text-center" id="values">
       <div class="third_p_1">
         <h2 style="color: #1077ac">{{"Values" | t}}</h2>
         <div class="third-p-section">
@@ -166,7 +133,7 @@
                  </div>
                </div>
                
-               <div class="third-p-2" >
+               <div class="third-p-2">
                  <p class="p-style">{{ content.local.excerpt }}</p>
                 
                </div>
@@ -181,11 +148,10 @@
     </div>
     
     {% endcontents %} 
-    <div class="fact-sect" style="position:relative;" >
-    {# <div id="factory"></div> #}
-    {% contents type="factory" limit="4" %}
-    <h1 id="factory">{{"Factory" | t }}</h1>
-    <div class="carousel carousel-fact container">
+   <div class="fact-sect" style="position:relative; padding-top: 60px;" id="factory">
+      {% contents type="factory" limit="4" %}
+        <h1 style="font-size:70px; font-weight:bolder;">{{"Factory" | t }}</h1>
+        <div class="carousel carousel-fact container">
       <div class="carousel-inner">
         {% for content in contents %}
         <div class="eee">
@@ -243,7 +209,6 @@
       
       <p class="overview-p">
         {{ content.local.excerpt | nl2br }}
-        <span id="vision"></span>
       </p>
     
     </div>

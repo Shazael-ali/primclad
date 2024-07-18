@@ -187,7 +187,7 @@ onMounted(() => {
           .prj-name{
             color : #1077ac ;
             font-size : 1.3em;
-            font-family: "PT Sans", sans-serif;
+            font-family:var(--font-about);
             font-weight: bold;
             margin: auto;
             width: 100%;

@@ -282,7 +282,7 @@
         a{
             text-decoration: none !important;
         }
-        height: 106px;
+        height: 80px;
         align-items: center;
         display: flex;
         flex-flow: row;
@@ -296,10 +296,10 @@
         div{
             .logo {
                 display: block;
-                background: $logo;
-                background-size: 100px 75px;
-                height: 59px;
-                width: 27vw;
+                background: url('#{$imagesPath}/logo.svg') no-repeat center right;
+                background-size: 89px 75px;
+                height: 54px;
+                width: 24vw;            
                 text-decoration: none;
             }
     

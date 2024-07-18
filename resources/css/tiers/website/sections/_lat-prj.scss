@@ -23,7 +23,7 @@
         width: fit-content;
         margin: auto;
         text-align: center;
-        font-family: Oswald, sans-serif;
+        font-family: var(--font-about);
         font-optical-sizing: auto;
         font-style: normal;
         // letter-spacing: 5px;
@@ -110,10 +110,10 @@
                 color : #1077ac !important ;
                 width: fit-content;
                 margin: auto;
-                font-size : 1.8vw !important; 
+                font-size : 1.6vw !important; 
                 margin-top: 0.7vw ;
                 text-align: center ;
-                font-family: Oswald, sans-serif;
+                font-family:  var(--font-about);
             }
             .card-desc{
                 padding-inline: 20px ;

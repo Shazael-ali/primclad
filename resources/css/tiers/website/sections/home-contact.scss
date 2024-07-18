@@ -37,7 +37,7 @@
             flex-flow: column;
         }
         .contact-from{
-        font-family: Oswald, sans-serif;
+        font-family: var(--font-about);
         width: 60%;
         display: flex;
         padding: auto;
@@ -54,7 +54,7 @@
             margin-bottom: 2vw !important;
             margin-top: 2rem;
             font-weight: 600 !important;
-            font-family: "PT Sans", sans-serif;
+            font-family:var(--font-about);
         }
        }
        .content_info{
@@ -78,7 +78,7 @@
             margin-bottom: 2.9vw !important;
             margin-top: 2rem;
             font-weight: 600 !important;
-            font-family: "PT Sans", sans-serif;
+            font-family:var(--font-about);
             width: 100%;
         }
        }
