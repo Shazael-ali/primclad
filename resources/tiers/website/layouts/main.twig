@@ -135,9 +135,9 @@
 </div></div><div class="subs">
 <div class="sub-cat-abt " data-target="about-link">
 	<div class="text-ligne-1"></div>
-	{{ "Overview" | t | link('/about', {}, {class: 'category_names scroll-to'}) }}
-	{{ "Missions" | t | link('/about#mission', {}, {class: 'category_names scroll-to'}) }}
-	{{ "Visions" | t | link('/about#vision', {}, {class: 'category_names scroll-to'}) }}
+	{{ "Overview" | t | link('/about#overview', {}, {class: 'category_names scroll-to'}) }}
+	{{ "Mission" | t | link('/about#mission', {}, {class: 'category_names scroll-to'}) }}
+	{{ "Vision" | t | link('/about#vision', {}, {class: 'category_names scroll-to'}) }}
 	{{ "Values" | t | link('/about#values', {}, {class: 'category_names scroll-to'}) }}
 	{{ "Factory" | t | link('/about#factory', {}, {class: 'category_names scroll-to'}) }}
 {% if language() == "ar" %}
@@ -150,26 +150,29 @@
 }
 </style>
 {% endif %}
-	<script>
+<script>
   function scrollToSection(event) {
     event.preventDefault(); // Prevent the default link behavior
 
     const targetLink = event.currentTarget.getAttribute('href');
     const targetSectionId = targetLink.split('#')[1];
 
-    // Navigate to the /about page
-    window.location.href = '/about#' + targetSectionId;
+    // Check if the link has a section ID
+    if (targetSectionId) {
+      // Navigate to the /about page
+      window.location.href = '/about#' + targetSectionId;
 
-    // Wait for the page to load and then activate the ScrollSpy
-    window.addEventListener('load', function() {
-      const scrollSpyElements = document.querySelectorAll('[data-bs-spy="scroll"]');
-      scrollSpyElements.forEach(function(element) {
-        const scrollSpy = new bootstrap.ScrollSpy(element, {
-          offset: 56, // Adjust the offset as needed
-          target: '#' + targetSectionId
+      // Wait for the page to load and then activate the ScrollSpy
+      window.addEventListener('load', function() {
+        const scrollSpyElements = document.querySelectorAll('[data-bs-spy="scroll"]');
+        scrollSpyElements.forEach(function(element) {
+          const scrollSpy = new bootstrap.ScrollSpy(element, {
+            offset: 56, // Adjust the offset as needed
+            target: '#' + targetSectionId
+          });
         });
       });
-    });
+    }
   }
 
   // Attach the click event listener to all links with the 'scroll-to' class

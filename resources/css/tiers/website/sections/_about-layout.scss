@@ -7,6 +7,7 @@
       width: 100%;
  
       .part1 {
+        position: relative;
         @media (max-width:767px ){
           display: block;
         }
@@ -46,6 +47,7 @@
             @media (max-width:767px ){
               margin-left: 0px !important;
               margin-top: 0px !important;
+              position: relative;
             }
             h2{
               @media (max-width:767px ){
@@ -84,8 +86,8 @@
         .vision{
           padding-left: 4vw;
           width: 58%;
-          margin-top: auto;
-          margin-bottom: auto;
+          margin-top: auto; 
+          margin-bottom: auto; 
         }
         img {
           width: 30vw ;
@@ -181,10 +183,10 @@
            h2 {
                 width: fit-content;
                 margin: auto;
-            @media (max-width:767px){
-                padding-left: 0%;
-            }
-              }
+                @media (max-width:767px){
+                        padding-left: 0%;
+                }
+           }
           
         }
         .line-num{
