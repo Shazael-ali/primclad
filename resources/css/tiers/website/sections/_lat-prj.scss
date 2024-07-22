@@ -1,5 +1,5 @@
 .latest-prj-sec{
-    padding-top: 3vw ;
+    padding-top: 8vw ;
     height: fit-content;
     padding-bottom: 5vw;
     .swiper-container{
@@ -10,7 +10,9 @@
             padding: 1% !important;
         }
     }
-    @media (max-width:767px){}
+    @media (max-width:767px){
+        padding-top: 3vw ;
+    }
     .h2-latest-prj{
         @media (max-width:767px){
             font-size: 9vw !important;
@@ -63,7 +65,7 @@
                         }
                         .card-title{
                             @media (max-width:767px){ 
-                                font-size: 1.5em !important;
+                                font-size: 1.2em !important;
                                 margin-top: 0.7vw  !important;
                             }
                         }
@@ -89,12 +91,14 @@
     .hole-card{
         height: 24vw;
         width: 23vw;
-        background-color: #e9edee;
+        background-color: #F5F5F5;
         border-radius: 20px;
-        padding-top: 1vw ;
+        padding-top: 1vw;
         padding-inline: 1vw;
-        border: 3px solid #1077ac;
+        /* border: 3px solid #1077ac; */
         position: relative;
+        border: 2px solid #F5F5F5;
+        box-shadow: 0 4px 16px #12121212;
         .card-pic{
             height: 13.5vw;
             .card-img-top{
@@ -110,7 +114,7 @@
                 color : #1077ac !important ;
                 width: fit-content;
                 margin: auto;
-                font-size : 1.6vw !important; 
+                font-size : 1.3vw !important; 
                 margin-top: 0.7vw ;
                 text-align: center ;
                 font-family:  var(--font-about);

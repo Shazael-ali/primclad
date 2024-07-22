@@ -50,7 +50,7 @@ const handleLinkClick = (event: Event, url: string) => {
 
 <template>
   <ToggleButton
-    style="background-color: unset; border: 0px; font-size: 36px"
+    style="background-color: unset; border: 0px; font-size: 30px"
     class="btn-side"
   >
     <iconify-icon style="color: #1077ac" icon="mdi:menu"></iconify-icon>
