@@ -101,7 +101,6 @@ loadBlogCards(currentPage);
         <h4 class="h2-artcl">{{ cards[1]?.local.title }}</h4>
         <p class="p-artcl">{{ cards[1]?.local.excerpt }}</p>
       </div>
-      
     </div>
     <div v-if="cards[2]" class="row artcl-row">
       <img class="col-lg-4 col-12 artcl-img"  :src="cards[2]?.attrs.imageV.url"  alt="">
@@ -161,6 +160,7 @@ loadBlogCards(currentPage);
     .h2-artcl{
       color: #1077ac;
       margin-top: 17px;
+      font-weight: 700;
     }
     .p-artcl{
 
