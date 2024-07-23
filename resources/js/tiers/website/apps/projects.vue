@@ -113,7 +113,7 @@ onMounted(() => {
   <section class="">
     <section class="project-item">
       <div class="row">
-        <div class="col-xl-3 col-lg-4 col-12 col-md-6 prj-col" v-for="content in projects" :key="content.id">
+        <div class="col-xl-4 col-lg-4 col-12 col-md-6 prj-col" v-for="content in projects" :key="content.id">
           <div class="prj">
             <img :src="content.attrs.image.url" alt="" class="prj-img" />
             <div class="prj-desc">
@@ -156,7 +156,7 @@ onMounted(() => {
   height: fit-content;
   margin-bottom: 3vw ;
       .prj{
-        width: 100%;
+        width: 91%;
         @media (max-width:767px){
           width: 100%;
           margin-bottom: 29px;
@@ -165,21 +165,25 @@ onMounted(() => {
           width: 100%;
          
         }
-         background-color: #e9edee;
+         background-color: #F5F5F5;
          border-radius: 20px;
-         width: 19vw;
          height: fit-content ;
          margin: auto;
+         border: 2px solid #F5F5F5;
+         box-shadow: 0 4px 16px #12121245;
          .prj-img{
-          width: 100%;
-          height: 15vw;
-          border-radius: 20px 20px 0px 0px ;
+          width: 88%;
+          height: 159px;
+          border-radius: 20px;
+          margin: auto;
+          margin-bottom: 0px;
+          margin-top: 13px;
+          margin-inline: 13px;
           @media (max-width:767px){
           height: 54vw;
         }
          }
          .prj-desc{
-          border: 3px solid #1077ac;
           border-radius: 0px 0px 20px 20px ;
           border-top: 0px ;
           height: fit-content;
@@ -188,10 +192,13 @@ onMounted(() => {
             color : #1077ac ;
             font-size : 1.3em;
             font-family:var(--font-about);
-            font-weight: bold;
+            font-weight: unset Im !important;
             margin: auto;
             width: 100%;
             text-align: center;
+            width: fit-content;
+            font-size: 1.3vw !important;
+            margin-top: .7vw;
           }
           .prj-p{
             padding-inline: 20px ;
@@ -204,13 +211,14 @@ onMounted(() => {
           .prj-details-btn{
             border: #1077ac 2px solid;
             background-color: #1077ac ;
-            
             border-radius: 9px ;
             margin: auto;
             display: block;
-            margin-top: 1vw;
+            margin-top: 12px;
             margin-bottom: 5px;
+            padding-top: 0px;
             a{
+              font-size: 1.1vw;
               text-decoration: none;
               color: white !important;
             }

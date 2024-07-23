@@ -128,7 +128,8 @@
             }
             .card-more-div{
                 @media (max-width: 767px) {
-                bottom:13px;
+                  bottom:13px;
+                  position: unset;
                 }
                 border: 2px solid #1077ac;
                 background-color: #1077ac;
@@ -136,13 +137,19 @@
                 height: 2.5vw;
                 border-radius: 10px;
                 margin: auto;
-                position: absolute;
-                bottom:1px;
-                right: 33% ;
-                margin-bottom: 2vw;
+                position: unset;
+                bottom: 1px;
+                right: 33%;
+                margin-bottom: 19px;
+                margin-top: 16px;
+                padding-block: 3px;
             .card-more-a{
                 @media (max-width: 767px) {
                     font-size: 15px !important;
+                    position: unset;
+                    width:fit-content;
+                    margin: auto;
+                    padding-block: 4px;
                 }
                 color: #f7f7f7 !important;
                 text-decoration: none !important;
@@ -156,7 +163,7 @@
                 height: 100%;
                 border-radius: 10px;
                 margin: auto;
-                position: absolute;
+                position: unset;
                 bottom: 0vw;
                 top:6px; 
             }
