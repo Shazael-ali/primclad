@@ -7,7 +7,7 @@
         width:100% !important ; 
         .slid-prj-home{
             width: fit-content !important;
-            padding: 1% !important;
+            padding: 38px !important;
         }
     }
     @media (max-width:767px){
@@ -95,7 +95,6 @@
         border-radius: 20px;
         padding-top: 1vw;
         padding-inline: 1vw;
-        /* border: 3px solid #1077ac; */
         position: relative;
         border: 2px solid #F5F5F5;
         box-shadow: 0 4px 16px #12121212;
@@ -108,8 +107,7 @@
         }
         
         .card-body{
-            padding-top: 1vw  !important;
-            
+            padding-top: 23px !important;
             .card-title{
                 color : #1077ac !important ;
                 width: fit-content;
