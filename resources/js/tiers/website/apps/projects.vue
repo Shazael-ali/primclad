@@ -156,38 +156,50 @@ onMounted(() => {
   height: fit-content;
   margin-bottom: 3vw ;
       .prj{
-        width: 91%;
+        width: 23vw;
         @media (max-width:767px){
-          width: 100%;
-          margin-bottom: 29px;
+          width: 90%;
+          margin: auto;
+          height: 90%;
+          justify-content: center;
+          display: flex;
+          flex-direction: column;
+          margin-bottom: 22px;
+          padding-bottom: 2vw;
         }
         @media (max-width:1150px){
-          width: 100%;
-         
+          width: 100%; 
         }
-         background-color: #F5F5F5;
-         border-radius: 20px;
-         height: fit-content ;
-         margin: auto;
-         border: 2px solid #F5F5F5;
-         box-shadow: 0 4px 16px #12121245;
-         .prj-img{
-          width: 88%;
-          height: 159px;
+        background-color: #F5F5F5;
+        border-radius: 20px;
+        height: 24vw ;
+        margin: auto;
+        border: 2px solid #F5F5F5;
+        box-shadow: 0 4px 16px #C8C8CD;
+        .prj-img{
+          width: 21vw;
+          height: 13.5vw;
           border-radius: 20px;
           margin: auto;
           margin-bottom: 0px;
           margin-top: 13px;
           margin-inline: 13px;
           @media (max-width:767px){
-          height: 54vw;
+            height: 45.5vw;   
+            padding-top: 3.5vw !important;   
+            width: 94% !important;     
+            margin: auto;   
+            margin-top: 3vw;
+          }
         }
-         }
          .prj-desc{
           border-radius: 0px 0px 20px 20px ;
           border-top: 0px ;
           height: fit-content;
           padding-top: 0.6vw;
+          @media (max-width:767px){ 
+            padding-top: 4vw ;      
+          }
           .prj-name{
             color : #1077ac ;
             font-size : 1.3em;
@@ -199,6 +211,10 @@ onMounted(() => {
             width: fit-content;
             font-size: 1.3vw !important;
             margin-top: .7vw;
+            @media (max-width:767px){ 
+              font-size: 1.2em !important;
+              margin-top: 0.7vw  !important;
+            }
           }
           .prj-p{
             padding-inline: 20px ;
@@ -209,15 +225,24 @@ onMounted(() => {
             margin-top: 11px ;
           }
           .prj-details-btn{
+            @media (max-width:767px){ 
+              width:30vw ;
+              height: 8.5vw;
+              margin-top: 4vw;
+            }
             border: #1077ac 2px solid;
             background-color: #1077ac ;
             border-radius: 9px ;
             margin: auto;
             display: block;
-            margin-top: 12px;
+            margin-top: 1.8vw;
             margin-bottom: 5px;
-            padding-top: 0px;
+            width: 9vw;
+            height: 2.5vw;
             a{
+              @media (max-width:767px){ 
+                font-size: 1em ;
+              }
               font-size: 1.1vw;
               text-decoration: none;
               color: white !important;
