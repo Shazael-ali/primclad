@@ -115,7 +115,9 @@ onMounted(() => {
       <div class="row">
         <div class="col-xl-4 col-lg-4 col-12 col-md-6 prj-col" v-for="content in projects" :key="content.id">
           <div class="prj">
+            <div class="prj-img-cont">
             <img :src="content.attrs.image.url" alt="" class="prj-img" />
+            </div>
             <div class="prj-desc">
                <h3 class="prj-name">
                   {{ content.local.title }}
@@ -176,27 +178,42 @@ onMounted(() => {
         margin: auto;
         border: 2px solid #F5F5F5;
         box-shadow: 0 4px 16px #C8C8CD;
-        .prj-img{
-          width: 21vw;
-          height: 13.5vw;
+        .prj-img-cont{
+          @media (max-width:767px){
+            width: 69vw;
+            height: 41.5vw;
+            margin: auto;
+            margin-top: 20px;  
+          }
+          overflow: hidden;
           border-radius: 20px;
+          width: 20vw;
+          height: 13.5vw;
+          margin: auto;
+          margin-top: 20px;
+          .prj-img{
+          width: 100%;
+          height: 100%;
           margin: auto;
           margin-bottom: 0px;
-          margin-top: 13px;
-          margin-inline: 13px;
           @media (max-width:767px){
-            height: 45.5vw;   
-            padding-top: 3.5vw !important;   
-            width: 94% !important;     
+            height: 45.5vw;    
+            width: 100% !important;     
             margin: auto;   
-            margin-top: 3vw;
+          }
+          overflow: hidden;
+          transition: transform 0.3s ease;
+            &:hover {
+              overflow: hidden;
+              transform: scale(1.2);
+            }
           }
         }
          .prj-desc{
           border-radius: 0px 0px 20px 20px ;
           border-top: 0px ;
           height: fit-content;
-          padding-top: 0.6vw;
+          padding-top: 1.6vw;
           @media (max-width:767px){ 
             padding-top: 4vw ;      
           }
@@ -235,7 +252,7 @@ onMounted(() => {
             border-radius: 9px ;
             margin: auto;
             display: block;
-            margin-top: 1.8vw;
+            margin-top: 0.8vw;
             margin-bottom: 5px;
             width: 9vw;
             height: 2.5vw;
@@ -254,4 +271,5 @@ onMounted(() => {
 .subtitle-cat {
   padding-left: 10px;
 }
-</style>
+</style> 
+
