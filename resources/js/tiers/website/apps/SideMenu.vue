@@ -24,28 +24,69 @@ const canvasEl = (el: any, element: any) => {
   offcanvasElt.value = el;
 };
 
-const handleLinkClick = (event: Event, url: string) => {
+const handleLinkClick = async (event: Event, url: string) => {
   event.preventDefault();
   offcanvasElt.value.close();
 
   const sectionId = url.split('#')[1];
-  
-  setTimeout(() => {
-    const targetElement = document.getElementById(sectionId);
-    if (targetElement) {
-      const headerHeight = 100; 
-      const elementPosition = targetElement.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+  const currentPath = window.location.pathname;
+  const aboutPath = '/about';
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    } else {
-      console.error(`Element with id "${sectionId}" not found`);
-    }
-  }, 300); 
+  console.log('handleLinkClick - sectionId:', sectionId);
+  console.log('handleLinkClick - currentPath:', currentPath);
+
+  if (currentPath !== aboutPath) {
+    console.log('Navigating to about page from outside');
+    window.location.href = `${aboutPath}#${sectionId}`;
+    // We can't continue execution here as the page will reload
+  } else {
+    console.log('Already on about page');
+    await scrollToSectionAfterLoad(sectionId);
+  }
 };
+
+const scrollToSectionAfterLoad = (sectionId: string): Promise<void> => {
+  return new Promise((resolve) => {
+    const checkElement = () => {
+      console.log('checkElement - Checking for element with id:', sectionId);
+      const targetElement = document.getElementById(sectionId);
+      console.log('checkElement - targetElement:', targetElement);
+
+      if (targetElement) {
+        console.log('Target element found');
+        const headerHeight = 100;
+        const elementPosition = targetElement.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - headerHeight;
+        console.log('Scrolling to position:', offsetPosition);
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+        resolve();
+      } else {
+        console.log(`Element with id "${sectionId}" not found, retrying...`);
+        setTimeout(checkElement, 100);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      console.log('Document already loaded, checking element immediately');
+      checkElement();
+    } else {
+      console.log('Waiting for document to load');
+      window.addEventListener('load', checkElement);
+    }
+  });
+};
+
+window.addEventListener('load', () => {
+  console.log('Window load event fired');
+  const hash = window.location.hash.substring(1);
+  if (hash) {
+    console.log('Hash found:', hash);
+    scrollToSectionAfterLoad(hash);
+  }
+});
 </script>
 
 <template>
