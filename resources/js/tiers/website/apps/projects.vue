@@ -116,6 +116,7 @@ onMounted(() => {
         <div class="col-xl-4 col-lg-4 col-12 col-md-6 prj-col" v-for="content in projects" :key="content.id">
           <div class="prj">
             <div class="prj-img-cont">
+            <!-- <div class="black-op"></div> -->
             <img :src="content.attrs.image.url" alt="" class="prj-img" />
             </div>
             <div class="prj-desc">
@@ -123,10 +124,10 @@ onMounted(() => {
                   {{ content.local.title }}
                </h3>
                <!-- <p class="prj-p">{{ content.local.excerpt }}</p> -->
-               <button class="prj-details-btn">
+               <!-- <button class="prj-details-btn"> -->
                   <a :href="'/Contents/' + content.id">{{translate('More Details')}} 
                   </a>
-               </button>
+               <!-- </button> -->
             </div>
           </div>
           <!-- <div class="project-card">
@@ -191,19 +192,29 @@ onMounted(() => {
           height: 13.5vw;
           margin: auto;
           margin-top: 20px;
+          position: relative;
+          .black-op{
+            background-color: #00000057;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+          }
           .prj-img{
           width: 100%;
           height: 100%;
           margin: auto;
           margin-bottom: 0px;
+          filter: brightness(70%);
           @media (max-width:767px){
             height: 45.5vw;    
             width: 100% !important;     
             margin: auto;   
           }
           overflow: hidden;
-          transition: transform 0.3s ease;
+          transition: transform 0.3s ease, filter 0.3s ease;
             &:hover {
+              filter: brightness(100%);
               overflow: hidden;
               transform: scale(1.2);
             }
@@ -241,29 +252,51 @@ onMounted(() => {
             overflow: hidden;
             margin-top: 11px ;
           }
-          .prj-details-btn{
-            @media (max-width:767px){ 
-              width:30vw ;
-              height: 8.5vw;
-              margin-top: 4vw;
-            }
-            border: #1077ac 2px solid;
-            background-color: #1077ac ;
-            border-radius: 9px ;
-            margin: auto;
-            display: block;
-            margin-top: 0.8vw;
-            margin-bottom: 5px;
-            width: 9vw;
-            height: 2.5vw;
+          // .prj-details-btn{
+            // @media (max-width:767px){ 
+            //   width:30vw ;
+            //   height: 8.5vw;
+            //   margin-top: 4vw;
+            // }
+            // border: #1077ac 2px solid;
+            // background-color: #1077ac ;
+            // border-radius: 9px ;
+            // margin: auto;
+            // display: block;
+            // margin-top: 0.8vw;
+            // margin-bottom: 5px;
+            // width: 9vw;
+            // height: 2.5vw;
+            // &:hover {
+            //   background-color: white;
+            //   color:  #1077ac !important;
+            // }
             a{
               @media (max-width:767px){ 
                 font-size: 1em ;
+                width:30vw ;
+                height: 8.5vw;
+                margin-top: 4vw;
               }
+              border: #1077ac 2px solid;
+              background-color: #1077ac ;
               font-size: 1.1vw;
               text-decoration: none;
               color: white !important;
-            }
+              width: 9vw;
+              height: 2.5vw;
+              border-radius: 9px ;
+              margin: auto;
+              display: block;
+              margin-top: 0.8vw;
+              margin-bottom: 5px;
+              text-align: center;
+              padding: 4px;
+               &:hover {
+                background-color: white;
+                color:  #1077ac !important;
+              }
+            // }
           }
          }
       }
