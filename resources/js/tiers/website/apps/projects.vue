@@ -226,7 +226,8 @@ onMounted(() => {
           height: fit-content;
           padding-top: 1.6vw;
           @media (max-width:767px){ 
-            padding-top: 4vw ;      
+            padding-top:2vw ; 
+               
           }
           .prj-name{
             color : #1077ac ;
@@ -276,7 +277,7 @@ onMounted(() => {
                 font-size: 1em ;
                 width:30vw ;
                 height: 8.5vw;
-                margin-top: 4vw;
+                margin-top: 1vw;  
               }
               border: #1077ac 2px solid;
               background-color: #1077ac ;

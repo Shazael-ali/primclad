@@ -56,7 +56,7 @@
               }
             }
             img{
-              width: 32vw ;
+              width: 41% ;
               height: 34vh ;
               border-radius: 6% ;
               @media (max-width:767px ){
@@ -88,7 +88,7 @@
           margin-bottom: auto; 
         }
         img {
-          width: 30vw ;
+          width: 41% ;
           height: 34vh ;
           border-radius: 6% ;
           padding: 0px ;
@@ -134,7 +134,7 @@
           }
         }
         img {
-          width: 32vw ;
+         
           height: 34vh ;
           border-radius: 6% ;
           @media (max-width:991px ){
@@ -307,8 +307,11 @@
         margin-bottom: 4vw;
       }
       div#values {
-       width: fit-content !important;
-      }
+        width: fit-content !important;
+        height: 0px;
+        padding: 0px;
+        margin: 0px;
+       }
       
     .overloy {
         position: absolute;
@@ -320,7 +323,7 @@
         width: 80%;
         right: 0;
         padding: 10px;
-    }
+      }
     
       .overlays {
         @media (max-width:991px){

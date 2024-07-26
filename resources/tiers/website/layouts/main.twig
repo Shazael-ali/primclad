@@ -40,6 +40,20 @@
 			<div class="">
 				{{ "" | link('/default/index', {}, {class: 'logo'}) }}
 			</div>
+			{% if language() == "ar" %}
+			<style>
+			   .logo{
+			        background-position-x:left !important;
+			    }
+				.logo-container {
+				    width: 53px !important;
+				}
+				.language-btn select {
+				    padding: 8px 22px 9px !important;
+				}
+			</style>
+			{% endif %}
+
 			<div class="logo-container">
 			   <div class='language-btn'>
 	           <select id="language-selector">
