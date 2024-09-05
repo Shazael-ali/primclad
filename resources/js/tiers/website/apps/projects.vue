@@ -42,6 +42,7 @@ const loadProjects = (cid = "") => {
     .catch((error: any) => {
       console.error("API call failed:", error);
     });
+
 };
 
 const init = () => {
@@ -82,10 +83,12 @@ onMounted(() => {
       elementWithUrlCid.classList.add("active");
       loadProjects(urlCid);
     }
-  } else {
+  } 
+  else {
     loadProjects();
   }
 });
+
 </script>
 <template>
 

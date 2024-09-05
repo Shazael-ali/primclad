@@ -75,7 +75,7 @@
                             window.location.href = url;
                           }
                     }
-                    var languageSelector = document.getElementById('language-selector');
+                    const languageSelector = document.getElementById('language-selector');
                         languageSelector.addEventListener('change', function() {
                           changeLanguage(this.value);
                     });
@@ -169,22 +169,17 @@
 {% endif %}
 <script>
   function scrollToSection(event) {
-    event.preventDefault(); // Prevent the default link behavior
+    event.preventDefault(); 
 
     const targetLink = event.currentTarget.getAttribute('href');
     const targetSectionId = targetLink.split('#')[1];
-
-    // Check if the link has a section ID
     if (targetSectionId) {
-      // Navigate to the /about page
       window.location.href = '/about#' + targetSectionId;
-
-      // Wait for the page to load and then activate the ScrollSpy
       window.addEventListener('load', function() {
         const scrollSpyElements = document.querySelectorAll('[data-bs-spy="scroll"]');
         scrollSpyElements.forEach(function(element) {
           const scrollSpy = new bootstrap.ScrollSpy(element, {
-            offset: 56, // Adjust the offset as needed
+            offset: 56, 
             target: '#' + targetSectionId
           });
         });
@@ -192,7 +187,6 @@
     }
   }
 
-  // Attach the click event listener to all links with the 'scroll-to' class
   document.querySelectorAll('.scroll-to').forEach(function(link) {
     link.addEventListener('click', scrollToSection);
   });

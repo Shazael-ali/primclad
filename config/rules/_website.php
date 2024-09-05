@@ -29,5 +29,12 @@ return [
             "id" => "cms.contents.default.contact",
         ],
     ],
+    [
+        "route" => "/default/content",
+        "pattern" => "/news-details",
+        "defaults" => [
+            "id" => "cms.contents.default.details",
+        ],
+    ],
     'Contents/<id:.+>' => '/default/content',
 ];

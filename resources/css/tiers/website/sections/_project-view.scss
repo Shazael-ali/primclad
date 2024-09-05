@@ -76,6 +76,13 @@ margin:auto;
     height: 80%;
     width: 100%;
     overflow: hidden;
+    position: relative;
+    .swiper-button-next{
+        right: 0 !important;
+    }
+    .swiper-button-prev{
+        left: 0 !important;
+    }
 }
 .gallery-thumbs {
     @media (max-width: 767px) {

@@ -48,5 +48,4 @@ return [
     "Year"=>"السنة",
     "BUA"=>"",
     "Project Value"=>"قيمة المشروع",
-
 ];

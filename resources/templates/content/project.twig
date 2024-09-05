@@ -38,6 +38,8 @@
 					    <div class="swiper-slide-container slidy" style='background-image: url("{{ 'images/2.jpg' | alias }}");'> </div></div>
                     <div class="swiper-slide slidy-up"><div class="swiper-slide-container slidy" style='background-image: url("{{ 'images/3.jpg' | alias }}");'> </div></div> #}
 			</div>
+			<div class="swiper-button-next"></div>
+			<div class="swiper-button-prev"></div>
            </div>
            <div class="swiper-container gallery-thumbs">
 			<div class="swiper-wrapper thumby-wrapper">
@@ -59,21 +61,21 @@
 	       </div>
 		  </div>
 	      <script>
-	 	   	   var galleryTop = new Swiper('.gallery-top', {
-    	      spaceBetween: 10,
+	 	   	 var galleryTop = new Swiper('.gallery-top', {
+    	     spaceBetween: 10,
 		     slidesPerView: 1,
 			 initialSlide: 1,
 		     autoplay: {
                   delay: 4300, 
                  disableOnInteraction: false, 
-            }, 
+             }, 
 		      effect: 'fade',
  	     	     fadeEffect: {
  	     	    crossFade: true, 
- 	   	    },
+ 	   	     },
 			
  	        navigation: {
-   	        nextEl: '.swiper-button-next',
+   	          nextEl: '.swiper-button-next',
      	      prevEl: '.swiper-button-prev',
      	    },
 	 		loop: true,
@@ -91,8 +93,6 @@
 		   		   	loopedSlides: 4
   		        });
    	   	     galleryThumbs.controller.control = galleryTop;
-		  
-		    //lezm 2e3mlo 2eno ma y2dr ymshi slide b2ido mn 3end slidy msh thumby 
 		  </script>  
 		{# autoplay: {
                   delay: 4400, 

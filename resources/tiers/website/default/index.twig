@@ -169,6 +169,7 @@
           <img class="card-img-top" src="{{ content.attrs.image.url }}" alt="" />
         </div>
         <div class="card-body overloy">
+        
           <h5 class="card-title">
             {{ content.local.title }}
           </h5>
@@ -274,7 +275,7 @@
            <a
                 target="_blank"
                 class="text"
-                href="mailto:{{'content.attrs.email' }}">
+                href="mailto:{{content.attrs.email }}">
                 {{content.attrs.email}}
            </a>
         </p>
@@ -288,7 +289,7 @@
 {% set arabic_part = phone_parts | slice(0) | join(' ')  %}
 <a
     target="_blank"
-    href="https://wa.me/{{ english_part ~ arabic_part | replace({(' '): ''}) }}"
+    href="https://wa.me/{{  arabic_part | replace({(' '): ''}) }}"
     class="phone-number"
 >
     <span class="arabic-digits">{{ arabic_part }}</span>
@@ -311,6 +312,9 @@
                 class="mapi"
                 referrerpolicy="no-referrer-when-downgrade">
         </iframe>
+        {{ "location.location-link" | setting('#')}}
+        {% set location = 'location.location-link' | setting('#') %}
+        {{'maps' | vue ({locat : location}) }}
       </div>
       {% endcontent %}
     </div>

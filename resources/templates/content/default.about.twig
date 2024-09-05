@@ -1,7 +1,9 @@
+
 {% if isMobile() %}
-{# #}
+
 <section class="about_section">
   <div class="about container">
+
     {% content "cms.contents.default.about.1" %}
       <div class="part1" id="overview">
         <div>
@@ -145,14 +147,51 @@
            
         </div>
       </div>
-    </div>
+      </div>
     
     {% endcontents %} 
-   <div class="fact-sect" style="position:relative; padding-top: 60px;" id="factory">
-      {% contents type="factory" limit="4" %}
-        <h1 style="font-size:70px; font-weight:bolder;">{{"Factory" | t }}</h1>
-        <div class="carousel carousel-fact container">
-      <div class="carousel-inner">
+
+    <div class="fact-sect-mobile" style="position:relative; padding-top: 60px;" id="factory">
+      {% contents type="factory" %}
+        <h1 >
+          {{"Factory" | t }}
+        </h1>
+
+        <div id="carouselfact" class="carousel slide">
+          <div class="carousel-inner">
+            {% for content in contents %} 
+            {% if loop.first %}
+              <div class="carousel-item active">
+            {% else %}
+              <div class="carousel-item">
+            {% endif %}
+                <div class="fact-card" style="background-image: url('{{ content.image.url }}');">
+                  <div class="fact-desc">
+                      <h4 class="fact-name">
+                       {{content.local.title}}
+                      </h4>
+                      <p class="fact-p">
+                        {{content.local.excerpt}}
+                      </p>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselfact" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselfact" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+
+        </div>
+           {# <div class="carousel carousel-fact container">
+            <div class="carousel-inner">
         {% for content in contents %}
         <div class="eee">
           <div class="ratios ratios-1x1">
@@ -164,13 +203,13 @@
           </div>
         </div>
         {% endfor %}
-      </div>
-    </div>
+            </div>
+            </div> #}
 
-    <div  class=" carousel-fact-v2 ">
-    <div class="fact-v2-row row">
-    {% for content in contents %}
-     <div class="eee col-12">
+             {# <div  class=" carousel-fact-v2 ">
+             <div class="fact-v2-row row">
+             {% for content in contents %}
+             <div class="eee col-12">
           <div class="ratios ratios-1x1">
             <img class="carou-img" src="{{ content.attrs.image.url }}" alt="" />
             <div class="overlays">
@@ -178,21 +217,23 @@
               <p class="description">{{ content.local.excerpt }}</p>
             </div>
           </div>
-        </div>
-    {% endfor %}
-    </div>
-    </div>
+              </div>
+               {% endfor %}
+             </div>
+               </div> #}
  
-    {% endcontents %}
+      {% endcontents %}
     </div>
+
   </div>
 </section>
-{# #}
+
 {% else %}
-{# #}
+
 <div id="overview"></div>
 <section class="about_section">
-<div class="about container">
+  <div class="about container">
+
   {% content "cms.contents.default.about.1" %}
     <div class="part1">
       <div>
@@ -212,10 +253,8 @@
       </p>
     
     </div>
-     
-    {% endcontent %}
-   
-    {% content "cms.contents.default.about.2" %}
+  {% endcontent %}
+  {% content "cms.contents.default.about.2" %}
       
         <div class="first_part row " >
         
@@ -232,7 +271,9 @@
              </p>
           </div>
         </div>
-        {% endcontent %} {% content "cms.contents.default.about.3" %}
+  {% endcontent %}
+        
+  {% content "cms.contents.default.about.3" %}
         <div class="second_part row">
           <div style="" class="vision col-lg-7 col-md-7 col-12">
             <h2 id="vision" style="color: #1077ac">
@@ -248,7 +289,7 @@
                class="vision-img col-lg-5 col-md-5 col-12"
           />
         </div>
-      
+     
         <div class="second_part_v2 row">
            <img src="{{ content.attrs.imageV.url }}" 
                 alt="\" 
@@ -265,9 +306,9 @@
            
         </div>
    
-    {% endcontent %} 
+  {% endcontent %} 
   
-    {% contents type="values" limit="4" %}
+  {% contents type="values" limit="4" %}
 
     <div class="third_part text-center">
       <div class="third_p_1">
@@ -363,11 +404,53 @@
       </div>
     </div>
     
-    {% endcontents %} 
+  {% endcontents %} 
     <div class="fact-sect" style="position:relative;">
-    {% contents type="factory" limit="4" %}
     <h1 id="factory">{{"Factory" | t }}</h1>
-    <div class="carousel carousel-fact container">
+  {% contents type="factory" %}
+      {# {{'factor' | vue }} #}
+      <div class="swiper-fact">
+
+        <div class="swiper-wrapper">
+          {% for content in contents %}
+          <div class="swiper-slide">
+             <div class="fact-card" style="background-image: url('{{ content.image.url }}');">
+                 <div class="fact-desc">
+                     <h4 class="fact-name">
+                      {{content.local.title}}
+                     </h4>
+                     <p class="fact-p">
+                       {{content.local.excerpt}}
+                     </p>
+                 </div>
+             </div>
+          </div>
+          {% endfor %}
+        </div>
+       
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+   
+      </div>
+
+      <script>
+        const swiper = new Swiper('.swiper-fact', {
+          loop: true,  
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+          },
+          autoplay: {
+            delay: 300000,  
+            disableOnInteraction: false,
+          },
+          slidesPerView: 4, 
+          spaceBetween: 0,  
+         
+        });
+        
+      </script>
+    {# <div class="carousel carousel-fact container">
       <div class="carousel-inner">
         {% for content in contents %}
         <div class="eee">
@@ -384,7 +467,7 @@
     </div>
 
     <div  class=" carousel-fact-v2 ">
-    <div class="fact-v2-row row">
+      <div class="fact-v2-row row">
     {% for content in contents %}
      <div class="eee col-12">
           <div class="ratios ratios-1x1">
@@ -394,13 +477,15 @@
               <p class="description">{{ content.local.excerpt }}</p>
             </div>
           </div>
-        </div>
+     </div>
     {% endfor %}
-    </div>
-    </div>
+      </div>
+    </div> #}
  
-    {% endcontents %}
+  {% endcontents %}
     </div>
+
   </div>
 </section>
+
 {% endif %}

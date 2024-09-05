@@ -138,6 +138,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/Primeclad_NewLogo.svg",
     "revision": "2fbaf4e821fdb974aa2d4428d8c71665"
   }, {
+    "url": "images/right-arrowsvg.svg",
+    "revision": "4fc6c641df083f50e57b638c55c4c6a7"
+  }, {
     "url": "images/speaker.png",
     "revision": "103fe1212ed2a26a0ddf0f8fb4f17556"
   }, {

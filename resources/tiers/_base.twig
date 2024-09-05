@@ -18,7 +18,7 @@
 			{{ html.csrfMetaTags | raw }}
 			<script>{{ initJavascriptData(tier()) }}</script>
 			{{ void(this.head) }}
-			
+			<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
 		</head>
 		{% block body %}
 			<body class="{{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}">
@@ -29,6 +29,7 @@
 				{% endblock %}
 				{{ this.blocks['end'] is defined ? this.blocks['end'] | raw: '' }}
 				{{ void(this.endBody()) }}
+			
 			</body>
 		{% endblock %}
 	</html>

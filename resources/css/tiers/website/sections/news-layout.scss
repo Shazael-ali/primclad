@@ -34,12 +34,10 @@
           @media(max-width:767px){
              display: none !important;
         
-              }
-         
           }
-      
-      
-      .swiper-button-next{
+         
+        } 
+        .swiper-button-next{
           &::after{
             color: #1077ac;
             background-color: white;
@@ -53,10 +51,80 @@
         
               }
       
-      }
-      
+        }
+        .news-section2{
+           padding-inline: 8vw;
+           .news-row{
+            @media(max-width:767px){
+              margin-bottom: 8vw;
+            }
+            margin-top: 1vw;
+               .news-pic{
+                @media(max-width:767px){
+                  width: 100%;
+                  height: 48vw;
+                }
+                   background-size: 100% 100%;
+                   width: 28vw;
+                   height: 15vw;
+                   border-radius: 11%;
+               }
+               .news-desc{
+                  .news-h4{
+                    @media(max-width:767px){
+                     text-align: center;
+                     font-size: 22px;
+                     margin-top: 20px;
+                    }
+                    color: #1077ac;
+                    margin-top: 1.5vw;
+                    font-weight: 700;
+                    font-size: 1.7vw;
+                  }
+                  .news-p{
+                    @media(max-width:767px){
+                      text-align: center;
+                      font-size: 15px;
+                     }
+                     font-size: 1.2vw;
+                  }
+               }
+               .news-details{
+                @media(max-width:767px){
+                     margin: auto;
+                }
+                  background-color: #1077ac;
+                  color: white;
+                  border: 2px solid #1077ac;
+                  cursor: pointer;
+                  width: fit-content;
+                  padding: 7px;
+                  border-radius: 7px;
+                  padding-inline: 15px;
+                  border-radius: 10px;
+                  a{
+                    @media(max-width:767px){
+                      font-size: 16px;
+                    }
+                    text-decoration: none;
+                    color: white;
+                    width: 100%;
+                    display: block;
+                    height: 100%;
+                    font-size: 1vw;
+                  }
+                  &:hover{
+                    background-color: white;
+                    color: #1077ac;
+                    a{
+                      color: #1077ac;
+                    }
+                  }
+               }
+           }
+        }
     }
-   .header-carousel{
+     .header-carousel{
     padding-top: 120px;
     position: relative;
     overflow: hidden;
@@ -65,7 +133,7 @@
         padding-top: 0px;
         width: 92vw !important;
         }
-   }
+     }
   
    
 

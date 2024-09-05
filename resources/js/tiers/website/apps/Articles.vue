@@ -4,26 +4,26 @@ import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
 import { StringRule } from "@/modules/form/rules/string";
-import { onMounted, onUnmounted } from "vue";
+// import { onMounted, onUnmounted } from "vue";
 import { api } from "@/lib/api";
 import { metadata, translate, language } from "@/lib/metadata";
-import { defineProps, ref } from "vue";
+// import { defineProps, ref } from "vue";
 
 type Props = {
   length: number;
   totalPages: number;
 };
-const { length, totalPages } = defineProps<Props>();
+// const { length, totalPages } = defineProps<Props>();
 
 var currentPage = 1;
-var cards = ref([]);
+// var cards = ref([]);
 
 function loadBlogCards(page: number = 1) {
   api()
     .get(`/articles?expand=local&page=${page}&per-page=4`)
     .then(({ data }: any) => {
       console.log(data);
-      cards.value = data;
+      // cards.value = data;
     })
     .catch((err) => {
       console.log(err);
@@ -38,13 +38,13 @@ function prev() {
   }
 }
 function next() {
-  if (currentPage < totalPages) {
+  // if (currentPage < totalPages) {
     currentPage++;
     console.log(currentPage);
 
     loadBlogCards(currentPage);
   }
-}
+// }
 loadBlogCards(currentPage);
 </script>
 <template>
@@ -86,7 +86,7 @@ loadBlogCards(currentPage);
       </div>
     </div>
   </div> -->
-  <div class="artcls-section">
+ <!-- <div class="artcls-section">
     <div class="row artcl-row">
       <img class="col-lg-4 col-12 artcl-img"  :src="cards[0]?.attrs.imageV.url"  alt="">
       <div class="col-lg-4 col-12 desc-artcl">
@@ -117,7 +117,7 @@ loadBlogCards(currentPage);
         <p class="p-artcl">{{ cards[3]?.local.excerpt }}</p>
       </div>
     </div>
-  </div>
+  </div>-->
   <!-- <div id="pagination-controls" class="d-flex justify-content-center">
     <ul class="pagination">
       <li class="page-item">
