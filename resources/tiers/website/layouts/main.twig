@@ -61,24 +61,17 @@
                   {% for item in languages() %}
                        <option value="{{ url.current({language: item.value}) }}" 
 				        	{% if item.value == language()%}selected{% endif %}>
-							{% if item.label == "Arabic"%}
-							العربية
-							{% else %}
+							      {% if item.label == "Arabic"%}
+						  	          العربية
+							      {% else %}
                             {{ item.label }}
 							{% endif %}
                        </option>
-                   {% endfor %}
+                  {% endfor %}
                </select>
+			   {{'lang' | vue }}
                <script>
-                   function changeLanguage(url) {
-                          if (url) {
-                            window.location.href = url;
-                          }
-                    }
-                    const languageSelector = document.getElementById('language-selector');
-                        languageSelector.addEventListener('change', function() {
-                          changeLanguage(this.value);
-                    });
+                  
                </script>
 	           </div>
 	        </div>
@@ -97,7 +90,7 @@
 			<div class="col-md-6">
 				<div class="menu row ">
 					{{ "About" | t | link('/default/content',{id: 'cms.contents.default.about.1'},{id: 'about-link', class: 'sub-cat-1 col-3 g-0 has-sub main_url'}) }}
-					{{ "Projects" | t | link('/default/contents',{type: 'project'},{id: 'projects-link', class: 'sub-cat-2 col-3 g-0 has-sub main_url'}) }}
+				    {{ "Projects" | t | link('/default/contents',{type: 'project'},{id: 'projects-link', class: 'sub-cat-2 col-3 g-0 has-sub main_url'}) }}
 					{{ "News" | t | link('/default/contents',{type:'news'},{class:'main_url col-3 g-0 '}) }}
 					{{ "Contact us" | t | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url col-3 g-0'}) }}
 				</div>
@@ -119,24 +112,17 @@
                    {% for item in languages() %}
                        <option value="{{ url.current({language: item.value}) }}" 
 				        	{% if item.value == language()%}selected{% endif %}>
-							{% if item.label == "Arabic"%}
-							العربية
-							{% else %}
-                            {{ item.label }}
+							     {% if item.label == "Arabic"%}
+							        العربية
+							     {% else %}
+                                 {{ item.label }}
 							{% endif %}
                        </option>
                    {% endfor %}
                </select>
+			   {{ 'lang' | vue }}
                <script>
-                   function changeLanguage(url) {
-                          if (url) {
-                            window.location.href = url;
-                          }
-                    }
-                    var languageSelector = document.getElementById('language-selector');
-                        languageSelector.addEventListener('change', function() {
-                          changeLanguage(this.value);
-                    });
+                 
                </script>
 	        </div>
 	        </div>
@@ -148,7 +134,8 @@
 
 </div></div><div class="subs">
 <div class="sub-cat-abt " data-target="about-link">
-	<div class="text-ligne-1"></div>
+	<div class="text-ligne-1">
+	</div>
 	{{ "Overview" | t | link('/about#overview', {}, {class: 'category_names scroll-to'}) }}
 	{{ "Mission" | t | link('/about#mission', {}, {class: 'category_names scroll-to'}) }}
 	{{ "Vision" | t | link('/about#vision', {}, {class: 'category_names scroll-to'}) }}
@@ -167,29 +154,9 @@
 }
 </style>
 {% endif %}
+{{ 'scroll' | vue }}
 <script>
-  function scrollToSection(event) {
-    event.preventDefault(); 
 
-    const targetLink = event.currentTarget.getAttribute('href');
-    const targetSectionId = targetLink.split('#')[1];
-    if (targetSectionId) {
-      window.location.href = '/about#' + targetSectionId;
-      window.addEventListener('load', function() {
-        const scrollSpyElements = document.querySelectorAll('[data-bs-spy="scroll"]');
-        scrollSpyElements.forEach(function(element) {
-          const scrollSpy = new bootstrap.ScrollSpy(element, {
-            offset: 56, 
-            target: '#' + targetSectionId
-          });
-        });
-      });
-    }
-  }
-
-  document.querySelectorAll('.scroll-to').forEach(function(link) {
-    link.addEventListener('click', scrollToSection);
-  });
 </script>
 
 </div>
@@ -211,7 +178,7 @@
 	<div class="footer-logo"></div>
 </div>
 <div class="left left1 col-lg-6 col-md-6 col-12 ">
-	{{ "About"  | t | link('/default/content	',{id: 'cms.contents.default.about.1'}) }}
+	{{ "About"  | t | link('/default/content',{id: 'cms.contents.default.about.1'}) }}
 	{{ "Projects" | t | link('/default/contents',{type:'project'}) }}
 	{{ "News" | t | link('/default/contents',{type:'news'}) }}
 	{{ "Contact us" | t | link('/default/content',{id: 'cms.contents.default.contact'})}}

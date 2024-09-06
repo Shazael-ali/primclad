@@ -98,20 +98,22 @@
                   border: 2px solid #1077ac;
                   cursor: pointer;
                   width: fit-content;
-                  padding: 7px;
+                 
                   border-radius: 7px;
-                  padding-inline: 15px;
+                  
                   border-radius: 10px;
                   a{
                     @media(max-width:767px){
                       font-size: 16px;
                     }
                     text-decoration: none;
-                    color: white;
-                    width: 100%;
-                    display: block;
-                    height: 100%;
-                    font-size: 1vw;
+                    color: #fff;
+                    width: 114px;                
+                    height: 34px;
+                    font-size: 1vw; 
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
                   }
                   &:hover{
                     background-color: white;

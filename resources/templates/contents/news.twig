@@ -42,7 +42,7 @@
             {{content.local.excerpt}}
           </p>
           <div class="news-details">
-            {{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details'}) }}
+            {{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
           </div>
         </div>
         <div class="col-md-4 col-12"></div>
@@ -63,7 +63,7 @@
           </p>
         
           <div class="news-details">
-            {{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details'}) }}
+            {{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
           </div>
         </div>
       </div>

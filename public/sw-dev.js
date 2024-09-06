@@ -96,6 +96,12 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/envelope2.png",
     "revision": "7abb1750f0374872d778b10c67e232d2"
   }, {
+    "url": "images/eye-svgrepo-com.svg",
+    "revision": "441432d600eac8e2d2940783c58a341c"
+  }, {
+    "url": "images/factory.jpg",
+    "revision": "75249a465c2b1b1307d46defcaeef43d"
+  }, {
     "url": "images/fav-icon.png",
     "revision": "fb37c94c4108169e43f66b5cd3038296"
   }, {

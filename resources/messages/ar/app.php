@@ -48,4 +48,7 @@ return [
     "Year"=>"السنة",
     "BUA"=>"",
     "Project Value"=>"قيمة المشروع",
+
+    "Other News"=>"مشاريع أخرى",
+    "Read More"=>"اقرأ المزيد"
 ];

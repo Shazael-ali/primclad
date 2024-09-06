@@ -80,8 +80,9 @@
            <a
                 target="_blank"
                 class="text"
-                href="mailto:{{'content.attrs.email' }}">
-                {{content.attrs.email}}
+                href="mailto: {{ "social.email" | setting('#')}}">
+                {# {{content.attrs.email}} #}
+                {{ "social.email" | setting('#')}}
            </a>
         </p>
         <p class='contact-data'>
@@ -110,15 +111,11 @@
 }
 </style>
         </p>
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3292.9630511438404!2d35.768550576320486!3d34.376860000519095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1521fb406c7c648f%3A0x71f3e88cf8fddd51!2sPrimeclad!5e0!3m2!1sen!2slb!4v1719578405432!5m2!1sen!2slb" 
-                
-                style="border:0;" 
-                allowfullscreen="" 
-                loading="lazy" 
-                class="mapi"
-                referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        {% set locationlat = 'location.lat' | setting('#') %}
+        {% set locationlong = 'location.long' | setting('#') %}
+        {{'maps' | vue ({lat : locationlat , long : locationlong}) }}
       </div>
       {% endcontent %}
     </div>
+</div>
 {% endcontent %}

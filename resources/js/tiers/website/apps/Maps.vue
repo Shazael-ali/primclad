@@ -2,32 +2,26 @@
 import { ref, watch } from 'vue';
 
 const props = defineProps({
-  locat: {
+  lat: {
+    type: String,
+    required: true,
+  },
+  long: {
     type: String,
     required: true,
   }
 });
-console.log("the location",props.locat);
+
 const embedUrl = ref('');
 
-const processMapUrl = (url: string) => {
-  if (url.includes('output=embed')) {
-    return url;
-  }
-
-  if (url.includes('maps/place')) {
-    return url.replace('maps/place', 'maps?q=') + '&output=embed';
-  }
-
-  if (url.includes('maps?')) {
-    return url + '&output=embed';
-  }
-
-  return null;
+const createMapUrl = (lat: string, long: string) => {
+ // console.log("Creating map URL for:", lat, long);
+  return `https://maps.google.com/maps?q=${lat},${long}&z=15&output=embed`;
 };
 
-watch(() => props.locat, (newUrl) => {
-  embedUrl.value = processMapUrl(newUrl) || '';
+watch(() => [props.lat, props.long], ([newLat, newLong]) => {
+  //console.log("New coordinates:", newLat, newLong);
+  embedUrl.value = createMapUrl(newLat, newLong);
 }, { immediate: true });
 </script>
 
@@ -38,14 +32,23 @@ watch(() => props.locat, (newUrl) => {
       :src="embedUrl" 
       width="600" 
       height="450" 
-      style="border:0;" 
-      allowfullscreen="" 
+      class="map-iframe"
+      allowfullscreen="true" 
       loading="lazy">
     </iframe>
-    <p v-else>No map URL provided</p>
+    <p v-else>Processing map coordinates...</p>
   </div>
 </template>
 
 <style lang="scss">
-/* Your styles here */
+.map-iframe{
+    width: 28vw;
+    height: 16vw;
+            @media (max-width:767px){
+                border-radius: 0px !important;
+                height: 60vw;
+                width: 81vw;
+                margin-top: 4vw;
+            }
+}
 </style>

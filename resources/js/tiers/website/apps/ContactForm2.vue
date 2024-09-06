@@ -126,6 +126,7 @@ onUnmounted(() => {
   }
 }
 .form-row1{
+  margin-bottom: 1vw;
   @media (max-width:767px){
     height: 167px !important ;
   }
@@ -184,6 +185,7 @@ onUnmounted(() => {
     width: 78vw;
   }
   width: 37vw;
+  max-width: 630px;
   .contact-form-vue {
     width: 100%;
     display: flex;
@@ -216,7 +218,10 @@ onUnmounted(() => {
       }
     }
     .field-wrapper-email {
-      // height: 20%;
+      // height: 20%; 
+      @media (max-width:767px){
+        margin-top: 2vw;
+      }
     }
     .field-wrapper-message {
       height: 40%;
