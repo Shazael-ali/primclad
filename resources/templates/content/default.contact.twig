@@ -95,7 +95,7 @@
 {% set arabic_part = phone_parts | slice(0) | join(' ')  %}
 <a
     target="_blank"
-    href="https://wa.me/{{ english_part ~ arabic_part | replace({(' '): ''}) }}"
+    href="https://wa.me/{{ arabic_part | replace({(' '): ''}) }}"
     class="phone-number"
 >
     <span class="arabic-digits">{{ arabic_part }}</span>

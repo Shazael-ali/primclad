@@ -230,22 +230,22 @@ onMounted(() => {
           padding-top: 1.6vw;
           @media (max-width:767px){ 
             padding-top:2vw ; 
-               
+            
           }
           .prj-name{
             color : #1077ac ;
             font-size : 1.3em;
             font-family:var(--font-about);
             font-weight: unset Im !important;
-            margin: auto;
-            width: 100%;
+            margin: auto;         
+            width: 80%;
             text-align: center;
             width: fit-content;
             font-size: 1.3vw !important;
             margin-top: .7vw;
             @media (max-width:767px){ 
               font-size: 1.2em !important;
-              margin-top: 0.7vw  !important;
+              margin-block: 3vw  !important;
             }
           }
           .prj-p{
@@ -277,10 +277,13 @@ onMounted(() => {
             // }
             a{
               @media (max-width:767px){ 
-                font-size: 1em ;
-                width:30vw ;
-                height: 8.5vw;
-                margin-top: 1vw;  
+                font-size: 1em ; 
+                width: 35vw;
+                height: 9.5vw;
+                margin-top: 5vw;
+                display: flex;
+                justify-content: center;
+                align-items: center;
               }
               border: #1077ac 2px solid;
               background-color: #1077ac ;

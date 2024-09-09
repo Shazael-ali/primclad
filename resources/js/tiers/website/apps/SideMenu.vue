@@ -130,8 +130,7 @@ window.addEventListener('load', () => {
             </span>
             <span
               v-if="item.subtitles && item.label === 'Projects'"
-              class="subtitles"
-            >
+              class="subtitles">
               <span v-for="category in categories" class="subtitle">
                 <a :href="category.link">{{ category.label }}</a>
               </span>
@@ -145,7 +144,7 @@ window.addEventListener('load', () => {
 <style lang="scss">
 .nav-menu {
   text-align: center;
-  padding-left: 0px !important;
+  padding-inline: 0px !important;
 }
 
 ul {

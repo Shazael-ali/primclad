@@ -22,5 +22,5 @@ onMounted(() => {
 });
 </script>
 <template>
-youss
+
 </template>

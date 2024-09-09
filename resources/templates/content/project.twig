@@ -42,13 +42,23 @@
 			<div class="swiper-button-prev"></div>
            </div>
            <div class="swiper-container gallery-thumbs">
-			<div class="swiper-wrapper thumby-wrapper">
+		   <div class="swiper-wrapper thumby-wrapper">
+			{% set counter = 0 %}
 			{% for image in content.attrs.gallery %}
+			    {% if counter < 3 %}
 					<div class="swiper-slide thumby ">
 					    <button class="swiper-slide-container" style='background-image: url("{{image.url}}");'> 
 						</button>
 					</div>
+					{% set counter = counter + 1 %}
+				{% endif %} 
 			{% endfor %}
+			{# {% for image in content.attrs.gallery %}
+					<div class="swiper-slide thumby ">
+					    <button class="swiper-slide-container" style='background-image: url("{{image.url}}");'> 
+						</button>
+					</div>
+			{% endfor %} #}
                     {# <div class="swiper-slide thumby">
 					    <button class="swiper-slide-container" style='background-image: url("{{ 'images/2.jpg' | alias }}");'> 
 						</button>

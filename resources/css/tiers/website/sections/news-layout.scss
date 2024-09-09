@@ -22,38 +22,54 @@
         @media(max-width:767px){
           padding-top: 120px;
         }
-        .swiper-button-prev{
-          &::after{
-            color: #1077ac;
-            background-color: white;
-            padding: 35%;
-            margin: 5%;
-            font-size: 17px !important;
-            font-weight: bolder;
-          }
-          @media(max-width:767px){
-             display: none !important;
+        .swiper3{
+          position: relative;
+          .swiper-button-prev{
+            background-color: transparent;
+            top: 11vw !important;
+            font-weight: 300;
+            left: 0 !important;
+            justify-content: start !important;
+            &::after{
+              color: #1077ac;
+              background-color: transparent;
+              /* padding: 35%; */
+              /* margin: 5%; */
+              font-weight: bolder;
+              margin-right: -3vw;
+              // font-size: 17px !important;
+            }
+            @media(max-width:767px){
+              display: none !important;
+            }
+           
+          } 
+          .swiper-button-next{
+            background-color: transparent;
+            top: 11vw !important;
+            font-weight: 300;
+            right: 0 !important;
+            justify-content: end !important;
+            &::after{
+              color: #1077ac;
+              background-color: transparent;
+              margin-left: -3vw;
+              //font-size: 27px !important;
+              font-weight: bolder;
+            }
+            @include ar {
+              right: unset !important;
+            }
+            @media(max-width:767px){
+              display: none !important;
+            }
         
           }
-         
-        } 
-        .swiper-button-next{
-          &::after{
-            color: #1077ac;
-            background-color: white;
-            padding: 35%;
-            margin: 5%;
-            font-size: 17px !important;
-            font-weight: bolder;
-          }
-          @media(max-width:767px){
-             display: none !important;
-        
-              }
-      
         }
+       
         .news-section2{
            padding-inline: 8vw;
+           padding-bottom: 4vw;
            .news-row{
             @media(max-width:767px){
               margin-bottom: 8vw;
@@ -104,7 +120,7 @@
                   border-radius: 10px;
                   a{
                     @media(max-width:767px){
-                      font-size: 16px;
+                      font-size: 12px;
                       width: 31vw;
                       height: 7.1vw;
                     }
@@ -288,25 +304,18 @@
  .caro-slidy{
   width: 100% !important;
   .carou-images {
+    @media screen and (max-width: 768px) {
+      height: 45vw;
+    }
     object-fit: cover;
     width: 100%;
-    height: 32vh;
+    height: 17vw;
     border-radius: 20px;
   }
-
-  // .carou-images:hover {
-  //   transform: scale(1.1);
-  // }
-
-  /* Previous and Next buttons */
-  
-
-  
   .carou-content {
     text-align: center;
     margin: 3%;
   }
-
   .carou-content > h1 {
     color: #1077ac;
     font-family: sans-serif;
@@ -315,7 +324,6 @@
     margin-top: 10px;
     font-weight: 700;
   }
-
   .carou-content > p {
     font-family: sans-serif;
     font-weight: 200;
