@@ -70,7 +70,7 @@ onUnmounted(() => {
         :icon="item.icon"
       >
         <template #buttonAfter="{ field }">
-          <Button type="submit" ref="btn" color="secondary" outline>
+          <Button type="submit" ref="btn" color="black" outline>
             <Icon :path="mdiFloppy" />Save
           </Button>
         </template>

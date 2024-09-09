@@ -175,7 +175,9 @@
 	{% endcategories %}
 </div></div></header>{% endif %}<main class="body-wrapper">{{ content | raw }}</main><footer class="footer-wrapper"><div class="container"><div class="row footer-1">
 <div class="col-lg-6 col-md-6 col-12">
-	<div class="footer-logo"></div>
+	<div class="footer-logo">
+		{{ "" | link('/default/index', {}) }}
+	</div>
 </div>
 <div class="left left1 col-lg-6 col-md-6 col-12 ">
 	{{ "About"  | t | link('/default/content',{id: 'cms.contents.default.about.1'}) }}

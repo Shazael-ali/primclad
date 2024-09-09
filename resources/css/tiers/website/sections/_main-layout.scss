@@ -49,6 +49,9 @@
                         z-index: 10000000;
                     }
                     a {
+                        @media (max-width:991px) {
+                           font-size: 14px;
+                        }
                         text-decoration: none !important;
                         position: relative;
                         font-size: 18px;
@@ -78,7 +81,7 @@
                             width: 83px !important;
                         }
                         border: 0px solid #1077AC;
-                        width: 83px;
+                        width: fit-content;
                         height: 45px;
                         //border-radius: 20px;
                         color: #1077AC;

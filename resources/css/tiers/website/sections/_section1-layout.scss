@@ -17,7 +17,7 @@ section{
         @media (max-width: 820px) {
             width: 100%;
             overflow: hidden;
-            height: 70vh;
+            height: 29vh;
         }       
         
          .banner-small-image{
@@ -121,7 +121,12 @@ section{
                 padding: 3vw !important;
                 font-size: 13px !important;
             }
-            
+            // @media (max-width: 795px) {
+            //     top: 20%;
+            //     right: 18%;
+            //     width: 37%;
+            // }
+          
 
             padding: 1rem;
             background: #09325e;
@@ -145,12 +150,12 @@ section{
                 bottom: 2rem;
                 padding: 0.5rem ;
             }
-            @media (max-width: 820px) {
-                top: 60%;
-                right: 2%;
-                width: 60%;
+            // @media (max-width: 820px) {
+            //     top: 60%;
+            //     right: 2%;
+            //     width: 60%;
                 
-            }
+            // }
             @media (max-width: 386px) {
                 top: 69% !important;
             }
@@ -169,9 +174,11 @@ section{
                 right: 20%;
                 display: none;
             }
-        
+            // @media (max-width:795px){
+            //     bottom: 59%;
+            //     right: -24px;
+            // }
         }
-        
     }
     .rectangle{
         position: absolute;
