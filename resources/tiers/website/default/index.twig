@@ -59,10 +59,9 @@
         <div class="item">
           <div class="icon-container">
             <img
-              class="image"
-              src="{{ 'images/speaker.png' | alias }}"
-              alt="News Icon"
-            />
+               class="image"
+               src="{{ 'images/speaker.png' | alias }}"
+               alt="News Icon"/>
             <div class="line"></div>
           </div>
           <div class="title">{{"News" | t}}</div>
@@ -73,8 +72,8 @@
             <a href="/news">
               <iconify-icon
                 class="arrow-icon"
-                icon="mdi:arrow-right"
-              ></iconify-icon>
+                icon="mdi:arrow-right">
+              </iconify-icon>
             </a>
           </div>
         </div>
@@ -93,8 +92,8 @@
             <a href="/projects">
               <iconify-icon
                 class="arrow-icon"
-                icon="mdi:arrow-right"
-              ></iconify-icon>
+                icon="mdi:arrow-right">
+              </iconify-icon>
             </a>
           </div>
         </div>
@@ -103,7 +102,8 @@
       {% endfor %}
     {% endcontents %}
     </div>
-  </div>
+    </div>
+
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     var featuresSwiper = new Swiper('#featuresSwiper', {
@@ -112,10 +112,11 @@
       spaceBetween: 30,
       autoplay: {
         delay: 5000, 
-      },
+      }, 
     });
   });
 </script>
+
   {% endif %}
   {% contents  type="project" %}
   <div class="latest-prj-sec container" >
@@ -124,11 +125,11 @@
     <div id="carouselExampleInterval" class="carousel slide"  data-bs-ride="carousel">
     <div class="carousel-inner caro-inner ">
      {% for content in contents %} 
-           {% if loop.index0 == 0 %}
+            {% if loop.index0 == 0 %}
             <div class="carousel-item active caro-item">
-           {% else %}
+            {% else %}
             <div class="carousel-item caro-item">
-           {% endif %}
+            {% endif %}
            <div class="hole-card">
                <div class="card-pic">
                  <img
@@ -201,7 +202,10 @@
   margin-right:0px !important ; 
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js">
+</script>
+
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     var swiper = new Swiper('.swiper-container', {

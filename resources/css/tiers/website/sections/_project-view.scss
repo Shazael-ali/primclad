@@ -1,12 +1,17 @@
 .project-view {
+    @media (max-width: 767px) {
+        margin-top: 75px !important;
+    }
     margin-top: 54px !important;
     margin-bottom: 2vw;
+
     .row-top{
         min-height: 31vw !important;
     }
     .details-image{
-        @media (max-width: 767px) {
-        height: 88vw;
+        @media (max-width: 767px) 
+        {
+          height: 88vw;
         }
     }
     .slidy-up{
@@ -20,26 +25,32 @@
         border-radius: 28px;
       }
       .thumby-wrapper{
-        width: fit-content !important;
+        width: 100% !important;
         margin: auto;
+        justify-content: center;
+        @media (max-width: 767px) {
+            margin: unset;
+            display: flex;
+            justify-content: center;
+            width: 100% !important;
+        }
       }
 .thumby{
     @media (max-width: 767px) {
         width: 20vw !important;
     }
-     margin-right:0.5vw !important ;
-     background-color: #1077ac;
-width: 10.5vw !important;
-padding: 6px;
-border-radius: 28px;
+    margin-right:0.5vw !important ;
+    background-color: #1077ac;
+    width: 33% !important;
+    padding: 6px;
+    border-radius: 28px;
 }
-.thumby button{
-    
-        border: 23px !important;
-width: 100%;
-background-position: center;
-background-size: cover;
-border-radius: 28px;
+.thumby div{  
+    border: 23px !important;
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    border-radius: 28px;
 }
 .swiper-container {
     width: 87%;
@@ -50,26 +61,20 @@ border-radius: 28px;
 }
 
 .swiper-slide-container {
-
-text-align: center;
-font-size: 18px;
-background: #fff;
-height:100%;
-max-width: 600px;
-margin:auto;
-    /* Center slide text vertically */
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-pack: center;
-    -ms-flex-pack: center;
-    -webkit-justify-content: center;
-    justify-content: center;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    -webkit-align-items: center;
-    align-items: center;
+    text-align: center;
+    font-size: 18px;
+    background: #fff;
+    height:100%;
+    max-width: 600px;
+    margin:auto;
+    width: 93%;
+    @media (max-width: 767px) {
+        width: 83%;
+    }
+    @media (max-width: 991px) {
+        width: 80%;
+    }
+    
 }
 
 .gallery-top {
@@ -82,11 +87,17 @@ margin:auto;
         &::after{
             color: #1077ac ;
         }
+        @include ar {
+            right: unset !important;
+        }
     }
     .swiper-button-prev{
         left: 0 !important;
         &::after{
             color: #1077ac ;
+        }
+        @include ar {
+            left: unset !important;
         }
     }
 }

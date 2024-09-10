@@ -18,7 +18,7 @@
 	</div>
 	<div class="detail container">
 		<div class=" row top ">
-          <div class="col-12 col-lg-6 details-image">
+          <div class="col-12 col-md-6 details-image">
 		   <div class="swiper-container gallery-top">
 			<div class="swiper-wrapper">
 			{% if content.attrs.gallery %}
@@ -46,9 +46,9 @@
 			{% set counter = 0 %}
 			{% for image in content.attrs.gallery %}
 			    {% if counter < 3 %}
-					<div class="swiper-slide thumby ">
-					    <button class="swiper-slide-container" style='background-image: url("{{image.url}}");'> 
-						</button>
+					<div class="swiper-slideo thumby ">
+					    <div class="swiper-slide-container" style='background-image: url("{{image.url}}");'> 
+						</div>
 					</div>
 					{% set counter = counter + 1 %}
 				{% endif %} 
@@ -108,7 +108,7 @@
                   delay: 4400, 
                  disableOnInteraction: false, 
             },     #}
-		<div class="col-12 col-lg-5 content">
+		<div class="col-12 col-md-5 content">
 				<h1 class="top-tit container">{{content.local.title}}</h1>
 				<p class="description" > {{content.local.excerpt}}  </p>
 			{% if content.attrs.location %}
@@ -123,7 +123,7 @@
 			{% endif %}
 			{% if content.attrs.bua %}
 			<div class="bua">
-             <span>{{"BUA :" | t}}  </span> {{content.attrs.bua}}
+             <span>{{"BUA" | t}} : </span> {{content.attrs.bua}}
 			</div>
 			{% endif %}
 			{% if content.attrs.projectValue %}

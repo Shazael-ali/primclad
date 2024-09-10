@@ -2,7 +2,11 @@
 
 {% content "cms.contents.default.home.head" %}
 <section class="">
+  {% if isMobile() %}
+  <div class="section-1 container" style="background-image:url({{ content.attrs.image.url }})">
+  {% else %}
   <div class="section-1 container">
+  {% endif %}
     <div class="backgroud-image" style="background-image:url({{ content.attrs.image.url }})">
       {# <img src="{{ content.attrs.image.url }}" alt="" /> #}
     </div>

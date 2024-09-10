@@ -1,8 +1,10 @@
 import { Rule } from "../lib/rule";
+import { translate } from "@/lib/metadata";
+
 
 export class PhoneRule extends Rule {
   get defaultMessage(): string {
-    return "Invalid {attribute}";
+    return ` ${translate('Invalid')}` + " {attribute}";
   }
 
   validate(): Promise<boolean> {

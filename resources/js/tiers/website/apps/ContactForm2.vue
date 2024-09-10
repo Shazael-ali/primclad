@@ -129,6 +129,7 @@ onUnmounted(() => {
   margin-bottom: 1vw;
   @media (max-width:767px){
     height: 167px !important ;
+    margin-bottom: 5vw;
   }
   @media (max-width:990px){
     height:169px !important;

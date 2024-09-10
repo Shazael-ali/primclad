@@ -46,9 +46,14 @@ return [
     "Details"=>"تفاصيل",
     "Location"=>"الموقع",
     "Year"=>"السنة",
-    "BUA"=>"",
+    "BUA"=>"BUA",
     "Project Value"=>"قيمة المشروع",
 
     "Other News"=>"مشاريع أخرى",
-    "Read More"=>"اقرأ المزيد"
+    "Read More"=>"اقرأ المزيد",
+
+    "is required"=>"مطلوب",
+    " is invalid email"=>"غير فعال",
+    "Invalid"=>"غير فعال"
+    
 ];
