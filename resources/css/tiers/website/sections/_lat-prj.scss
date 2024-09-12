@@ -36,14 +36,16 @@
         .caro-inner{
             @media (max-width:767px){
                 height: 87vw ;
+                margin-bottom: 5vw ;
             }
             .caro-item{
                 @media (max-width:767px){
                     width: 100% !important;
                     margin: auto !important;
                     text-align: center;
-                    height: 88vw;
+                    min-height: 88vw;
                     padding-top: 6vw;
+                    height: fit-content;
                 }
                 .hole-card{
                     @media (max-width:767px){
@@ -163,6 +165,9 @@
                     margin-bottom: 2vw !important;
                     margin-top: 5px;
                     width: 30vw;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
                 }
                 border: 2px solid #1077ac;
                 background-color: #1077ac;

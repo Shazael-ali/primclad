@@ -19,9 +19,9 @@
         padding-top:10px ; 
       }
       .slidy{
-        background-position: center !important;
-        background-size: cover !important;
-        background-repeat:no-repeat !important; 
+        background-position: center !important ;
+        background-size: cover !important ;
+        background-repeat:no-repeat !important ; 
         border-radius: 28px;
       }
       .thumby-wrapper{
@@ -31,13 +31,17 @@
         @media (max-width: 767px) {
             margin: unset;
             display: flex;
-            justify-content: center;
-            width: 100% !important;
+            justify-content: center ;
+            width: 100% !important ;
+            gap: 7px;
         }
       }
 .thumby{
     @media (max-width: 767px) {
-        width: 20vw !important;
+        width: 20vw !important ;
+        padding: 3px;
+        border-radius: 16px;
+        margin-right: 0px !important ;
     }
     margin-right:0.5vw !important ;
     background-color: #1077ac;
@@ -46,11 +50,14 @@
     border-radius: 28px;
 }
 .thumby div{  
+    @media (max-width: 767px) {
+        border-radius: 13px;
+    }
     border: 23px !important;
     width: 100%;
     background-position: center;
     background-size: cover;
-    border-radius: 28px;
+    border-radius: 21px;
 }
 .swiper-container {
     width: 87%;
@@ -78,9 +85,12 @@
 }
 
 .gallery-top {
+    @media (max-width: 767px) {
+        height: 94%;
+    }
     height: 80%;
     width: 100%;
-    overflow: hidden;
+    overflow: unset;
     position: relative;
     .swiper-button-next{
         right: 0 !important;
@@ -98,6 +108,28 @@
         }
         @include ar {
             left: unset !important;
+        }
+    }
+    .top-pagination{
+        @media (max-width: 767px) {
+            bottom: -7.5vw  !important;
+            gap: 3px;
+        }
+        bottom: -2.5vw  !important;
+        top: unset  !important;
+        gap: 10px;
+        display: flex;
+        justify-content: center;
+        .swiper-pagination-bullet{
+            @media (max-width: 767px) {
+                width: 10px !important;
+                height: 10px !important;
+            }
+            width: 14px !important;
+            height: 14px !important;
+            &.swiper-pagination-bullet-active {
+                background-color: #1077ac !important ;
+            }
         }
     }
 }
@@ -203,9 +235,10 @@
     .top-tit {
         @media (max-width: 767px) {
             font-size: 8vw ;
-            width: fit-content;
-            margin: auto;
-            text-align: center;
+            width: fit-content ;
+            margin: auto ;
+            text-align: center ;
+            padding-inline: 0px ;
         }
         font-size: clamp(1rem, 3.5vw, 3rem);
         color: #1077ac;

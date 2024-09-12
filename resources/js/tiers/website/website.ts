@@ -186,21 +186,14 @@ function swiper() {
 }
 function swiper3() {
   const swiper = new Swiper(".swiper3", {
-    // Optional parameters
     direction: "horizontal",
-
-    // If we need pagination
     pagination: {
       el: ".swiper-pagination",
     },
-
-    // Navigation arrows
     navigation: {
       nextEl: ".swiper-button-next",
       prevEl: ".swiper-button-prev",
     },
-
-    // And if we need scrollbar
     scrollbar: {
       el: ".swiper-scrollbar",
     },
@@ -220,7 +213,7 @@ function swiper3() {
       },
     },
     autoplay: {
-      delay: 2000,
+      delay: 200000,
       disableOnInteraction: false,
     },
     speed: 1000,
@@ -230,25 +223,17 @@ function swiper3() {
 }
 function swiper2() {
   const swiper2 = new Swiper(".swiper2", {
-    // Optional parameters
     direction: "horizontal",
-
-    // If we need pagination
     pagination: {
       el: ".swiper-pagination",
     },
-
-    // Navigation arrows
     navigation: {
       nextEl: ".swiper-button-next",
       prevEl: ".swiper-button-prev",
     },
-
-    // And if we need scrollbar
     scrollbar: {
       el: ".swiper-scrollbar",
     },
-
     breakpoints: {
       640: {
         slidesPerView: 2,

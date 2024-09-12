@@ -33,11 +33,11 @@
 			  {% endfor %}
 			{% endcategories %}
 			
-			<div class="">
+			<div class="col-4">
 			  {{ 'website/sidemenu' | vue({ list: sideMenu(),categories:categoriesList }) }}
 			</div>
             
-			<div class="">
+			<div class="col-4 logo-col">
 				{{ "" | link('/default/index', {}, {class: 'logo'}) }}
 			</div>
 			{% if language() == "ar" %}
@@ -54,7 +54,7 @@
 			</style>
 			{% endif %}
 
-			<div class="logo-container">
+			<div class="logo-container col-4">
 			   <div class='language-btn'>
 	           <select id="language-selector">
 			       {# <option>Lang</option> #}

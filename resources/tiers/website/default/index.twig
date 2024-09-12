@@ -29,6 +29,7 @@
         {% else %}
         <div class="carousel-item">
         {% endif %}
+        {% if loop.index is even %} 
           <div class="item">
             <div class="icon-container">
               <img class="image" src="{{ 'images/speaker.png' | alias }}" alt="News Icon" />
@@ -44,6 +45,23 @@
               </a>
             </div>
           </div>
+        {% else %}
+        <div class="item">
+          <div class="icon-container">
+            <img class="image" src="{{ 'images/war2a.png' | alias }}" alt="News Icon" />
+            <div class="line"></div>
+          </div>
+          <div class="title">{{"Projects" | t}}</div>
+          <div class="description">
+            {{"Check out our large variety of projects in all kinds of aluminum,stainless steel and building envelope works.." | t}}
+          </div>
+          <div class="arrow-container">
+            <a href="/projects">
+              <iconify-icon class="arrow-icon" icon="mdi:arrow-right"></iconify-icon>
+            </a>
+          </div>
+        </div>
+        {% endif %}
         </div>
     {% endfor %}
     {% endcontents %}

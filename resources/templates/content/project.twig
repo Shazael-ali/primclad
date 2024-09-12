@@ -38,10 +38,19 @@
 					    <div class="swiper-slide-container slidy" style='background-image: url("{{ 'images/2.jpg' | alias }}");'> </div></div>
                     <div class="swiper-slide slidy-up"><div class="swiper-slide-container slidy" style='background-image: url("{{ 'images/3.jpg' | alias }}");'> </div></div> #}
 			</div>
-			<div class="swiper-button-next"></div>
-			<div class="swiper-button-prev"></div>
+
+			<div class="swiper-button-next">
+			</div>
+
+			<div class="swiper-button-prev">
+			</div>
+
+			<div class="swiper-pagination top-pagination">
+			</div>
+
            </div>
-           <div class="swiper-container gallery-thumbs">
+		   
+           {# <div class="swiper-container gallery-thumbs">
 		   <div class="swiper-wrapper thumby-wrapper">
 			{% set counter = 0 %}
 			{% for image in content.attrs.gallery %}
@@ -53,22 +62,22 @@
 					{% set counter = counter + 1 %}
 				{% endif %} 
 			{% endfor %}
-			{# {% for image in content.attrs.gallery %}
+			{% for image in content.attrs.gallery %}
 					<div class="swiper-slide thumby ">
 					    <button class="swiper-slide-container" style='background-image: url("{{image.url}}");'> 
 						</button>
 					</div>
-			{% endfor %} #}
-                    {# <div class="swiper-slide thumby">
+			{% endfor %}
+                    <div class="swiper-slide thumby">
 					    <button class="swiper-slide-container" style='background-image: url("{{ 'images/2.jpg' | alias }}");'> 
 						</button>
 					</div>
                     <div class="swiper-slide thumby">
 					    <button class="swiper-slide-container" style='background-image: url("{{ 'images/3.jpg' | alias }}");'> 
 						</button>
-					</div> #}
+					</div>
 			</div>
-	       </div>
+	       </div> #}
 		  </div>
 	      <script>
 	 	   	 var galleryTop = new Swiper('.gallery-top', {
@@ -88,6 +97,10 @@
    	          nextEl: '.swiper-button-next',
      	      prevEl: '.swiper-button-prev',
      	    },
+			 pagination: {
+				el: '.swiper-pagination', 
+				clickable: true,           
+			  },
 	 		loop: true,
 			loopedSlides: 4
    		       });
@@ -111,24 +124,24 @@
 		<div class="col-12 col-md-5 content">
 				<h1 class="top-tit container">{{content.local.title}}</h1>
 				<p class="description" > {{content.local.excerpt}}  </p>
-			{% if content.attrs.location %}
+			{% if content.local.location %}
 			<div class="location">
-             <span> {{"Location" | t}} :  </span>  {{content.attrs.location}}
+             <span> {{"Location" | t}} :  </span>  {{content.local.location}}
 			</div>
 			{% endif %}
-			{% if content.attrs.year %}
+			{% if content.local.year %}
 			<div class="year">
-             <span>{{"Year" | t}} :  </span>   {{content.attrs.year}}
+             <span>{{"Year" | t}} :  </span>   {{content.local.year}}
 			</div>
 			{% endif %}
-			{% if content.attrs.bua %}
+			{% if content.local.bua %}
 			<div class="bua">
-             <span>{{"BUA" | t}} : </span> {{content.attrs.bua}}
+             <span>{{"BUA" | t}} : </span> {{content.local.bua}}
 			</div>
 			{% endif %}
-			{% if content.attrs.projectValue %}
+			{% if content.local.projectValue %}
 			<div class="projectValue">
-              <span>{{"Project Value" | t}} :  </span>{{content.attrs.projectValue}}
+              <span>{{"Project Value" | t}} :  </span>{{content.local.projectValue}}
 			</div>
 			{% endif %}
 

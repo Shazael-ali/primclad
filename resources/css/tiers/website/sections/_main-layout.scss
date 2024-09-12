@@ -316,15 +316,23 @@
                 height: 54px;
                 width: 24vw;            
                 text-decoration: none;
+                background-position-x: center;
             }
     
         }
-            .logo-container{
+        .logo-col{
+            display: flex;
+            justify-content: center;
+        }
+        .logo-container{
+                @media (max-width: 767px) {
+                  width: 33.33% !important;
+                }
                 display: flex;
                 justify-content: end;
                 align-items: center;
                 gap: 0px;
-                margin-right: 2%;
+                margin-right: 0%;
                 background-color: white;
                 // margin-left: 2vw;
                 >a {
@@ -341,38 +349,39 @@
                         ::ms-expand {
                             display: none; 
                           }
-                      @media (max-width: 767px) {
-                        width: 83px !important;
-                      }
-                      background-color: white;
-                      border: 0px solid #1077AC;
-                      width: 83px;
-                      height: 45px;
-                      border-radius: 20px;
-                      color: #1077AC;
-                      padding: 5px;
-                      padding: 8px 9px 9px;
-                      font-weight: 600;
-                      font-size: 13px !important;
-                      border: none; 
-                      outline: none; 
-                      border-radius: 0;
-                      option{
-                          color: #1077AC;
-                          font-weight: 600;
-                          border: 2px solid #1077AC;
-                      }
-                      &:focus {
+                        @media (max-width: 767px) {
+                           width: unset !important;
+                           padding: 6px 12px;
+                           text-align: left;
+                        }
+                        background-color: white;
+                        border: 0px solid #1077AC;
+                        width: 83px;
+                        height: 45px;
+                        border-radius: 20px;
+                        color: #1077AC;
+                        padding: 5px;
+                        padding: 8px 9px 9px;
+                        font-weight: 600;
+                        font-size: 13px !important;
                         border: none; 
                         outline: none; 
-                      }
+                        border-radius: 0;
+                        option{
+                            color: #1077AC;
+                            font-weight: 600;
+                            border: 2px solid #1077AC;
+                        }
+                        &:focus {
+                          border: none; 
+                          outline: none; 
+                        }
                     }
                 }
-            }
+        }
     }
     .footer-1{
         @media (max-width:750px) {
-           
         }
     }
     .text-ligne-1 {
