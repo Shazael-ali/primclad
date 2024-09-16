@@ -16,7 +16,7 @@
                   {{ content.local.title }}
                 </h1>
                 <p>
-                   {{ content.local.excerpt }}
+                   {{ content.local.shortdesc }}
                 </p>
               </div>
             </div>
@@ -47,7 +47,7 @@
             {{content.local.title}}
           </h4>
           <p class="news-p">
-            {{content.local.excerpt}}
+            {{content.local.shortdesc}}
           </p>
           <div class="news-details">
             {{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
@@ -67,7 +67,7 @@
               {{content.local.title}}
           </h4>
           <p class="news-p">
-             {{content.local.excerpt}}
+             {{content.local.shortdesc}}
           </p>
         
           <div class="news-details">

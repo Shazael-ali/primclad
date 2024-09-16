@@ -10,4 +10,6 @@ $setting = new ContentType();
 $setting->col2()->field("imageT")->label("Image")->type("image")->prop("accept", "images/jpg")->prop("aspect-ratio", 1020 / 496);
 $setting->col2()->field("top")->label("Display At Top")->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
 
+$setting->local()->field("shortdesc")->label("Short Description")->type("text");
+
 return $setting();

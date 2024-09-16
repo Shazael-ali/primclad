@@ -79,7 +79,7 @@
                          color:#1077ac !important;
                          z-index: 1100;
                          a{
-                            width: fit-content;
+                            width: fit-content  !important;
                           }
                           &:hover{
                             .abt-sub{
@@ -104,10 +104,10 @@
                             top: 99%;
                             background: white;
                             a{
-                                text-decoration: none;
+                                text-decoration: none !important;
                                 text-align: center;
-                                width: 100%;
-                                margin-bottom: 3px;
+                                width: 100% !important;
+                                margin-bottom: 5px;
                             }
                           }
                     }
@@ -148,13 +148,13 @@
                             display: none;
                             height: fit-content;
                             position: absolute !important;
-                            text-decoration: none;
+                            text-decoration: none ;
                             top: 99%;
                             background: white;
                             a{
-                                text-decoration: none;
+                                text-decoration: none !important;
                                 text-align: center;
-                                width: 100%;
+                                width: 100% !important;
                                 margin-bottom: 3px;
                             }
                           }
