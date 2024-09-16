@@ -37,7 +37,10 @@
             </div>
             <div class="title">{{ "News" | t }}</div>
             <div class="description">
-              {{ "Browse and learn more about PrimeClad latest articles and news.." | t }}
+              {% content "cms.contents.default.home.head" %}
+                  {{ content.local.attrs.newsp }}
+              {% endcontent %}
+              {# {{ "Browse and learn more about PrimeClad latest articles and news.." | t }} #}
             </div>
             <div class="arrow-container">
               <a href="/news">
@@ -48,12 +51,15 @@
         {% else %}
         <div class="item">
           <div class="icon-container">
-            <img class="image" src="{{ 'images/war2a.png' | alias }}" alt="News Icon" />
+            <img class="image" src="{{ 'images/paper.png' | alias }}" alt="News Icon" />
             <div class="line"></div>
           </div>
           <div class="title">{{"Projects" | t}}</div>
           <div class="description">
-            {{"Check out our large variety of projects in all kinds of aluminum,stainless steel and building envelope works.." | t}}
+            {% content "cms.contents.default.home.head" %}
+               {{ content.local.attrs.prjtsp }}
+            {% endcontent %}
+            {# {{"Check out our large variety of projects in all kinds of aluminum,stainless steel and building envelope works.." | t}} #}
           </div>
           <div class="arrow-container">
             <a href="/projects">
@@ -84,7 +90,10 @@
           </div>
           <div class="title">{{"News" | t}}</div>
           <div class="description">
-            {{"Browse and learn more about PrimeClad latest articles and news.." | t}}
+            {% content "cms.contents.default.home.head" %}
+               {{ content.local.attrs.newsp }}
+            {% endcontent %}
+            {# {{"Browse and learn more about PrimeClad latest articles and news.." | t}} #}
           </div>
           <div class="arrow-container">
             <a href="/news">
@@ -99,12 +108,15 @@
       <div class="swiper-slide">
         <div class="item">
           <div class="icon-container">
-            <img class="image" src="{{ 'images/war2a.png' | alias }}" alt="News Icon" />
+            <img class="image" src="{{ 'images/paper.png' | alias }}" alt="News Icon" />
             <div class="line"></div>
           </div>
           <div class="title">{{"Projects" | t}}</div>
           <div class="description">
-            {{"Check out our large variety of projects in all kinds of aluminum,stainless steel and building envelope works.." | t}}
+            {% content "cms.contents.default.home.head" %}
+                {{ content.local.attrs.prjtsp }}
+            {% endcontent %}
+            {# {{"Check out our large variety of projects in all kinds of aluminum,stainless steel and building envelope works.." | t}} #}
           </div>
           <div class="arrow-container">
             <a href="/projects">
@@ -217,7 +229,7 @@
 
 <style>
 .slid-prj-home{
-  margin-right:0px !important ; 
+  margin-inline:0px !important ; 
 }
 </style>
 

@@ -2,7 +2,10 @@
     width: auto;
     display: flex;
     flex-flow: column;
-    padding-top: 10%;
+    padding-top: 158px;
+    ul{
+        padding-inline: 0;
+    }
 }
 // {% set selected_category = get('cid')%} {% if selected_category != "" %}
 // <h1>projects / All</h1>
@@ -12,7 +15,19 @@
 // <h1>projects / {{ item.local.title }}</h1>
 // {% endif %} {% endfor %} {% endcategories %} {% endif %}
 .card-cont{
-    width: 85%;
+    @include en {
+        padding-right: 0;
+        margin-right: 0;
+    }
+    @include ar {
+        padding-left: 0;
+        margin-left: 0;
+    }
+    @media(max-width:767px){
+        padding-left: unset;
+        padding-right: unset;
+        margin: auto;
+    }
     .title-projects{
         padding-top: 80px;
         color: #BABCC0;
@@ -61,6 +76,13 @@
     /* Set a fixed width for better alignment */
     @media(max-width:767px){
         margin: 5%;
+    }
+}
+
+.project-item{
+    @media(max-width:767px){
+        width: 85%;
+        margin: auto;
     }
 }
 
@@ -120,34 +142,31 @@
 
 .projects {
     display: flex;
+    width: 86vw;
+    margin: auto;
+    padding-inline: 12px;
     margin-top: 70px;
-
-   li{
-     font-size: 20px;
-     padding: 3px;
-   }
-
+    li{
+        font-size: 20px;
+        padding: 3px;
+    }
     .active{
         color: $primary;
     }
-
     @media (max-width:767px){
         margin-top: 120px;
     }
      @media(max-width:889px){
-
         flex-flow: column;
     }
 }
 
 .li {
-
     list-style: none;
     font-size: 23px;
     color: #BABCC0;
     padding: 10px;
-    cursor: pointer;
-   
+    cursor: pointer; 
 }
 li{
     margin-top: 0% !important;
@@ -165,13 +184,10 @@ li{
 
 .li>a:hover {
     color: #1077AC;
-
 }
 
 .project-link.active {
-
     color: #1077AC;
-
 }
 
 .li>a {
@@ -187,28 +203,20 @@ li{
 
 .back>a {
     color: #1077AC;
-
 }
 
-/* Media Query for small screens */
 @media screen and (max-width: 600px) {
     .project-card {
         width: 100%;
     }
-
-    
-
     .li {
         display: inline;
     }
-
     .side-bar {
         @media (max-width:767px){
             margin-left: 0%;
-          }
+        }
         margin-left: 30%;
-        
-            padding-top: 0px;
-        
+        padding-top: 0px;
     }
 }

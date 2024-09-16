@@ -15,9 +15,9 @@ section{
         height:100% ; 
         width: 83vw;
         @media (max-width: 820px) {
-            width: 100%;
-            overflow: hidden;
-            height: 29vh;
+           // width: 100%;
+           // overflow: hidden;
+           // height: 29vh;
         }  
         @media (max-width: 767px) {
             height: 140vw;
@@ -67,7 +67,7 @@ section{
                 }
             }
             @media (max-width: 820px) {
-                position: absolute;
+               // position: absolute;
             }
           }
           .banner-title{
@@ -211,7 +211,7 @@ section{
             left: -3.5rem;
         }
         @media (max-width: 820px) {
-            display: none;
+          //  display: none;
         }      
     }
 

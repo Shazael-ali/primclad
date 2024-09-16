@@ -12,12 +12,12 @@
           <a
             href="javascript:void(0)"
             class="category-link"
-            data-cid="{{ item.id }}"
-          >
+            data-cid="{{ item.id }}">
             {{ item.local.title | t}}
           </a>
         </li>
-        {% endfor %} {% endcategories %}
+        {% endfor %} 
+        {% endcategories %}
       </ul>
     </div>
     <div class="card-cont container" data-lang="{{ language() }}">
@@ -26,10 +26,10 @@
     document.addEventListener('DOMContentLoaded', function() {
       const container = document.querySelector('.card-cont');
       const lang = container.getAttribute('data-lang');
-      console.log("hon", lang);
+     // console.log("hon", lang);
     });
   </script>
-  {{ "website/projects" | vue ({langu: lang }) }}
+  {{ "website/projects" | vue ({langu: lang , cid : get('cid') }) }}
 </div>
 
   </div>

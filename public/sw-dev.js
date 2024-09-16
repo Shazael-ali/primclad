@@ -135,6 +135,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/next.png",
     "revision": "2b92c9182d896b0c43edf0e5c864af53"
   }, {
+    "url": "images/paper.png",
+    "revision": "c20416a2514bf94b4effd8fa966d1ca1"
+  }, {
     "url": "images/Phone-Icon.svg",
     "revision": "17daf215fcb3b3366d329eb5260083c7"
   }, {
@@ -149,9 +152,6 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/speaker.png",
     "revision": "103fe1212ed2a26a0ddf0f8fb4f17556"
-  }, {
-    "url": "images/war2a.png",
-    "revision": "c20416a2514bf94b4effd8fa966d1ca1"
   }, {
     "url": "manifest.json",
     "revision": "9e00d3d643c8e73256f7fe3919d84c13"

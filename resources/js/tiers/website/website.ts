@@ -213,7 +213,7 @@ function swiper3() {
       },
     },
     autoplay: {
-      delay: 200000,
+      delay: 2000,
       disableOnInteraction: false,
     },
     speed: 1000,

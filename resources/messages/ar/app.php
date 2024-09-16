@@ -44,14 +44,13 @@ return [
     "Details"=>"تفاصيل",
     "Location"=>"الموقع",
     "Year"=>"السنة",
-    "BUA"=>"BUA ال ",
+    "BUA"=>"المساحة المبنية",
     "Project Value"=>"قيمة المشروع",
 
     "Other News"=>"مشاريع أخرى",
     "Read More"=>"اقرأ المزيد",
 
-    "is required"=>"مطلوب",
-    " is invalid email"=>"غير فعال",
-    "Invalid"=>"غير فعال"
+    "is required"=>" يجب إدخاله ",
+    "Invalid"=>"يرجى التحقق من "
     
 ];

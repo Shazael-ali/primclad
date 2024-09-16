@@ -119,6 +119,9 @@
               .card-title {
                 text-decoration: underline;
                 text-decoration-color: blue;
+                @media(max-width:767px){
+                  //margin-bottom: 10px;
+                }
               }
   
               h5 {

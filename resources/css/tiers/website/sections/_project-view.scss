@@ -1,6 +1,6 @@
 .project-view {
     @media (max-width: 767px) {
-        margin-top: 75px !important;
+        margin-top: 54px !important;
     }
     margin-top: 54px !important;
     margin-bottom: 2vw;
@@ -225,6 +225,7 @@
             }
             font-size: 1rem;
             color: $primary;
+            opacity: 1 !important;
         }
     }
     .year{
@@ -242,7 +243,7 @@
         }
         font-size: clamp(1rem, 3.5vw, 3rem);
         color: #1077ac;
-        padding-left: 0;
+        padding-inline: 0;
         padding-bottom: 20px;
         font-family: var(--font-about);
         font-optical-sizing: auto;

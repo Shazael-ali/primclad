@@ -172,7 +172,7 @@ onUnmounted(() => {
 }
 #btn-in{
   @media (max-width:767px){
-    width: 71px !important;
+    width: 113px !important;
   }
   background-color: white !important;
   color:#12658f !important ;

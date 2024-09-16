@@ -5,6 +5,7 @@
       .swiper-slide{
         padding: 0px;
         width: 24vw !important;
+        min-width: 300px ;
         @media (max-width: 767px) {
            width: 65vw !important;
         }
@@ -41,7 +42,8 @@
         border-radius:20px;
         // padding: 10px;
         width: 350px  !important;
-        height: 362px;
+        min-height: 300px;
+        height: 23vw;
         padding: 32px;
         text-align: left;
         opacity: 1;
@@ -76,13 +78,12 @@
             position: relative;
             margin-bottom: 10px;
             overflow: hidden;
-        
             .image {
               display: block;
               padding-bottom: 5px;
               margin: 0 !important;
-              width: 30px !important; /* Change this to match your icon's width */
-              height: auto !important; /* Change this to match your icon's height */
+              width: 30px !important;
+              height: auto !important;
             }
           }
       }
