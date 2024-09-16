@@ -166,7 +166,7 @@ li {
   margin-top: 5%;
   font-weight: bold;
 
-  color: #1077ac;
+  color: #1077ac !important;
 }
 
 span {
@@ -178,7 +178,7 @@ span {
   flex-flow: column;
   a {
     text-decoration: none;
-    color: #1077ac;
+    color: #1077ac !important;
   }
 }
 
