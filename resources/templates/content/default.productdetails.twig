@@ -47,16 +47,17 @@
      
          {% elseif block.type == 'Left' %}
              <section class="block block-left row">
-                 <div class="block-content col-md-6 col-12">
+                 <div class="block-content col-md-5 col-12">
                      <h2 class="blockleft-h2">{{ block.data.title }}</h2>
                      <p class="blockleft-p">{{ block.data.desc }}</p>
                  </div>
+                 <div class="col-1"></div>
                  {% if block.data.image.mime starts with 'video/' %}
-                 <video class="blockdleft-video col-12" controls>
+                 <video class="blockleft-video col-md-6 col-12" controls>
                    <source src="{{ block.data.image.url }}" type="{{ block.data.image.mime }}">
                  </video>
                  {% else %}
-                 <img class="blockdleft-img col-12" 
+                 <img class="blockleft-img col-md-6 col-12" 
                       src="{{ block.data.image.url }}" 
                       alt="{{ block.data.title }}">
                   {% endif %} 
@@ -65,15 +66,16 @@
          {% elseif block.type == 'Right' %}
              <section class="block block-right row">
                  {% if block.data.image.mime starts with 'video/' %}
-                 <video class="blockdleft-video col-12" controls>
+                 <video class="blockleft-video col-md-6 col-12" controls>
                    <source src="{{ block.data.image.url }}" type="{{ block.data.image.mime }}">
                  </video>
                  {% else %}
-                 <img class="blockdleft-img col-12" 
+                 <img class="blockleft-img col-md-6 col-12" 
                       src="{{ block.data.image.url }}" 
                       alt="{{ block.data.title }}">
                   {% endif %} 
-                  <div class="block-content col-md-6 col-12">
+                  <div class="col-1"></div>
+                  <div class="block-content col-md-5 col-12">
                      <h2 class="blockleft-h2">{{ block.data.title }}</h2>
                      <p class="blockleft-p">{{ block.data.desc }}</p>
                   </div>

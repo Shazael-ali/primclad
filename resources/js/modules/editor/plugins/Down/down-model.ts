@@ -18,7 +18,7 @@ export class DownModel extends Model {
 
 	get rules(): any[] {
         return [
-          //  [[this.title, this.desc , this.image], RequiredRule]
+           
         ]
 	}
 }

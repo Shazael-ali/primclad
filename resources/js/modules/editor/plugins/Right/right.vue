@@ -6,6 +6,7 @@ import TextInput from "@/modules/form/components/TextInput.vue";
 import ImageInput from "@/modules/upload/components/form/ImageInput.vue";
 import EditableInput from "@/modules/form/components/EditableInput.vue";
 import { keypress } from '../../../../lib/helper/html';
+import FileInput from "@/modules/upload/components/form/FileInput.vue";
 
 type Props = {
   data?: any;
@@ -30,7 +31,7 @@ onUnmounted(() => {
 <template>
   <div v-if="model" class="row py-4 m-3 border">
     <div class="col-md-6">
-      <ImageInput :field="model.image" />
+      <FileInput :field="model.image" />
     </div>
     <div class="col-md-6">
       <div>

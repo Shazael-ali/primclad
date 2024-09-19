@@ -18,7 +18,7 @@ export class LeftModel extends Model {
 
 	get rules(): any[] {
         return [
-           // [[this.title, this.desc , this.image], RequiredRule]
+           
         ]
 	}
 }

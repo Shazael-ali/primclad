@@ -4,8 +4,7 @@ import { confirm } from '@/modules/bootstrap/lib/confirm';
 import { dangerToast } from '@/modules/bootstrap/lib/toast';
 import Icon from '@/components/Icon.vue';
 import { mdiDelete, mdiEye, mdiPlusThick } from '@mdi/js';
-import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
-import { shallowRef } from 'vue';
+import { ref } from 'vue';
 
 interface Props {
     section?: string,
@@ -19,11 +18,11 @@ const props = withDefaults(defineProps<Props>(), {
     url: null,
 });
 
-const file = shallowRef<any>(props.url || null);
+const file = ref<any>(props.url || null)
 const uploading = ref<boolean>(false)
 
 const emit = defineEmits(['file', 'add', 'remove', 'done', 'view', 'cancel'])
-const componentId = ref(`select-file-${Math.random().toString(36).substr(2, 9)}`)
+
 const loadFiles = (e: any) => {
     const files = e.target.files
     if (files.length > 0) {
@@ -70,42 +69,20 @@ const open = () => {
     }
 }
 
-const remove = async () => {
-    console.log(`[${componentId.value}] Remove called, current file:`, file.value);
-    try {
-        const confirmed = await confirm("Remove File");
-        console.log(`[${componentId.value}] Confirm result:`, confirmed);
+const remove = () => {
+    confirm("Remove File").then((confirmed: boolean) => {
         if (confirmed) {
-            console.log(`[${componentId.value}] Before setting file to null:`, file.value);
-            await new Promise(resolve => {
-                setTimeout(() => {
-                    file.value = null;
-                    resolve(null);
-                }, 0);
-            });
-            console.log(`[${componentId.value}] After setting file to null:`, file.value);
-            emit('file', null);
-            emit('remove');
+            file.value = null
+            emit('file', null)
+            emit('remove')
         }
-    } catch (error) {
-        console.error(`[${componentId.value}] Error in remove:`, error);
-    }
+    })
 }
-
-onMounted(() => {
-    console.log(`[${componentId.value}] Component mounted, initial file:`, file.value);
-});
-
-onBeforeUnmount(() => {
-    console.log(`[${componentId.value}] Component about to unmount, final file:`, file.value);
-});
 </script>
 <template>
     <div class="select-file-component">
         <template v-if="file">
-            <div
-                class="file-output"
-            >
+            <div class="file-output">
                 <div :class="{ icon: true, [file.extension]: true }">
                     <div class="extension">{{ file.extension }}</div>
                     <div class="mime">{{ file.mime }}</div>
@@ -145,7 +122,7 @@ onBeforeUnmount(() => {
                 </button>
             </div>
         </template>
-        <template  v-if="!file">
+        <template v-else>
             <label class="file-input">
                 <input
                     type="file"

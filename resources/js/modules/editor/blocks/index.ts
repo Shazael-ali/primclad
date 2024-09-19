@@ -16,10 +16,10 @@ import Warning from "@editorjs/warning";
 import Alert from "editorjs-alert";
 import { metadata } from "@/lib/metadata";
 import Author from "@/modules/editor/plugins/author/author";
-import Up from "@/modules/editor/plugins/Up/up";
 import Down from "@/modules/editor/plugins/Down/down";
 import Left from "@/modules/editor/plugins/Left/left";
 import Right from "@/modules/editor/plugins/Right/right";
+import up from "@/modules/editor/plugins/Up/up";
 
 
 const colors = [
@@ -382,7 +382,7 @@ export default {
     inlineToolbar: true,
   },
   Up: {
-    class: Up,
+    class: up,
     inlineToolbar: true,
   },
   Down: {

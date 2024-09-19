@@ -118,7 +118,30 @@ const title = computed(
 );
 
 const add = () => {
-  modal.value?.open?.({ type: `${id > 0 ? `[${id}]` : ``}${type}` });
+  console.log(type)
+  const data: any = { type: `${id > 0 ? `[${id}]` : ``}${type}` };
+  if (type === "product") {
+    languages().forEach(({ value, label }) => {
+      data.locals = data.locals || [];
+      data.locals.push({
+        language: value,
+        blocks: {
+          time: 0,
+          version: 0,
+          blocks: [
+            {
+              type: "paragraph",
+              data: {
+                alignment: "left",
+                text: "Products & Services",
+              },
+            },
+          ],
+        },
+      });
+    });
+  }
+  modal.value?.open?.(data);
 };
 const edit = (data) => {
   const record = { ...data };
