@@ -43,5 +43,5 @@ return [
             "id" => "cms.contents.default.productdetails",
         ],
     ],
-    // 'Contents/<id:.+>' => '/default/content',
+     'Contents/<id:.+>' => '/default/content',
 ];
