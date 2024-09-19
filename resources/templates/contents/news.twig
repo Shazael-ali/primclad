@@ -18,6 +18,9 @@
                 <p>
                    {{ content.local.shortdesc }}
                 </p>
+                <div class="news-details">
+                  {{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
+                </div>
               </div>
             </div>
 

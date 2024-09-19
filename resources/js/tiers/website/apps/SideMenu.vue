@@ -38,7 +38,6 @@ const handleLinkClick = async (event: Event, url: string) => {
   if (currentPath !== aboutPath) {
     console.log('Navigating to about page from outside');
     window.location.href = `${aboutPath}#${sectionId}`;
-    // We can't continue execution here as the page will reload
   } else {
     console.log('Already on about page');
     await scrollToSectionAfterLoad(sectionId);
@@ -91,9 +90,10 @@ window.addEventListener('load', () => {
 
 <template>
   <ToggleButton
-    style="background-color: unset; border: 0px; font-size: 30px"
-    class="btn-side"
-  >
+    style="background-color: unset; 
+           border: 0px; 
+           font-size: 30px;"
+    class="btn-side">
     <iconify-icon style="color: #1077ac" icon="mdi:menu"></iconify-icon>
     <template #content="{ element, closed }">
       <Offcanvas
@@ -103,29 +103,26 @@ window.addEventListener('load', () => {
         :ref="
           (el) => {
             canvasEl(el, element);
-          }
-        "
+          }"
         :placement="language() === 'ar' ? 'start' : 'end'"
-        @closed="closed"
-      >
+        @closed="closed">
         <ul class="nav-menu">
           <li v-for="(item, i) in list" :key="i">
             <a :href="item.url" class="mobile-title">{{ translate(item.label) }}</a>
             <div v-if="item.label === 'Products'" class="categories-item"></div>
             <span
               v-if="item.subtitles && item.label === 'About'"
-              class="subtitles"
-            >
+              class="subtitles">
               <span
                 v-for="(subtitle, index) in item.subtitles"
                 :key="index"
-                class="subtitle"
-              >
+                class="subtitle">
                 <a
                   @click="(event) => handleLinkClick(event, subtitle.url)"
                   :href="subtitle.url"
-                  class="scroll-to"
-                >{{ translate(subtitle.label) }}</a>
+                  class="scroll-to">
+                  {{ translate(subtitle.label) }}
+                </a>
               </span>
             </span>
             <span

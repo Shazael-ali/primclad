@@ -14,11 +14,15 @@ section{
         z-index:3;
         height:100% ; 
         width: 83vw;
+        margin-top: 120px;
         @media (max-width: 820px) {
            // width: 100%;
            // overflow: hidden;
            // height: 29vh;
         }  
+        @media (max-width: 991px) {
+           margin-top: 0;
+        } 
         @media (max-width: 767px) {
             height: 140vw;
             display: flex;

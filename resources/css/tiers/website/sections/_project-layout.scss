@@ -3,6 +3,9 @@
     display: flex;
     flex-flow: column;
     padding-top: 158px;
+    @media(max-width:991px){
+        padding-top: 105px;
+    }
     ul{
         padding-inline: 0;
     }
@@ -35,6 +38,9 @@
         padding-bottom: 20px;
         @media(max-width:767px){
             padding-top: 0px;
+        }
+        @media(max-width:991px){
+            padding-top: 25px;
         }
         a{
             text-decoration: none;
@@ -139,27 +145,36 @@
     .back a {
         /* transform: rotateY(180deg); */
 
-
-.projects {
-    display: flex;
-    width: 86vw;
-    margin: auto;
-    padding-inline: 12px;
-    margin-top: 70px;
-    li{
-        font-size: 20px;
-        padding: 3px;
+.prjcts-all{
+    margin-top: 60px;
+    @media(max-width:991px){
+        margin-top: 0px;
     }
-    .active{
-        color: $primary;
-    }
-    @media (max-width:767px){
-        margin-top: 120px;
-    }
-     @media(max-width:889px){
-        flex-flow: column;
+    .projects {
+        display: flex;
+        width: 86vw;
+        margin: auto;
+        padding-inline: 12px;
+        margin-top: 70px;
+        @media(max-width:991px){
+            margin-top: 0px;
+        }
+        li{
+            font-size: 20px;
+            padding: 3px;
+        }
+        .active{
+            color: $primary;
+        }
+        @media (max-width:767px){
+            margin-top: 120px;
+        }
+        @media(max-width:889px){
+            flex-flow: column;
+        }
     }
 }
+
 
 .li {
     list-style: none;

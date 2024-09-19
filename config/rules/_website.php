@@ -36,5 +36,12 @@ return [
             "id" => "cms.contents.default.details",
         ],
     ],
-    'Contents/<id:.+>' => '/default/content',
+    [
+        "route" => "/default/content",
+        "pattern" => "product-details",
+        "defaults" => [
+            "id" => "cms.contents.default.productdetails",
+        ],
+    ],
+    // 'Contents/<id:.+>' => '/default/content',
 ];

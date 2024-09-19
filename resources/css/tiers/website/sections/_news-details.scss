@@ -5,9 +5,13 @@
     padding-bottom: 7vw;
     padding-top: 1vw;
     @media(max-width:767px){
-        padding-top: 20vw;
-        margin-top: 0;
+        padding-top: 12vw;
+        margin-top: 54px;
         padding-inline: 8vw;
+    }
+    @media(max-width:991px){
+        margin-top: 0px;
+        padding-top: 50px;
     }
     .news-pic{
         @media(max-width:767px){

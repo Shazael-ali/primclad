@@ -21,6 +21,9 @@
             .row-menu{
                 .frontt{
                     z-index: 10000;
+                    a{
+                        color: #1077AC !important;
+                    }
                 }
                 .logo {
                     width: 102px;
@@ -31,7 +34,7 @@
                     text-decoration: none;
                     background-position-y: bottom;
                 }
-                .col-md-6{
+                .menu-col{
                    .menu {
                     width: 100% !important;
                     position: relative;
@@ -49,11 +52,17 @@
                     // }
                     .main_url {
                         @media (max-width:991px) {
-                           font-size: 14px;
+                           font-size: 14px !important;
+                        }
+                        @media (max-width:1450px) {
+                            font-size: 14px !important;
+                        }
+                        @media (max-width:1550px) {
+                            font-size: 16px;
                         }
                         text-decoration: none !important;
                         position: relative;
-                        font-size: 18px;
+                        font-size: 17px;
                         display: flex;
                         flex-direction: row;
                         justify-content: center;
@@ -78,6 +87,8 @@
                          height: 100%;
                          color:#1077ac !important;
                          z-index: 1100;
+                        //  width: fit-content !important;
+                        //  margin-right: 22px;
                          a{
                             width: fit-content  !important;
                           }
@@ -158,6 +169,18 @@
                                 margin-bottom: 3px;
                             }
                           }
+                    }
+                    .menu-url{
+                        width: 18% !important;
+                        @media (max-width:991px) {
+                            font-size: 14px !important;
+                        }
+                        @media (max-width:1450px) {
+                             font-size: 14px !important;
+                        }
+                        @media (max-width:1550px) {
+                             font-size: 16px;
+                        }
                     }
                    }
                 }

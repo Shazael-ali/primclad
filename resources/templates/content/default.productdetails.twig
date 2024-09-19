@@ -1,0 +1,87 @@
+<section class="prdct-details">
+  {% contents type="product" sort="position" %} 
+  {% for content in contents %}
+    {% if content.id == get('product') %}
+    {% set c = content.toArray([],['local']) %}
+     {# <pre>{{c | json(true)}}</pre> #}
+     <h1 class="pr-details-h1">
+        {{content.local.title}}
+     </h1>
+     <img class="pr-img" src="{{ content.attrs.prdctImag.url }}" />
+     <p class="pr-p">
+        {{content.local.excerpt}}
+     </p>
+
+     {% set blocks = c.local.blocks.blocks %}
+     {% for block in blocks %}
+
+         {% if block.type == 'Up' %}
+             <section class="block block-up row">
+              {% if block.data.image.mime starts with 'video/' %}
+                <video class="blockup-video col-12" controls>
+                  <source src="{{ block.data.image.url }}" type="{{ block.data.image.mime }}">
+                </video>
+              {% else %}
+                <img class="blockup-img col-12" 
+                     src="{{ block.data.image.url }}" 
+                     alt="{{ block.data.title }}">
+              {% endif %} 
+                 <h2 class="blockup-h2 col-12">{{ block.data.title }}</h2>
+                 <p class="blockup-p col-12">{{ block.data.desc }}</p>
+             </section>
+     
+         {% elseif block.type == 'Down' %}
+             <section class="block block-down row">
+                 <h2 class="blockdown-h2 col-12">{{ block.data.title }}</h2>
+                 <p class="blockdown-p col-12">{{ block.data.desc }}</p>
+                 {% if block.data.image.mime starts with 'video/' %}
+                 <video class="blockdown-video col-12" controls>
+                   <source src="{{ block.data.image.url }}" type="{{ block.data.image.mime }}">
+                 </video>
+                 {% else %}
+                 <img class="blockdown-img col-12" 
+                      src="{{ block.data.image.url }}" 
+                      alt="{{ block.data.title }}">
+                  {% endif %} 
+             </section>
+     
+         {% elseif block.type == 'Left' %}
+             <section class="block block-left row">
+                 <div class="block-content col-md-6 col-12">
+                     <h2 class="blockleft-h2">{{ block.data.title }}</h2>
+                     <p class="blockleft-p">{{ block.data.desc }}</p>
+                 </div>
+                 {% if block.data.image.mime starts with 'video/' %}
+                 <video class="blockdleft-video col-12" controls>
+                   <source src="{{ block.data.image.url }}" type="{{ block.data.image.mime }}">
+                 </video>
+                 {% else %}
+                 <img class="blockdleft-img col-12" 
+                      src="{{ block.data.image.url }}" 
+                      alt="{{ block.data.title }}">
+                  {% endif %} 
+             </section>
+     
+         {% elseif block.type == 'Right' %}
+             <section class="block block-right row">
+                 {% if block.data.image.mime starts with 'video/' %}
+                 <video class="blockdleft-video col-12" controls>
+                   <source src="{{ block.data.image.url }}" type="{{ block.data.image.mime }}">
+                 </video>
+                 {% else %}
+                 <img class="blockdleft-img col-12" 
+                      src="{{ block.data.image.url }}" 
+                      alt="{{ block.data.title }}">
+                  {% endif %} 
+                  <div class="block-content col-md-6 col-12">
+                     <h2 class="blockleft-h2">{{ block.data.title }}</h2>
+                     <p class="blockleft-p">{{ block.data.desc }}</p>
+                  </div>
+             </section>
+         {% endif %}
+
+     {% endfor %}
+    {% endif %}
+  {% endfor %}
+  {% endcontents %}
+</section>

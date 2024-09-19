@@ -16,6 +16,11 @@ import Warning from "@editorjs/warning";
 import Alert from "editorjs-alert";
 import { metadata } from "@/lib/metadata";
 import Author from "@/modules/editor/plugins/author/author";
+import Up from "@/modules/editor/plugins/Up/up";
+import Down from "@/modules/editor/plugins/Down/down";
+import Left from "@/modules/editor/plugins/Left/left";
+import Right from "@/modules/editor/plugins/Right/right";
+
 
 const colors = [
   "#F44336",
@@ -374,6 +379,22 @@ export default {
   // custom blocks
   Author: {
     class: Author,
+    inlineToolbar: true,
+  },
+  Up: {
+    class: Up,
+    inlineToolbar: true,
+  },
+  Down: {
+    class: Down,
+    inlineToolbar: true,
+  },
+  Left: {
+    class: Left,
+    inlineToolbar: true,
+  },
+  Right: {
+    class: Right,
     inlineToolbar: true,
   },
 };

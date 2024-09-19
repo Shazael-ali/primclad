@@ -150,11 +150,20 @@
     .carousel-inner{
       margin-top: 10%;
       padding-inline: 9vw;
+      @media (max-width: 951px) {
+        padding-inline: 30vw;
+      }
+      @media (max-width: 767px) {
+        padding-inline: 9vw;
+      }
       .carousel-item{
         padding: 0px;
-        width: 24vw !important;
+        width: 24vw ;
         @media (max-width: 767px) {
-           width: 81vw !important;
+           width: 81vw ;
+        }
+        @media (max-width: 951px) {
+          width: 40vw ;
         }
       }
         .title {

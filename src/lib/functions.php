@@ -784,6 +784,10 @@ function sideMenu()
             'url' =>  Url::toRoute(['/about'])
         ],
         [
+            'label' => 'Products & Services',
+            'url' =>  Url::toRoute(['/products&services'])
+        ],
+        [
             'label' => 'Projects',
             'subtitles' => ['Overview', 'Mission', 'Vision', 'Values', 'Factory'],
             'url' =>  Url::toRoute(['/projects'])

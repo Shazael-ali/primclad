@@ -10,6 +10,10 @@ return [
         'label' => 'Projects',
     ],
     [
+        'name' => 'product',
+        'label' => 'Products & Services',
+    ],
+    [
         'name' => 'values',
         'label' => 'Values',
     ],

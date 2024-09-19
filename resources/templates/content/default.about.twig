@@ -8,9 +8,6 @@
       <div class="part1" id="overview">
         <div>
           <h1>{{ content.local.title }}</h1>
-          {% if not isMobile() %}
-            <img src="{{ content.attrs.imageDown.url }}" alt="" />
-          {% endif %}
         </div>
         <p class="overview-p">{{ content.local.excerpt | nl2br }}</p>
       </div>
@@ -19,32 +16,14 @@
     {% content "cms.contents.default.about.2" %}
       <div class="first_part row" id="mission">
         <img src="{{ content.attrs.imageW.url }}" alt="" class="img-mission col-lg-5 col-md-5 col-12"/>
-        <div class="col-lg-7 col-md-7 col-12">
+        <div class="col-lg-7 col-md-7 col-12 mission-desc">
           <h2 style="color: #1077ac; margin-top: 5%">{{ content.local.title }}</h2>
           <p class="p-style" style="width: 80%">{{ content.local.excerpt }}</p>
         </div>
       </div>
     {% endcontent %}
-
-    {# {% content "cms.contents.default.about.3" %}
-      <div class="second_part row" id="vision">
-        <div class="vision col-lg-7 col-md-7 col-12">
-          <h2 style="color: #1077ac">{{ content.local.title }}</h2>
-          <p class="p-style">{{ content.local.excerpt }}</p>
-        </div>         
-        <img src="{{ content.attrs.imageV.url }}" alt="\" class="vision-img col-lg-5 col-md-5 col-12"/>
-      </div>
-    {% endcontent %} #}
-
-    {% content "cms.contents.default.about.3" %}
-      {# <div class="second_part row"id="mission">
-        <div class="vision col-lg-7 col-md-7 col-12">
-          <h2 style="color: #1077ac">{{ content.local.title }}</h2>
-          <p class="p-style">{{ content.local.excerpt }}</p>
-        </div>         
-        <img src="{{ content.attrs.imageV.url }}" alt="\" class="vision-img col-lg-5 col-md-5 col-12"/>
-      </div> #}
-      
+    
+    {% content "cms.contents.default.about.3" %} 
       <div class="second_part_v2 row"id="vision">
         <img src="{{ content.attrs.imageV.url }}" alt="\" class="vision-img col-lg-5 col-md-5 col-12"/>
         <div class="vision col-lg-7 col-md-7 col-12">
@@ -148,7 +127,6 @@
         </div>
       </div>
       </div>
-    
     {% endcontents %} 
 
     <div class="fact-sect-mobile" style="position:relative; padding-top: 60px;" id="factory">
@@ -158,12 +136,12 @@
         </h1>
 
         <div id="carouselfact" class="carousel slide">
-          <div class="carousel-inner">
+          <div class="carousel-inner caro-fact">
             {% for content in contents %} 
             {% if loop.first %}
-              <div class="carousel-item active">
+              <div class="carousel-item active caro-item">
             {% else %}
-              <div class="carousel-item">
+              <div class="carousel-item caro-item">
             {% endif %}
                 <div class="fact-card" style="background-image: url('{{ content.image.url }}');">
                   <div class="fact-desc">
@@ -230,7 +208,8 @@
 
 {% else %}
 
-<div id="overview"></div>
+<div id="overview">
+</div>
 <section class="about_section">
   <div class="about container">
 
@@ -239,19 +218,13 @@
       <div>
         <h1 id="overview">
           {{ content.local.title }}
-        </h1>
-        {% if isMobile() %}
-        {% else %}
-         
+        </h1>       
        <img src="{{ content.attrs.imageDown.url }}" alt="" />
        <span id="mission" style="position:absolute;bottom:93px ;"></span>
-        {% endif %}
       </div>
-      
       <p class="overview-p">
         {{ content.local.excerpt | nl2br }}
       </p>
-    
     </div>
   {% endcontent %}
   {% content "cms.contents.default.about.2" %} 
@@ -386,19 +359,18 @@
                    </h1>
                    {% endif %}
                  </div>
-               </div>
-               
+               </div>    
                <div class="third-p-2">
-                 <p class="p-style">{{ content.local.excerpt }}</p>
-                
-               </div>
+                 <p class="p-style">{{ content.local.excerpt }}</p>    
+               </div>  
              </div>
+            
              {% endif %}
           {% endif %} 
           {% endif %}
           {% endfor %}
-           <div id="factory"></div>
-        </div>
+          <div id="factory"></div>
+        </div> 
       </div>
     </div>
     

@@ -34,6 +34,16 @@
     }
     .carousel{
         .caro-inner{
+            //width: unset;
+            @media (max-width:991px){
+                padding-bottom: 30px;
+                padding-inline: 14px;
+                width: fit-content ;
+                margin: auto;
+                padding-top: 1vw;
+                height: 35vw;
+                display: flex; 
+            } 
             @media (max-width:767px){
                 height: 87vw ;
                 margin-bottom: 5vw ;
@@ -48,12 +58,20 @@
                     height: fit-content;
                 }
                 .hole-card{
+                    @media (max-width:950px){
+                        width: 30vw;   
+                        height: fit-content;              
+                    }
+                   
                     @media (max-width:767px){
                         width: 90%;
                         margin: auto;  
                         height: 90%;                  
                     }
                     .card-pic{
+                        @media (max-width:991px){ 
+                            height: 17.5vw;
+                        }
                         @media (max-width:767px){ 
                             height: 45.5vw;   
                             width: 94% !important;     

@@ -1,0 +1,60 @@
+<section class="product-banner">
+    {% content "cms.contents.default.product" %}
+    <div class="product-cont" 
+         style="background-image:linear-gradient(to bottom, rgba(0, 0, 0, 0.267), 
+              rgba(255, 255, 0, 0) 100%), 
+              url('{{ content.prdimg.url }}');">
+        {% if isMobile() %}
+          <style>
+            .product-cont{
+                @media(max-width:990px){
+                    margin-top:0px;
+                }
+            }
+          </style>
+        {% endif %}
+        <h2 class="prd-banner-h2">
+            {{content.local.prdtitle }}
+        </h2>
+        <p class="prd-banner-txt">
+           {{ content.local.excerpt }}
+        </p>
+        <svg class="flip-horizontal triagl" 
+             xmlns="http://www.w3.org/2000/svg" 
+             width="100%"
+             viewBox="0 0 100 100" 
+             preserveAspectRatio="none" >
+            <polygon points="0,100 100,100 0,0" 
+                     fill="white" 
+                     class="polygon" />
+        </svg> 
+    </div>
+    {% endcontent %}
+</section>
+
+<section class="product-main">
+    <div class="prdct-main-cont container">
+        <div class="prdct-main-grid">
+            {% contents type="product" sort="position" %}
+                {% for content in contents %}
+                    <div class="prdct-col">
+                        <div class="prdct-card">     
+                            <div class="prdct-img" 
+                                 style="background-image: url('{{ content.attrs.prdctImag.url }}');">
+                            </div>
+                            <h4 class="prdct-h4">
+                                {{content.local.title}}
+                            </h4>
+                            <p class="prdct-p">
+                                {{content.local.shortdesc}}
+                            </p>
+                            <div class="prdct-details-more">                          
+                                {{ "More Details" | t | link("/default/content", {id: 'cms.contents.default.productdetails', product:content.id}) }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endcontents %}
+        </div>
+    </div>
+</section>

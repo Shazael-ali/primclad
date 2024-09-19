@@ -228,6 +228,9 @@ const truncateTitle = (title: string, maxLength: number = 30) => {
         width: 90%;
         margin: auto;
       }
+      @media (max-width:991px){ 
+        padding-top: 1.2vw;
+      }
       .prj-name{
         color : #1077ac ;
         font-size : 1.3em;
@@ -242,6 +245,9 @@ const truncateTitle = (title: string, maxLength: number = 30) => {
         @media (max-width:767px){ 
           font-size: 1.2em !important;
           margin-block: 3vw  !important;
+        }
+        @media (max-width:991px){ 
+          font-size: 1.5vw;
         }
       }
       .prj-p{
@@ -262,20 +268,33 @@ const truncateTitle = (title: string, maxLength: number = 30) => {
           justify-content: center;
           align-items: center;
         }
+        @media (max-width:991px){ 
+          display: flex;
+          text-align: center;
+          justify-content: center;
+          height: fit-content;
+          padding-block: 4px;
+          width: fit-content;
+          font-size: 10px;
+        }
         border: #1077ac 2px solid;
-        background-color: #1077ac ;
+        background-color: #1077ac;
         font-size: 1.1vw;
         text-decoration: none;
-        color: white !important;
-        width: 9vw;
-        height: 2.5vw;
-        border-radius: 9px ;
+        color: #fff !important;
+        width: 8vw;
+        height: 2vw;
+        border-radius: 9px;
         margin: auto;
         display: block;
-        margin-top: 0.8vw;
+        margin-top: .8vw;
         margin-bottom: 5px;
         text-align: center;
         padding: 4px;
+        font-size: 14px;
+        display: flex;
+        justify-content: center;
+        align-items: center;     
          &:hover {
           background-color: white;
           color:  #1077ac !important;

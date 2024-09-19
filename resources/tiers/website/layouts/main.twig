@@ -1,99 +1,99 @@
 {% extends '@resources/tiers/_base.twig' %}
 
 {% block html %}
-	{{ use('app/widgets/PageLoader') }}
-	{% set pageLoader = page_loader_widget() %}
-	{{ parent() }}
+{{ use('app/widgets/PageLoader') }}
+{% set pageLoader = page_loader_widget() %}
+{{ parent() }}
 {% endblock %}
 
 
 {% block body %}
-	{{ 'main-layout' | layoutClass }}
-	{{ pageLoader | raw }}
-	{{ parent() }}
+{{ 'main-layout' | layoutClass }}
+{{ pageLoader | raw }}
+{{ parent() }}
 {% endblock %}
 
 
 {% block content %}
-	<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js">
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js">
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+	integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
 	</script>
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
-	        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
-			crossorigin="anonymous">
-	</script>
-	{% if isMobile()  %}
-	{# or isTablet() #}
-  	 <div class="mobile-header">
-			{% set categoriesList = [] %}
-			{% categories type="project" sort="-position,local.title" %}
-			  {% for item in categories %}
-				{% set categoryLink = '/default/contents?type=' ~ item.type ~ '&cid=' ~ item.id %}
-				{% set label = item.local.title %}
-				{% set id = item.id %}
-				{% set categoryItem = { link: categoryLink, label: label,id:id } %}
-				{% set categoriesList = categoriesList|merge([categoryItem]) %}
-			  {% endfor %}
-			{% endcategories %}
-			
-			<div class="col-4">
-			  {{ 'website/sidemenu' | vue({ list: sideMenu(),categories:categoriesList }) }}
-			</div>
-            
-			<div class="col-4 logo-col">
-				{{ "" | link('/default/index', {}, {class: 'logo'}) }}
-			</div>
-			{% if language() == "ar" %}
-			<style>
-			   .logo{
-			        background-position-x:left !important;
-			    }
-				.logo-container {
-				    width: 53px !important;
-				}
-				.language-btn select {
-				    padding: 8px 22px 9px !important;
-				}
-			</style>
-			{% endif %}
+{% if isMobile() %}
+{# or isTablet() #}
+<div class="mobile-header">
+	{% set categoriesList = [] %}
+	{% categories type="project" sort="-position,local.title" %}
+	{% for item in categories %}
+	{% set categoryLink = '/default/contents?type=' ~ item.type ~ '&cid=' ~ item.id %}
+	{% set label = item.local.title %}
+	{% set id = item.id %}
+	{% set categoryItem = { link: categoryLink, label: label,id:id } %}
+	{% set categoriesList = categoriesList|merge([categoryItem]) %}
+	{% endfor %}
+	{% endcategories %}
 
-			<div class="logo-container col-4">
-			   <div class='language-btn'>
-	           <select id="language-selector">
-			       {# <option>Lang</option> #}
-                  {% for item in languages() %}
-                       <option value="{{ url.current({language: item.value}) }}" 
-				        	{% if item.value == language()%}selected{% endif %}>
-							      {% if item.label == "Arabic"%}
-						  	          العربية
-							      {% else %}
-                            {{ item.label }}
-							{% endif %}
-                       </option>
-                  {% endfor %}
-               </select>
-			   {{'lang' | vue }}
-               <script>
-                  
-               </script>
-	           </div>
-	        </div>
+	<div class="col-4">
+		{{ 'website/sidemenu' | vue({ list: sideMenu(),categories:categoriesList }) }}
+	</div>
 
-     </div>
-    {% else %}
-     <header class="header-wrapper">
+	<div class="col-4 logo-col">
+		{{ "" | link('/default/index', {}, {class: 'logo'}) }}
+	</div>
 
-	   <div class="container">
+	{# {% if language() == "ar" %}
+	<style>
+		.logo {
+			background-position-x: left !important;
+		}
+
+		.logo-container {
+			width: 53px !important;
+		}
+
+		.language-btn select {
+			padding: 8px 22px 9px !important;
+		}
+	</style>
+	{% endif %} #}
+
+	<div class="logo-container col-4">
+		<div class='language-btn'>
+			<select id="language-selector">
+				{# <option>Lang</option> #}
+				{% for item in languages() %}
+				<option value="{{ url.current({language: item.value}) }}" {% if item.value==language()%}selected{% endif
+					%}>
+					{% if item.label == "Arabic"%}
+					العربية
+					{% else %}
+					{{ item.label }}
+					{% endif %}
+				</option>
+				{% endfor %}
+			</select>
+			{{'lang' | vue }}
+		</div>
+	</div>
+
+</div>
+{% else %}
+<header class="header-wrapper">
+
+	<div class="container">
 
 		<div class="row row-menu">
 
-			<div class="col-md-3 frontt">
+			<div class="col-md-2 frontt">
 				{{ "" | link('/default/index', {}, {class: 'logo'}) }}
 			</div>
 
-			<div class="col-md-6">
+			<div class="col-md-7 menu-col">
 				<div class="menu row ">
-					<div class="abt-link col-3 g-0 " id="about-link" href="/default/content?id=cms.contents.default.about.1">
-						{{ "About" | t | link('/default/content',{id: 'cms.contents.default.about.1'},{id: 'about-link', class: 'sub-cat-1 col-3 g-0 has-sub main_url'}) }}
+					<div class="abt-link g-0 menu-url" id="about-link">
+						{{ "About" | t | link('/default/content',{id: 'cms.contents.default.about.1'},{id: 'about-link',
+						class: 'sub-cat-1 col-3 g-0 has-sub main_url'}) }}
 						<div class="abt-sub">
 							{{ "Overview" | t | link('/about#overview') }}
 							{{ "Mission" | t | link('/about#mission') }}
@@ -102,135 +102,142 @@
 							{{ "Factory" | t | link('/about#factory') }}
 						</div>
 					</div>
-					{# {{ "About" | t | link('/default/content',{id: 'cms.contents.default.about.1'},{id: 'about-link', class: 'sub-cat-1 col-3 g-0 has-sub main_url'}) }} #}
-					<div class="prj-link col-3 g-0 " id="projects-link" href="/default/contents?type=project">
-						{{ "Projects" | t | link('/default/contents',{type: 'project'},{id: 'projects-link', class: 'sub-cat-2 col-3 g-0 has-sub main_url'}) }}
+					{{ "Products & Services" | t | link('/default/contents',{type:'product'},{class:'main_url g-0
+					menu-url',style:'width:28% !important'}) }}
+					{# {{ "About" | t | link('/default/content',{id: 'cms.contents.default.about.1'},{id: 'about-link',
+					class: 'sub-cat-1 col-3 g-0 has-sub main_url'}) }} #}
+					<div class="prj-link g-0 menu-url" id="projects-link">
+						{{ "Projects" | t | link('/default/contents',{type: 'project'},{id: 'projects-link', class:
+						'sub-cat-2 col-3 g-0 has-sub main_url'}) }}
 						<div class="prj-sub">
 							{% categories type="project" limit="20" %}
 							{% for item in categories %}
-								{{ item.local.title | link('/default/contents', { type: item.type, cid: item.id },{class:'category_names'}) }}
-								  <a    
-									  href="javascript:void(0)"
-									  class="category-link category_names"
-									  data-cid="{{ item.id }}">
-									  {# {{ item.local.title }} #}
-							  	 </a>
+							{{ item.local.title | link('/default/contents', { type: item.type, cid: item.id
+							},{class:'category_names'}) }}
+							<a href="javascript:void(0)" class="category-link category_names" data-cid="{{ item.id }}">
+								{# {{ item.local.title }} #}
+							</a>
 							{% endfor %}
 							{% endcategories %}
 						</div>
 					</div>
-				    {# {{ "Projects" | t | link('/default/contents',{type: 'project'},{id: 'projects-link', class: 'sub-cat-2 col-3 g-0 has-sub main_url'}) }} #}
-					{{ "News" | t | link('/default/contents',{type:'news'},{class:'main_url col-3 g-0 '}) }}
-					{{ "Contact us" | t | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url col-3 g-0'}) }}
+					{# {{ "Projects" | t | link('/default/contents',{type: 'project'},{id: 'projects-link', class:
+					'sub-cat-2 col-3 g-0 has-sub main_url'}) }} #}
+					{{ "News" | t | link('/default/contents',{type:'news'},{class:'main_url g-0 menu-url'}) }}
+					{{ "Contact us" | t | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url
+					g-0 menu-url'}) }}
 				</div>
 			</div>
 
 			<div class=" col-md-3 logo-container frontt">
-		  	  <a href="{{'social.facebook' | setting('#')}}">
+				<a href="{{'social.facebook' | setting('#')}}">
 					<iconify-icon icon="mdi:facebook">
 					</iconify-icon>
-			    	</svg-icon>
-			  </a>
-			  <a href="{{'social.instagram'| setting('#')}}">
-				<iconify-icon icon="mdi:instagram">
-				</iconify-icon>
-			    </svg-icon>
-		      </a>
-			  <div class='language-btn'>
-	           <select id="language-selector">
-			       {# <option>Lang</option> #}
-                   {% for item in languages() %}
-                       <option value="{{ url.current({language: item.value}) }}" 
-				        	{% if item.value == language()%}selected{% endif %}>
-							     {% if item.label == "Arabic"%}
-							        العربية
-							     {% else %}
-                                 {{ item.label }}
+					</svg-icon>
+				</a>
+				<a href="{{'social.instagram'| setting('#')}}">
+					<iconify-icon icon="mdi:instagram">
+					</iconify-icon>
+					</svg-icon>
+				</a>
+				<div class='language-btn'>
+					<select id="language-selector">
+						{# <option>Lang</option> #}
+						{% for item in languages() %}
+						<option value="{{ url.current({language: item.value}) }}" {% if
+							item.value==language()%}selected{% endif %}>
+							{% if item.label == "Arabic"%}
+							العربية
+							{% else %}
+							{{ item.label }}
 							{% endif %}
-                       </option>
-                   {% endfor %}
-               </select>
-			   {{ 'lang' | vue }}
-	          </div>
-	        </div>
-
-        </div>
-
-       </div>
-
-       {# <div class="subs">
-	       {{"subb" | vue }}
-           <div class="sub-cat-abt " data-target="about-link">
-			<div class="white-space"></div>
-	    <div class="text-ligne-1"></div>
-	    {{ "Overview" | t | link('/about#overview', {}, {class: 'category_names scroll-to'}) }}
-	    {{ "Mission" | t | link('/about#mission', {}, {class: 'category_names scroll-to'}) }}
-	    {{ "Vision" | t | link('/about#vision', {}, {class: 'category_names scroll-to'}) }}
-	    {{ "Values" | t | link('/about#values', {}, {class: 'category_names scroll-to'}) }}
-	    {{ "Factory" | t | link('/about#factory', {}, {class: 'category_names scroll-to'}) }}
-
-        {% if language() == "ar" %}
-           <style>
-            .sub-cat-abt a {
-   	         margin-right: 1vw ;
-	         margin-right:0px ; 
-	         margin-left: 36% ; 
-            }
-            .sub-cat-prj a {
-  	           margin-right: 41vw;
-            }
-           </style>
-        {% endif %}
-        {{ 'scroll' | vue }}
-           </div>
-
-           <div class="sub-cat-prj " data-target="projects-link">
-			<div class="white-space2"></div>
-	        <div class="text-ligne-2">
+						</option>
+						{% endfor %}
+					</select>
+					{{ 'lang' | vue }}
+				</div>
 			</div>
-	           {% categories type="project" limit="20" %}
-	           {% for item in categories %}
-	               {{ item.local.title | link('/default/contents', { type: item.type, cid: item.id },{class:'category_names'}) }}
-	                 <a    
-                         href="javascript:void(0)"
-                         class="category-link category_names"
-                         data-cid="{{ item.id }}"
-                           >{{ item.local.title }}</a
-                      >
-	           {% endfor %}
-	           {% endcategories %}
-           </div>
-       </div> #}
 
-     </header>
-    {% endif %}
+		</div>
 
-<main class="body-wrapper">{{ content | raw }}</main><footer class="footer-wrapper"><div class="container"><div class="row footer-1">
-<div class="col-lg-6 col-md-6 col-12">
-	<div class="footer-logo">
-		{{ "" | link('/default/index', {}) }}
 	</div>
-</div>
-<div class="left left1 col-lg-6 col-md-6 col-12 ">
-	{{ "About"  | t | link('/default/content',{id: 'cms.contents.default.about.1'}) }}
-	{{ "Projects" | t | link('/default/contents',{type:'project'}) }}
-	{{ "News" | t | link('/default/contents',{type:'news'}) }}
-	{{ "Contact us" | t | link('/default/content',{id: 'cms.contents.default.contact'})}}
-</div>
-</div>
-<div class="row right-row ">
-<div class="col-lg-6 col-12 col-md-6">
-	{{"All rights are reserved" | t }}
-</div>
-<div class="col-lg-6 col-md-6 col-12 left powerdd">
-	{{"Powered by" | t}}
-	<a href="https://codendot.com" class="a-c">
-		<b>
-		  {{"Codendot" | t}}
-		</b>
-	</a>
-</div>
-</div>
-</div>
+
+	{# <div class="subs">
+		{{"subb" | vue }}
+		<div class="sub-cat-abt " data-target="about-link">
+			<div class="white-space"></div>
+			<div class="text-ligne-1"></div>
+			{{ "Overview" | t | link('/about#overview', {}, {class: 'category_names scroll-to'}) }}
+			{{ "Mission" | t | link('/about#mission', {}, {class: 'category_names scroll-to'}) }}
+			{{ "Vision" | t | link('/about#vision', {}, {class: 'category_names scroll-to'}) }}
+			{{ "Values" | t | link('/about#values', {}, {class: 'category_names scroll-to'}) }}
+			{{ "Factory" | t | link('/about#factory', {}, {class: 'category_names scroll-to'}) }}
+
+			{% if language() == "ar" %}
+			<style>
+				.sub-cat-abt a {
+					margin-right: 1vw;
+					margin-right: 0px;
+					margin-left: 36%;
+				}
+
+				.sub-cat-prj a {
+					margin-right: 41vw;
+				}
+			</style>
+			{% endif %}
+			{{ 'scroll' | vue }}
+		</div>
+
+		<div class="sub-cat-prj " data-target="projects-link">
+			<div class="white-space2"></div>
+			<div class="text-ligne-2">
+			</div>
+			{% categories type="project" limit="20" %}
+			{% for item in categories %}
+			{{ item.local.title | link('/default/contents', { type: item.type, cid: item.id },{class:'category_names'})
+			}}
+			<a href="javascript:void(0)" class="category-link category_names" data-cid="{{ item.id }}">{{
+				item.local.title }}</a>
+			{% endfor %}
+			{% endcategories %}
+		</div>
+	</div> #}
+
+</header>
+{% endif %}
+
+<main class="body-wrapper">
+	{{ content | raw }}
+</main>
+<footer class="footer-wrapper">
+	<div class="container">
+		<div class="row footer-1">
+			<div class="col-lg-6 col-md-6 col-12">
+				<div class="footer-logo">
+					{{ "" | link('/default/index', {}) }}
+				</div>
+			</div>
+			<div class="left left1 col-lg-6 col-md-6 col-12 ">
+				{{ "About" | t | link('/default/content',{id: 'cms.contents.default.about.1'}) }}
+				{{ "Projects" | t | link('/default/contents',{type:'project'}) }}
+				{{ "News" | t | link('/default/contents',{type:'news'}) }}
+				{{ "Contact us" | t | link('/default/content',{id: 'cms.contents.default.contact'})}}
+			</div>
+		</div>
+		<div class="row right-row ">
+			<div class="col-lg-6 col-12 col-md-6">
+				{{"All rights are reserved" | t }}
+			</div>
+			<div class="col-lg-6 col-md-6 col-12 left powerdd">
+				{{"Powered by" | t}}
+				<a href="https://codendot.com" class="a-c">
+					<b>
+						{{"Codendot" | t}}
+					</b>
+				</a>
+			</div>
+		</div>
+	</div>
 </footer>
 {% endblock %}
