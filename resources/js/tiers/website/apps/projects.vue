@@ -172,17 +172,24 @@ const truncateTitle = (title: string, maxLength: number = 30) => {
     @media (max-width:1150px){
           width: 100%; 
     }
+    @media (max-width:991px){
+          width: 100%; 
+          padding-bottom: 11px;
+    }
     background-color: #F5F5F5;
     border-radius: 20px;
-    height: 24vw ;
+    height: fit-content;
     margin: auto;
     border: 2px solid #F5F5F5;
     box-shadow: 0 4px 16px #C8C8CD;
     .prj-img-cont{
       @media (max-width:767px){
-        height: 41.5vw;
+        height: 41.5vw !important;
         margin: 16px auto auto; 
         width: 90%;
+      }
+      @media (max-width:991px){
+        height: 19vw;
       }
       overflow: hidden;
       border-radius: 20px;
@@ -222,7 +229,10 @@ const truncateTitle = (title: string, maxLength: number = 30) => {
       border-radius: 0px 0px 20px 20px ;
       border-top: 0px ;
       height: fit-content;
-      padding-top: 1.6vw;
+      padding-block: 1.6vw;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       @media (max-width:767px){ 
         padding-top:2vw ; 
         width: 90%;
@@ -240,14 +250,14 @@ const truncateTitle = (title: string, maxLength: number = 30) => {
         width: 80%;
         text-align: center;
         width: fit-content;
-        font-size: 1.3vw !important;
+        font-size: 1.3vw ;
         margin-top: .7vw;
         @media (max-width:767px){ 
-          font-size: 1.2em !important;
-          margin-block: 3vw  !important;
+          font-size: 1em !important;
+          // margin-block: 3vw  !important;
         }
         @media (max-width:991px){ 
-          font-size: 1.5vw;
+          font-size: 2vw ;
         }
       }
       .prj-p{
@@ -263,7 +273,7 @@ const truncateTitle = (title: string, maxLength: number = 30) => {
           font-size: 1em ; 
           width: 35vw;
           height: 9.5vw;
-          margin-top: 5vw;
+          //margin-top: 5vw;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -275,26 +285,17 @@ const truncateTitle = (title: string, maxLength: number = 30) => {
           height: fit-content;
           padding-block: 4px;
           width: fit-content;
-          font-size: 10px;
+          font-size: 12px;
         }
         border: #1077ac 2px solid;
         background-color: #1077ac;
         font-size: 1.1vw;
         text-decoration: none;
-        color: #fff !important;
-        width: 8vw;
-        height: 2vw;
+        color: #fff !important;      
         border-radius: 9px;
         margin: auto;
-        display: block;
-        margin-top: .8vw;
-        margin-bottom: 5px;
-        text-align: center;
         padding: 4px;
-        font-size: 14px;
-        display: flex;
-        justify-content: center;
-        align-items: center;     
+        padding-inline: 14px;
          &:hover {
           background-color: white;
           color:  #1077ac !important;
