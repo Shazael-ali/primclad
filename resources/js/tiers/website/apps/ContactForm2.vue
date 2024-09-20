@@ -130,7 +130,7 @@ onUnmounted(() => {
   margin-bottom: 1vw;
   @media (max-width:767px){
     height: 167px !important ;
-    margin-bottom: 5vw;
+    margin-bottom: 2vw;
   }
   @media (min-width: 768px) and (max-width: 1000px) {
     margin-bottom: 3vw;

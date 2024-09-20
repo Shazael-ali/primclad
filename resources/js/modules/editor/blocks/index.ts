@@ -376,11 +376,11 @@ export default {
       type: "marker",
     },
   },
-  // custom blocks
-  Author: {
-    class: Author,
-    inlineToolbar: true,
-  },
+  // // custom blocks
+  // Author: {
+  //   class: Author,
+  //   inlineToolbar: true,
+  // },
   Up: {
     class: up,
     inlineToolbar: true,

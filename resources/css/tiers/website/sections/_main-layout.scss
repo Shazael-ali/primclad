@@ -417,10 +417,13 @@
 
         .left1 {
             margin-top: 3% !important; 
+            display: flex;
+            justify-content: end;
+            gap: 10px;        
             a{
                 text-decoration: none;
-                padding-right: 7px;
-                margin-right: 7px;
+                //padding-right: 7px;
+                //margin-right: 7px;
                 @media (max-width: 767px) {
                   padding-right: 0px;
                   padding-left: 0px;

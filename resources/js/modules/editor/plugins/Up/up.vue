@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { createModel } from "@/modules/form/hooks/model";
 import { onUnmounted } from "vue";
-import { UpModel } from "./up-model";
+import { UpModel} from "./up-model";
 import TextInput from "@/modules/form/components/TextInput.vue";
 import ImageInput from "@/modules/upload/components/form/ImageInput.vue";
 import EditableInput from "@/modules/form/components/EditableInput.vue";
 import { keypress } from '../../../../lib/helper/html';
 import FileInput from "@/modules/upload/components/form/FileInput.vue";
-
-
 
 type Props = {
   data?: any;
@@ -32,14 +30,14 @@ onUnmounted(() => {
 </script>
 <template>
   <div v-if="model" class="row py-4 m-3 border">
-    <div class="col-md-12">
-      <FileInput :field="model.file" />
+    <div class="col-md-6">
+      <FileInput :field="model.image" />
     </div>
-    <div class="col-md-12">
-      <EditableInput :field="model.title" />
-    </div>
-    <div class="col-md-12">
-      <EditableInput :field="model.desc"  />
+    <div class="col-md-6">
+      <div>
+        <EditableInput :field="model.title" />
+        <EditableInput :field="model.desc"  />
+      </div>
     </div>
   </div>
 </template>

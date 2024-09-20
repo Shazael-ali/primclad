@@ -12,8 +12,8 @@ export class UpModel extends Model {
         return this.field('desc', 'Description', this.initData?.desc ?? "")
     }
 
-    get file (): Field {
-        return this.field('file', 'File', this.initData?.file ?? null)
+    get image (): Field {
+        return this.field('image', 'Image', this.initData?.image ?? null)
     }
 
 	get rules(): any[] {
