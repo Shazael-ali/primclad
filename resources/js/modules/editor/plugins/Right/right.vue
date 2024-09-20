@@ -36,7 +36,7 @@ onUnmounted(() => {
     </div>
     <div class="col-md-6">
       <div>
-        <EditableInput :field="model.title" />
+        <TextInput :field="model.title" />
         <TextInput :field="model.desc"  />
       </div>
     </div>

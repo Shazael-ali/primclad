@@ -8,6 +8,7 @@ import EditableInput from "@/modules/form/components/EditableInput.vue";
 import { keypress } from '../../../../lib/helper/html';
 import FileInput from "@/modules/upload/components/form/FileInput.vue";
 
+
 type Props = {
   data?: any;
 };
@@ -31,7 +32,7 @@ onUnmounted(() => {
 <template>
   <div v-if="model" class="row py-4 m-3 border">
     <div class="col-md-12">
-      <EditableInput :field="model.title" />
+      <TextInput :field="model.title" />
     </div>
     <div class="col-md-12">
       <TextInput :field="model.desc"  />

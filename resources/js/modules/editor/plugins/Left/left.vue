@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { createModel } from "@/modules/form/hooks/model";
 import { onUnmounted } from "vue";
-import { LeftModel } from "./Left-model";
+import { LeftModel } from "./left-model";
 import TextInput from "@/modules/form/components/TextInput.vue";
 import ImageInput from "@/modules/upload/components/form/ImageInput.vue";
 import EditableInput from "@/modules/form/components/EditableInput.vue";
@@ -32,7 +32,7 @@ onUnmounted(() => {
   <div v-if="model" class="row py-4 m-3 border">
     <div class="col-md-6">
       <div>
-        <EditableInput :field="model.title" />
+        <TextInput :field="model.title" />
         <TextInput :field="model.desc"  />
       </div>
     </div>
