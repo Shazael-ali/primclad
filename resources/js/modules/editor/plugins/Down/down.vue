@@ -34,7 +34,7 @@ onUnmounted(() => {
       <EditableInput :field="model.title" />
     </div>
     <div class="col-md-12">
-      <EditableInput :field="model.desc"  />
+      <TextInput :field="model.desc"  />
     </div>
     <div class="col-md-12">
       <FileInput :field="model.image" />

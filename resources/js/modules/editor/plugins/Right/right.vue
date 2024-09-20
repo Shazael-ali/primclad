@@ -7,6 +7,7 @@ import ImageInput from "@/modules/upload/components/form/ImageInput.vue";
 import EditableInput from "@/modules/form/components/EditableInput.vue";
 import { keypress } from '../../../../lib/helper/html';
 import FileInput from "@/modules/upload/components/form/FileInput.vue";
+//import TextInput from "@/modules/form/components/TextInput.vue";
 
 type Props = {
   data?: any;
@@ -36,7 +37,7 @@ onUnmounted(() => {
     <div class="col-md-6">
       <div>
         <EditableInput :field="model.title" />
-        <EditableInput :field="model.desc"  />
+        <TextInput :field="model.desc"  />
       </div>
     </div>
   </div>
