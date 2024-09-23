@@ -30,10 +30,10 @@ onUnmounted(() => {
 </script>
 <template>
   <div v-if="model" class="row py-4 m-3 border">
-    <div class="col-md-6">
+    <div class="col-md-12">
       <FileInput :field="model.image" />
     </div>
-    <div class="col-md-6">
+    <div class="col-md-12">
       <div>
         <TextInput :field="model.title" />
         <TextInput :field="model.desc"  />
