@@ -35,8 +35,8 @@ onUnmounted(() => {
     </div>
     <div class="col-md-12">
       <div>
-        <TextInput :field="model.title" />
-        <TextInput :field="model.desc"  />
+        <TextInput :field="model.title" @keydown.stop />
+        <TextInput :field="model.desc" @keydown.stop  />
       </div>
     </div>
   </div>

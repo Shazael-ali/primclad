@@ -32,8 +32,8 @@ onUnmounted(() => {
   <div v-if="model" class="row py-4 m-3 border">
     <div class="col-md-6">
       <div>
-        <TextInput :field="model.title" />
-        <TextInput :field="model.desc"  />
+        <TextInput :field="model.title" @keydown.stop/>
+        <TextInput :field="model.desc" @keydown.stop  />
       </div>
     </div>
     <div class="col-md-6">
