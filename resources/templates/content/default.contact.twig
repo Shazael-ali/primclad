@@ -67,7 +67,6 @@
           {{ "website/ContactForm2" | vue }}
         </div>
       </div>
-      {% content "cms.contents.default.contact" %}
       <div
         class="content_info "
         data-aos="zoom-in-up"
@@ -115,7 +114,6 @@
         {% set locationlong = 'location.long' | setting('#') %}
         {{'maps' | vue ({lat : locationlat , long : locationlong}) }}
       </div>
-      {% endcontent %}
     </div>
 </div>
 {% endcontent %}
