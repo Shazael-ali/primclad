@@ -67,7 +67,7 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
+define(['./workbox-f814c1de'], (function (workbox) { 'use strict';
 
   self.addEventListener('message', event => {
     if (event.data && event.data.type === 'SKIP_WAITING') {
@@ -82,22 +82,22 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
    */
   workbox.precacheAndRoute([{
     "url": "images/arrow-left.svg",
-    "revision": "ca0c01b1346e4d4ac1a2b75ce9a290fe"
+    "revision": "224887f6ef9e7246f95d1f2453161295"
   }, {
     "url": "images/Arrow.svg",
-    "revision": "26f4a4979c87508b1238f686682ef336"
+    "revision": "6be8a8dc2cfa201b59dcab55ce62d125"
   }, {
     "url": "images/Component-5.svg",
-    "revision": "38ec7c800e3bd19c0d9e096b7f3e44e4"
+    "revision": "676a02b05300af80b6395555c2cb8304"
   }, {
     "url": "images/Email-Icon.svg",
-    "revision": "555ed87916802f97f45be5ef7d35a473"
+    "revision": "1e52bc46db438218a2a96f05c701991d"
   }, {
     "url": "images/envelope2.png",
     "revision": "7abb1750f0374872d778b10c67e232d2"
   }, {
     "url": "images/eye-svgrepo-com.svg",
-    "revision": "441432d600eac8e2d2940783c58a341c"
+    "revision": "eedb4def2ec3a23d375f37d37327846c"
   }, {
     "url": "images/factory.jpg",
     "revision": "75249a465c2b1b1307d46defcaeef43d"
@@ -118,19 +118,19 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "revision": "dd16981f7907c5a0f03628ced0659530"
   }, {
     "url": "images/Location-Icon.svg",
-    "revision": "21d5ade7b6b253bcbc3ae50f35de0d53"
+    "revision": "c3bae6b11cc3eb742e24d0ff5e504299"
   }, {
     "url": "images/location.png",
     "revision": "bb552e6bb4d415279a3ade92786d7870"
   }, {
     "url": "images/logo-h.svg",
-    "revision": "966d9cc7b1bae6746af6c414ad0731f9"
+    "revision": "3257cee301a477714dbfefe5b421b282"
   }, {
     "url": "images/logo.png",
     "revision": "24b170e4896db76fc4480ccdc887df72"
   }, {
     "url": "images/logo.svg",
-    "revision": "2fbaf4e821fdb974aa2d4428d8c71665"
+    "revision": "69cb88b5c543d7d97f5856c793e4faad"
   }, {
     "url": "images/next.png",
     "revision": "2b92c9182d896b0c43edf0e5c864af53"
@@ -139,16 +139,16 @@ define(['./workbox-17d7f0a1'], (function (workbox) { 'use strict';
     "revision": "c20416a2514bf94b4effd8fa966d1ca1"
   }, {
     "url": "images/Phone-Icon.svg",
-    "revision": "17daf215fcb3b3366d329eb5260083c7"
+    "revision": "c1eed65300adf7ecbb3f045b7eef85c8"
   }, {
     "url": "images/phone2.png",
     "revision": "70db1c3cc4e7d5370630189567a70888"
   }, {
     "url": "images/Primeclad_NewLogo.svg",
-    "revision": "2fbaf4e821fdb974aa2d4428d8c71665"
+    "revision": "69cb88b5c543d7d97f5856c793e4faad"
   }, {
     "url": "images/right-arrowsvg.svg",
-    "revision": "4fc6c641df083f50e57b638c55c4c6a7"
+    "revision": "e75740747214102fc731ed9194a82f1f"
   }, {
     "url": "images/speaker.png",
     "revision": "103fe1212ed2a26a0ddf0f8fb4f17556"

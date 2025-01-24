@@ -1,10 +1,10 @@
 /**
  * Lang.vue Startup File
  *
- * @project Prime Clad
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Friday, September 6, 2024 at 09:19 AM GMT+3
+ * @since Friday, January 24, 2025 at 11:18 AM GMT+2
  *
  */
 

@@ -63,7 +63,7 @@ class AttrBehavior extends Behavior
 
     public function attrsToView()
     {
-        if ($this->owner->hasProperty($this->propertyName) && $this->owner->{$this->propertyName} && isJson($this->owner->{$this->propertyName})) {
+        if ($this->owner->hasProperty($this->propertyName) && $this->owner->{$this->propertyName} && is_string($this->owner->{$this->propertyName}) &&isJson($this->owner->{$this->propertyName})) {
             $this->owner->{$this->propertyName} = Json::decode($this->owner->{$this->propertyName});
         }
     }

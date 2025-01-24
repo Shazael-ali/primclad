@@ -5,8 +5,11 @@ use app\lib\cms\ContentType;
 $setting = new ContentType();
 
 $setting->col1()->field("prdctImag")->label("Image")->type("image");
-//$setting->col2()->field("top")->label("Display At Top")->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
+
+$setting->local()->field("top")->label("Display Home (Menu)")->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
 
 $setting->local()->field("shortdesc")->label("Short Description")->type("text");
+
+
 
 return $setting();

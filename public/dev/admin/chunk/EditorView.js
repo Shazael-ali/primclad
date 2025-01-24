@@ -1,4 +1,4 @@
-var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var _=(r,e,t)=>(p(r,e,"read from private field"),t?t.call(r):e.get(r)),h=(r,e,t)=>{if(e.has(r))throw TypeError("Cannot add the same private member more than once");e instanceof WeakSet?e.add(r):e.set(r,t)},g=(r,e,t,a)=>(p(r,e,"write to private field"),a?a.call(r,t):e.set(r,t),t);import{u as j}from"./m502f33b25d7248f3.js";import{b as k,i as O,n as m}from"./Button.js";import{c as x,d as S}from"./m4b0a411a2715d124.js";import{d as w,c as T,o as M,k as z,p as P,v as V}from"./m597d4b2d54932809.js";import{r as E,u as $}from"./m05d145dba0ac72e9.js";import{_ as B}from"./_plugin-vue_export-helper.js";var c;class i{constructor(e){h(this,c,void 0);this.block=e,g(this,c,k("block"))}get id(){return`${_(this,c)}-${this.block.id}`}get classes(){return[]}}c=new WeakMap;class q extends i{render(){const{text:e,level:t,alignment:a}=this.block.data;return`
+var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var _=(r,e,t)=>(p(r,e,"read from private field"),t?t.call(r):e.get(r)),h=(r,e,t)=>{if(e.has(r))throw TypeError("Cannot add the same private member more than once");e instanceof WeakSet?e.add(r):e.set(r,t)},g=(r,e,t,a)=>(p(r,e,"write to private field"),a?a.call(r,t):e.set(r,t),t);import{u as j}from"./m1e1f7d2091f136d9.js";import{b as k,i as O,n as m}from"./Button.js";import{c as x,d as S}from"./m4b0a411a2715d124.js";import{d as w,c as T,e as M,k as z,p as P,x as V}from"./mfe0bafd0e8f400a4.js";import{r as E,u as $}from"./m1acc306cb73853cd.js";import{_ as B}from"./_plugin-vue_export-helper.js";var c;class i{constructor(e){h(this,c,void 0);this.block=e,g(this,c,k("block"))}get id(){return`${_(this,c)}-${this.block.id}`}get classes(){return[]}}c=new WeakMap;class q extends i{render(){const{text:e,level:t,alignment:a}=this.block.data;return`
             <h${t} style="text-align: ${a};">${e}</h${t}>
         `}}const C=Object.freeze(Object.defineProperty({__proto__:null,default:q},Symbol.toStringTag,{value:"Module"}));class L extends i{render(){const{text:e,alignment:t}=this.block.data;return`
             <p style="text-align: ${t};">${e}</p>
@@ -9,10 +9,10 @@ var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var _=(r,e,t)=>(p(r,e
             </figure>
         `}get classes(){const{withBorder:e,stretched:t,withBackground:a}=this.block.data,l=[];return e==="true"&&l.push("image-border"),t==="true"&&l.push("image-stretched"),a==="true"&&l.push("image-bg"),l}}const I=Object.freeze(Object.defineProperty({__proto__:null,default:A},Symbol.toStringTag,{value:"Module"}));class N extends i{render(){const{html:e}=this.block.data;return`
             ${e}
-        `}}const D=Object.freeze(Object.defineProperty({__proto__:null,default:N},Symbol.toStringTag,{value:"Module"}));class F extends i{render(){var l,o,s;const{withHeadings:e,content:t}=this.block.data;let a="";return e==="true"&&(a=`
+        `}}const D=Object.freeze(Object.defineProperty({__proto__:null,default:N},Symbol.toStringTag,{value:"Module"}));class F extends i{render(){var l,s,o;const{withHeadings:e,content:t}=this.block.data;let a="";return e==="true"&&(a=`
                 <thead>
                     <tr>
-                        ${((o=(l=t==null?void 0:t[0])==null?void 0:l.map(n=>`<th>${n}</th>`))==null?void 0:o.join(""))??""}
+                        ${((s=(l=t==null?void 0:t[0])==null?void 0:l.map(n=>`<th>${n}</th>`))==null?void 0:s.join(""))??""}
                     </tr>
                 </thead>
             `,t.splice(0,1)),`
@@ -20,16 +20,16 @@ var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var _=(r,e,t)=>(p(r,e
                 <table class="table table-bordered table-hover">
                     ${a}
                     <tbody>
-                        ${((s=t==null?void 0:t.map(n=>{var d;return`
+                        ${((o=t==null?void 0:t.map(n=>{var d;return`
                             <tr>${((d=n==null?void 0:n.map(b=>`<td>${b}</td>`))==null?void 0:d.join(""))??""}</tr>
-                        `}))==null?void 0:s.join(""))??""}
+                        `}))==null?void 0:o.join(""))??""}
                     </tbody>
                 </table>
             </div>
-        `}}const G=Object.freeze(Object.defineProperty({__proto__:null,default:F},Symbol.toStringTag,{value:"Module"}));class J extends i{render(){const{service:e,source:t,embed:a,width:l=700,height:o=400,caption:s}=this.block.data;return`
-            <div style="display: flex; width: 100%; height: ${o}px; flex-direction: column; overflow: hidden;">
-                <iframe src="${a}" width="${l}" height="${o}" style="--width:${l}px;--height:${o}px; flex-grow: 1; border: none; margin: 0; padding: 0;" data-url="${t}"></iframe>
-                ${s?`<div class="caption">${s}</div>`:""}
+        `}}const G=Object.freeze(Object.defineProperty({__proto__:null,default:F},Symbol.toStringTag,{value:"Module"}));class J extends i{render(){const{service:e,source:t,embed:a,width:l=700,height:s=400,caption:o}=this.block.data;return`
+            <div style="display: flex; width: 100%; height: ${s}px; flex-direction: column; overflow: hidden;">
+                <iframe src="${a}" width="${l}" height="${s}" style="--width:${l}px;--height:${s}px; flex-grow: 1; border: none; margin: 0; padding: 0;" data-url="${t}"></iframe>
+                ${o?`<div class="caption">${o}</div>`:""}
             </div>
         `}get classes(){const{service:e}=this.block.data;return[e]}}const K=Object.freeze(Object.defineProperty({__proto__:null,default:J},Symbol.toStringTag,{value:"Module"}));class Q extends i{render(){return""}}const R=Object.freeze(Object.defineProperty({__proto__:null,default:Q},Symbol.toStringTag,{value:"Module"}));class U extends i{render(){const{text:e,caption:t,alignment:a}=this.block.data;return`
             <div class="text" style="text-align:${a}">${e}</div>
@@ -40,7 +40,7 @@ var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var _=(r,e,t)=>(p(r,e
             </${r}>
         `}const Y=Object.freeze(Object.defineProperty({__proto__:null,default:X},Symbol.toStringTag,{value:"Module"}));class Z extends i{render(){const{items:e,style:t}=this.block.data,a=t==="ordered"?"ol":"ul";return`
             <${a}>
-                ${e.map(({text:l,checked:o})=>`<li class="${o?"checked":""}">${O({path:o?x:S})}&nbsp;${l}</li>`).join("")}
+                ${e.map(({text:l,checked:s})=>`<li class="${s?"checked":""}">${O({path:s?x:S})}&nbsp;${l}</li>`).join("")}
             </${a}>
         `}}const ee=Object.freeze(Object.defineProperty({__proto__:null,default:Z},Symbol.toStringTag,{value:"Module"}));class te extends i{render(){const{type:e,message:t}=this.block.data;return`
             <div class="alert alert-${e}">${t}</div>
@@ -49,17 +49,17 @@ var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var _=(r,e,t)=>(p(r,e
                 <h3>${e}</h3>
                 <p>${t}</p>
             </div>
-        `}}const le=Object.freeze(Object.defineProperty({__proto__:null,default:ae},Symbol.toStringTag,{value:"Module"}));class oe extends i{render(){const{link:e,meta:{image:{url:t},title:a,description:l,keywords:o,site_name:s}}=this.block.data;return`
+        `}}const le=Object.freeze(Object.defineProperty({__proto__:null,default:ae},Symbol.toStringTag,{value:"Module"}));class se extends i{render(){const{link:e,meta:{image:{url:t},title:a,description:l,keywords:s,site_name:o}}=this.block.data;return`
             <a href="${e}" target="_blank" class="link-view">
                 <div class="image" style="--image: url(${t});"></div>
                 <div class="info">
                     <h4 class="title">${a}</h4>
                     <p class="description">${l}</p>
-                    <div class="keywords">${o}</div>
-                    <div class="site">${s}</div>
+                    <div class="keywords">${s}</div>
+                    <div class="site">${o}</div>
                 </div>
             </a>
-        `}}const se=Object.freeze(Object.defineProperty({__proto__:null,default:oe},Symbol.toStringTag,{value:"Module"}));class ie extends i{render(){const{name:e,bio:t,image:a}=this.block.data;return`
+        `}}const oe=Object.freeze(Object.defineProperty({__proto__:null,default:se},Symbol.toStringTag,{value:"Module"}));class ie extends i{render(){const{name:e,bio:t,image:a}=this.block.data;return`
             <div class="card">
                 <img src="${a.url}" class="card-img-top" >
                 <div class="card-body">
@@ -67,9 +67,9 @@ var p=(r,e,t)=>{if(!e.has(r))throw TypeError("Cannot "+t)};var _=(r,e,t)=>(p(r,e
                     <p class="card-text">${m(t)}</p>
                 </div>
             </div>
-        `}}const ne=Object.freeze(Object.defineProperty({__proto__:null,default:ie},Symbol.toStringTag,{value:"Module"})),v=Object.freeze(Object.defineProperty({__proto__:null,Author:ne,alert:re,checklist:ee,delimiter:R,embed:K,header:C,image:I,linkTool:se,list:Y,paragraph:H,quote:W,raw:D,table:G,warning:le},Symbol.toStringTag,{value:"Module"})),u={"call-out":r=>`<div class="tunes tunes-call-out">${r}</div>`,citation:r=>`<div class="tunes tunes-citation">${r}</div>`,details:r=>`<div class="tunes tunes-details">${r}</div>`},de=Object.freeze(Object.defineProperty({__proto__:null,default:u},Symbol.toStringTag,{value:"Module"})),ce=Object.freeze(Object.defineProperty({__proto__:null,textVariant:de},Symbol.toStringTag,{value:"Module"}));function ue(r,e){var t;if(Object.hasOwn(e.tunes,"textVariant")&&Object.hasOwn(ce,"textVariant")){const a=(u==null?void 0:u[(t=e.tunes)==null?void 0:t.textVariant])??null;if(a)return a(r)}return r}function be(r){var t,a;const e=[];return(a=(t=r==null?void 0:r.blocks)==null?void 0:t.forEach)==null||a.call(t,l=>{if(Object.hasOwn(v,l.type)){const o=v[l.type].default,s=new o(l);e.push(`
-                <div id="${s.id}" class="block block-${l.type} ${s.classes.join(" ")}">
-                    ${ue(s.render(),l)}
+        `}}const ne=Object.freeze(Object.defineProperty({__proto__:null,default:ie},Symbol.toStringTag,{value:"Module"})),v=Object.freeze(Object.defineProperty({__proto__:null,Author:ne,alert:re,checklist:ee,delimiter:R,embed:K,header:C,image:I,linkTool:oe,list:Y,paragraph:H,quote:W,raw:D,table:G,warning:le},Symbol.toStringTag,{value:"Module"})),u={"call-out":r=>`<div class="tunes tunes-call-out">${r}</div>`,citation:r=>`<div class="tunes tunes-citation">${r}</div>`,details:r=>`<div class="tunes tunes-details">${r}</div>`},de=Object.freeze(Object.defineProperty({__proto__:null,default:u},Symbol.toStringTag,{value:"Module"})),ce=Object.freeze(Object.defineProperty({__proto__:null,textVariant:de},Symbol.toStringTag,{value:"Module"}));function ue(r,e){var t;if(Object.hasOwn(e.tunes,"textVariant")&&Object.hasOwn(ce,"textVariant")){const a=(u==null?void 0:u[(t=e.tunes)==null?void 0:t.textVariant])??null;if(a)return a(r)}return r}function be(r){var t,a;const e=[];return(a=(t=r==null?void 0:r.blocks)==null?void 0:t.forEach)==null||a.call(t,l=>{if(Object.hasOwn(v,l.type)){const s=v[l.type].default,o=new s(l);e.push(`
+                <div id="${o.id}" class="block block-${l.type} ${o.classes.join(" ")}">
+                    ${ue(o.render(),l)}
                 </div>
-            `)}}),e.join("")??""}const fe={class:"editor-view-wrapper"},pe=["innerHTML"],_e=w({__name:"EditorView",props:{content:{},rtl:{type:Boolean,default:!1}},setup(r){j(s=>({"127b79cf":$(t),"0f1ab155":$(a)}));const e=E(null),t=r.rtl?"rtl":"ltr",a=r.rtl?"right !important":"left",l=T(()=>be(r.content)),o=()=>{var n,d;(((d=(n=e.value)==null?void 0:n.querySelectorAll)==null?void 0:d.call(n,".block-embed"))??[]).forEach(b=>{const f=b.querySelector("iframe");f&&f.addEventListener("load",he=>{})})};return M(()=>{o()}),(s,n)=>(z(),P("div",fe,[V("div",{ref_key:"container",ref:e,innerHTML:l.value,class:"editor-view"},null,8,pe)]))}});const Oe=B(_e,[["__file","EditorView.vue"]]);export{Oe as E};
+            `)}}),e.join("")??""}const fe={class:"editor-view-wrapper"},pe=["innerHTML"],_e=w({__name:"EditorView",props:{content:{},rtl:{type:Boolean,default:!1}},setup(r){j(o=>({"1811f262":$(t),"2a126b68":$(a)}));const e=E(null),t=r.rtl?"rtl":"ltr",a=r.rtl?"right !important":"left",l=T(()=>be(r.content)),s=()=>{var n,d;(((d=(n=e.value)==null?void 0:n.querySelectorAll)==null?void 0:d.call(n,".block-embed"))??[]).forEach(b=>{const f=b.querySelector("iframe");f&&f.addEventListener("load",he=>{})})};return M(()=>{s()}),(o,n)=>(z(),P("div",fe,[V("div",{ref_key:"container",ref:e,innerHTML:l.value,class:"editor-view"},null,8,pe)]))}});const Oe=B(_e,[["__file","EditorView.vue"]]);export{Oe as E};
 //# sourceMappingURL=EditorView.js.map
