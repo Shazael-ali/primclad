@@ -20,9 +20,8 @@
   {{ seo('home-' ~ language(), this.title, "", [], true) }}
   {{ "about-layout" | layoutClass }}
   <div class="home-page">
-    {# <div data-aos="zoom-in-up" data-aos-duration="1000"> #}
-      {% include "default.home.1.twig" %}
-      {# </div> #}
+    {% include "default.home.1.twig" %}
+    
     {% if isMobile() %}
     <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
       <div class="carousel-inner">

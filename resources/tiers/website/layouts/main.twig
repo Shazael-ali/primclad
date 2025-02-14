@@ -40,20 +40,20 @@
 		</div>
 
 		{# {% if language() == "ar" %}
-																																																							<style>
-																																																								.logo {
-																																																									background-position-x: left !important;
-																																																								}
+           <style>
+           	.logo {
+           		background-position-x: left !important;
+           	}
 		
-																																																								.logo-container {
-																																																									width: 53px !important;
-																																																								}
+           	.logo-container {
+           		width: 53px !important;
+           	}
 		
-																																																								.language-btn select {
-																																																									padding: 8px 22px 9px !important;
-																																																								}
-																																																							</style>
-																																																							{% endif %} #}
+           	.language-btn select {
+           		padding: 8px 22px 9px !important;
+           	}
+           </style>
+        {% endif %} #}
 
 		<div class="logo-container col-4">
 			<div class='language-btn'>
@@ -103,7 +103,7 @@
 							{{ "Products & Services" | t | link('/default/contents',{type: 'product'},{id: 'projects-link', class:
                             'sub-cat-2  g-0 has-sub main_url'}) }}
 							<div class="prj-sub">
-								{% contents type="product"  limit="5" %}
+								{% contents type="product"%}
 								{% for item in contents %}
 									{% if item.local.attrs.top == '1' %}
 										{{ item.local.title | t |link('/default/contents', { type: item.type, cid: item.id }) }}
