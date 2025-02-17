@@ -20,6 +20,7 @@ import { successToast } from "@/modules/bootstrap/lib/toast";
 import App from "vue";
 import { PhoneRule } from "@/modules/form/rules/phone";
 import { PhoneyousRule } from "@/modules/form/rules/phoneyous";
+
 type Props = {
   redirectUrl?: string;
 };
@@ -42,6 +43,9 @@ class email extends Model {
       translate("How can we help you ? "),
       this.initData?.message ?? ""
     );
+  }
+  get recap(): Field {
+    return this.field("recap", translate("Recap"), this.initData?.recap ?? "");
   }
   get rules(): any[] {
     return [
@@ -103,6 +107,10 @@ onUnmounted(() => {
       id="msg-in"
       >
     </TextInput>
+
+    <RecaptchaInput :field="model.recap">
+    </RecaptchaInput>
+
     <div class="d-flex justify-content-center align-items-center button">
       <Button
         type="submit"
@@ -144,6 +152,9 @@ onUnmounted(() => {
   @media (max-width:767px){
     height: fit-content;
   }
+}
+.field-wrapper-recap {
+  margin-top: 24px;
 }
 #name-in{
   border-radius: 11px   !important;
