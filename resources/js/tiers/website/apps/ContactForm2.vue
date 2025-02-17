@@ -45,7 +45,7 @@ class email extends Model {
     );
   }
   get recap(): Field {
-    return this.field("recap", translate("Recap"), this.initData?.recap ?? "");
+    return this.field("recap", translate("Recaptcha"), this.initData?.recap ?? "");
   }
   get rules(): any[] {
     return [

@@ -42,6 +42,6 @@ return [
 
     "is required"=>" يجب إدخاله ",
     "Invalid"=>"يرجى التحقق من ",
-    "not verified"=>"",
+    "not verified"=>"يجب تفعيلها",
     "Products & Services"=>"منتجاتنا و خدماتنا",
 ];
