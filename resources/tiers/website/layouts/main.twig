@@ -105,7 +105,7 @@
 								{% contents type="product"%}
 								{% for item in contents %}
 									{% if item.local.attrs.top == '1' %}
-										{{ item.local.title | t |link('/default/contents', { type: item.type, cid: item.id }) }}
+										{{ item.local.title | t |link('/default/content', { id: 'cms.contents.default.productdetails', product: item.id }) }}
 									{% endif %}
 								{% endfor %}
 								{% endcontents %}
@@ -125,8 +125,7 @@
 							</div>
 						</div>
 						{{ "News" | t | link('/default/contents',{type:'news'},{class:'main_url g-0 menu-url'}) }}
-						{{ "Contact us" | t | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url
-					g-0 menu-url'}) }}
+						{{ "Contact us" | t | link('/default/content',{id: 'cms.contents.default.contact'},{class :'main_url g-0 menu-url'}) }}
 					</div>
 				</div>
 
