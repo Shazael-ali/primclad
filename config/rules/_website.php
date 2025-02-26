@@ -16,6 +16,13 @@ return [
         ],
     ],
     [
+        "route" => "/default/contents/",
+        "pattern" => "product",
+        "defaults" => [
+            "type" => "product",
+        ],
+    ],
+    [
         "route" => "/default/content",
         "pattern" => "about",
         "defaults" => [
