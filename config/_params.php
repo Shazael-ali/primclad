@@ -11,5 +11,6 @@ return function () {
         'senderName' => env('EMAIL_SENDER_NAME'),
         'supportEmail' => env('EMAIL_SYSTEM_RECEIVE'),
         'supportName' => env('EMAIL_SENDER_NAME'),
+        'recaptchaSecretKey' => env('RECAPTCHA_SECRETE_KEY'),
     ];
 };

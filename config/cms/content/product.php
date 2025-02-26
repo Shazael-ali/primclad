@@ -10,6 +10,4 @@ $setting->local()->field("home")->label("Display Home (Menu) 1")->type("toggle")
 
 $setting->local()->field("shortdesc")->label("Short Description")->type("text");
 
-
-
 return $setting();
