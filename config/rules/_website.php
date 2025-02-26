@@ -9,6 +9,13 @@ return [
         ],
     ],
     [
+        "route" => "/default/contents/",
+        "pattern" => "news",
+        "defaults" => [
+            "type" => "news",
+        ],
+    ],
+    [
         "route" => "/default/content",
         "pattern" => "about",
         "defaults" => [
