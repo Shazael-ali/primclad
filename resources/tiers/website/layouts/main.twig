@@ -40,20 +40,20 @@
 		</div>
 
 		{# {% if language() == "ar" %}
-																																																							<style>
-																																																								.logo {
-																																																									background-position-x: left !important;
-																																																								}
+																																																																																																																													<style>
+																																																																																																																														.logo {
+																																																																																																																															background-position-x: left !important;
+																																																																																																																														}
 		
-																																																								.logo-container {
-																																																									width: 53px !important;
-																																																								}
+																																																																																																																														.logo-container {
+																																																																																																																															width: 53px !important;
+																																																																																																																														}
 		
-																																																								.language-btn select {
-																																																									padding: 8px 22px 9px !important;
-																																																								}
-																																																							</style>
-																																																							{% endif %} #}
+																																																																																																																														.language-btn select {
+																																																																																																																															padding: 8px 22px 9px !important;
+																																																																																																																														}
+																																																																																																																													</style>
+																																																																																																																													{% endif %} #}
 
 		<div class="logo-container col-4">
 			<div class='language-btn'>
@@ -103,11 +103,9 @@
 							{{ "Products & Services" | t | link('/default/contents',{type: 'product'},{id: 'projects-link', class:
                             'sub-cat-2  g-0 has-sub main_url'}) }}
 							<div class="prj-sub">
-								{% contents type="product"  limit="5" %}
+								{% contents type="product" sort="position" limit="5" %}
 								{% for item in contents %}
-									{% if item.local.attrs.top == '1' %}
-										{{ item.local.title | t |link('/default/contents', { type: item.type, cid: item.id }) }}
-									{% endif %}
+									{{ item.local.title | t |link('/product-details', {  product: item.id }) }}
 								{% endfor %}
 								{% endcontents %}
 							</div>
@@ -120,7 +118,6 @@
 								{% for item in categories %}
 									{{ item.local.title | link('/default/contents', { type: item.type, cid: item.id
 							},{class:'category_names'}) }}
-
 								{% endfor %}
 								{% endcategories %}
 							</div>
@@ -163,46 +160,46 @@
 </div>
 
 {# <div class="subs">
-					{{"subb" | vue }}
-					<div class="sub-cat-abt " data-target="about-link">
-						<div class="white-space"></div>
-						<div class="text-ligne-1"></div>
-						{{ "Overview" | t | link('/about#overview', {}, {class: 'category_names scroll-to'}) }}
-						{{ "Mission" | t | link('/about#mission', {}, {class: 'category_names scroll-to'}) }}
-						{{ "Vision" | t | link('/about#vision', {}, {class: 'category_names scroll-to'}) }}
-						{{ "Values" | t | link('/about#values', {}, {class: 'category_names scroll-to'}) }}
-						{{ "Factory" | t | link('/about#factory', {}, {class: 'category_names scroll-to'}) }}
+							{{"subb" | vue }}
+							<div class="sub-cat-abt " data-target="about-link">
+								<div class="white-space"></div>
+								<div class="text-ligne-1"></div>
+								{{ "Overview" | t | link('/about#overview', {}, {class: 'category_names scroll-to'}) }}
+								{{ "Mission" | t | link('/about#mission', {}, {class: 'category_names scroll-to'}) }}
+								{{ "Vision" | t | link('/about#vision', {}, {class: 'category_names scroll-to'}) }}
+								{{ "Values" | t | link('/about#values', {}, {class: 'category_names scroll-to'}) }}
+								{{ "Factory" | t | link('/about#factory', {}, {class: 'category_names scroll-to'}) }}
 
-						{% if language() == "ar" %}
-						<style>
-							.sub-cat-abt a {
-								margin-right: 1vw;
-								margin-right: 0px;
-								margin-left: 36%;
-							}
+								{% if language() == "ar" %}
+								<style>
+									.sub-cat-abt a {
+										margin-right: 1vw;
+										margin-right: 0px;
+										margin-left: 36%;
+									}
 
-							.sub-cat-prj a {
-								margin-right: 41vw;
-							}
-						</style>
-						{% endif %}
-						{{ 'scroll' | vue }}
-					</div>
+									.sub-cat-prj a {
+										margin-right: 41vw;
+									}
+								</style>
+								{% endif %}
+								{{ 'scroll' | vue }}
+							</div>
 
-					<div class="sub-cat-prj " data-target="projects-link">
-						<div class="white-space2"></div>
-						<div class="text-ligne-2">
-						</div>
-						{% categories type="project" limit="20" %}
-						{% for item in categories %}
-						{{ item.local.title | link('/default/contents', { type: item.type, cid: item.id },{class:'category_names'})
-						}}
-						<a href="javascript:void(0)" class="category-link category_names" data-cid="{{ item.id }}">{{
-							item.local.title }}</a>
-						{% endfor %}
-						{% endcategories %}
-					</div>
-				</div> #}</header>{% endif %}<main class="body-wrapper">{{ content | raw }}</main><footer class="footer-wrapper"><div class="container">
+							<div class="sub-cat-prj " data-target="projects-link">
+								<div class="white-space2"></div>
+								<div class="text-ligne-2">
+								</div>
+								{% categories type="project" limit="20" %}
+								{% for item in categories %}
+								{{ item.local.title | link('/default/contents', { type: item.type, cid: item.id },{class:'category_names'})
+								}}
+								<a href="javascript:void(0)" class="category-link category_names" data-cid="{{ item.id }}">{{
+									item.local.title }}</a>
+								{% endfor %}
+								{% endcategories %}
+							</div>
+						</div> #}</header>{% endif %}<main class="body-wrapper">{{ content | raw }}</main><footer class="footer-wrapper"><div class="container">
 <div class="row footer-1">
 	<div class="col-lg-6 col-md-6 col-12">
 		<div class="footer-logo">
