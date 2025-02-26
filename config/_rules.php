@@ -15,8 +15,8 @@ return function () {
     }
 
     return [
-        ...$friendlyRules,
         ...$rules,
+        ...$friendlyRules,
         // default
         '' => '/default/index',
         '<controller>/<action>' => '<controller>/<action>',
