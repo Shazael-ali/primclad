@@ -89,7 +89,7 @@
 							<div class="prj-sub">
 								{% contents type="product"%}
 								{% for item in contents %}
-									{% if item.local.attrs.top == '1' %}
+									{% if item.attrs.top == '1' %}
 										{{ item.local.title | t |link('/default/content', { id: 'cms.contents.default.productdetails', product: item.id }) }}
 									{% endif %}
 								{% endfor %}
