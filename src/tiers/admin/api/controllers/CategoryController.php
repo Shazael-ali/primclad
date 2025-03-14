@@ -3,6 +3,7 @@
 namespace app\tiers\admin\api\controllers;
 
 use app\components\inherits\rest\ActiveController;
+use app\enums\CategoryStatus;
 use app\models\Category;
 use app\models\CategoryLocal;
 use yii\base\DynamicModel;
@@ -75,6 +76,8 @@ class CategoryController extends ActiveController
             }
 
             $query = $this->modelClass::find();
+
+
             if (!empty($filter)) {
                 if (ArrayHelper::isIndexed($filter)) {
                     foreach ($filter as &$item) {
@@ -86,7 +89,11 @@ class CategoryController extends ActiveController
                     $filter['parent_id'] = null;
                 }
                 $query->andWhere($filter);
+
             }
+
+            $query->andWhere(['status'  => CategoryStatus::ACTIVE->value]);
+
 
             return createObject([
                 'class' => ActiveDataProvider::class,
