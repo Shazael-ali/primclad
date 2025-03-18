@@ -62,7 +62,7 @@ class UploadManager extends Component
     {
         $aliasPath = '@public/uploads/' . $section . '/' . date('Y/m/d');
         $path = \ensureDirExist($aliasPath);
-        $targetFile = $path . basename($binary["name"]);
+        $targetFile = $path . \basename($binary["name"]);
         $extension = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
         $filename = rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . time() . '.' . $extension;
 
