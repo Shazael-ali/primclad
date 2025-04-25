@@ -16,7 +16,7 @@ class FormController extends Controller
         try {
             $url = 'https://www.google.com/recaptcha/api/siteverify';
             $data = [
-                'secret' => param('captchaSecretKey'),
+                'secret' => param('recaptchaSecretKey'),
                 'response' => post('data')['recap'],
             ];
             $options = [
@@ -43,11 +43,9 @@ class FormController extends Controller
     }
     public function actionSendForm()
     {
-        ini_set('memory_limit', '-1');
         $data = post('formData');
         $subject = 'Prime Clad  Form Message';
-        exit;
-        //sendEmail([param('senderEmail') => param('senderName')], $subject, 'contact-form', ['data' => $data]);
+        sendEmail([param('senderEmail') => param('senderName')], $subject, 'contact-form', ['data' => $data]);
         return  "success";
     }
 }
