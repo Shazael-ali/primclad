@@ -55,9 +55,10 @@ class PageLoader extends Widget
               }, 500);
             }
         });
+
         addEventListener("beforeunload",  () => {
-            document.querySelector(".page-loader")?.classList?.remove("loaded");
-            document.querySelector(".page-loader")?.classList?.add("open");
+            document.querySelector(".page-loader")?.classList?.remove("open");
+            document.querySelector(".page-loader")?.classList?.add("loaded");
         });
         JS;
 
@@ -127,7 +128,7 @@ class PageLoader extends Widget
         aspect-ratio: 1;
         position: relative;
         background:url('images/loader.gif') no-repeat center left;
-        background-size: contain; 
+        background-size: contain;
         background-position:center;
 
       }
