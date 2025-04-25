@@ -36,7 +36,7 @@ class FormController extends Controller
             error($e->getMessage());
             throw $e;
         } catch (Exception $e) {
-            error($e->getMessage(), $e->getTrace());
+            error($e->getMessage()/*, $e->getTrace()*/);
             throw new HttpException(500, 'Internal Server Error');
         }
         return parent::beforeAction($action);
