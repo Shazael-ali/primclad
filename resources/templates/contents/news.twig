@@ -1,92 +1,91 @@
 {% contents type="news" %}
 <div class="news-page">
-  <div class="header-carousel container">
-    <h1>{{"News" | t}}</h1>
-    <div class="swiper3">
+	<div class="header-carousel container">
+		<h1>{{"News" | t}}</h1>
+		<div class="swiper3">
 
-      <div class="swiper-wrapper">
+			<div class="swiper-wrapper">
 
-        {% for content in contents %} 
-          {% if content.attrs.top %}
+				{% for content in contents %}
+					{% if content.attrs.top %}
 
-            <div class="swiper-slide caro-slidy ">
-              <img class="carou-images" src="{{ content.attrs.imageT.url }}" alt="" />
-              <div class="carou-content">
-                <h1>
-                  {{ content.local.title }}
-                </h1>
-                <p>
-                   {{ content.local.shortdesc }}
-                </p>
-                <div class="news-details">
-                  {{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
-                </div>
-              </div>
-            </div>
+						<div class="swiper-slide caro-slidy ">
+							<img class="carou-images" src="{{ content.attrs.imageT.url }}" alt=""/>
+							<div class="carou-content">
+								<h1>
+									{{ content.local.title }}
+								</h1>
+								<p>
+									{{ content.local.shortdesc }}
+								</p>
+								<div class="news-details">
+									{{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
+								</div>
+							</div>
+						</div>
 
-          {% endif %} 
-        {% endfor %}
-        
-      </div>
+					{% endif %}
+				{% endfor %}
 
-      <div class="swiper-button-prev">
-      </div>
-      <div class="swiper-button-next">
-      </div>
+			</div>
 
-    </div>
-  </div>
-  <div class="news-section2">
-  {% for content in contents %} 
-  {% if not content.attrs.top %}
-     {% if loop.index is odd %} 
-      <div class="row news-row">
-        <img class="col-md-4 col-12 news-pic" 
-             src='{{ content.imageT.url }}'>
-      </img>
-        <div class="col-md-4 col-12 news-desc">
+			<div class="swiper-button-prev"></div>
+			<div class="swiper-button-next"></div>
 
-          <h4 class="news-h4">
-            {{content.local.title}}
-          </h4>
-          <p class="news-p">
-            {{content.local.shortdesc}}
-          </p>
-          <div class="news-details">
-            {{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
-          </div>
-        </div>
-        <div class="col-md-4 col-12"></div>
-      </div>
-     {% else %}
-      <div class="row news-row">
-        <div class="col-md-4 col-12"></div>
-        <img class="col-md-4 col-12 news-pic" 
-             src='{{ content.imageT.url }}'>
-        </img>
-        <div class="col-md-4 col-12 news-desc">
+		</div>
+	</div>
+	<div class="news-section2">
 
-          <h4 class="news-h4">
-              {{content.local.title}}
-          </h4>
-          <p class="news-p">
-             {{content.local.shortdesc}}
-          </p>
-        
-          <div class="news-details">
-            {{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
-          </div>
-        </div>
-      </div>
-     {% endif %}
-  {% endif %}
-  {% endfor %}
-  </div>
-{% endcontents %}
+		{% set frames = [] %}
+		{% for content in contents %}
+			{% if not content.attrs.top %}
+				{% set frames = frames | merge([content]) %}
+			{% endif %}
+		{% endfor %}
 
-  {# {% contents type='news' %} {% set i = 0 %} {% for content in contents %} {% if
-  content.attrs.top == '0' %} {% set i = i + 1 %} {% endif %} {% endfor %} {%
-  endcontents %} {% endcontents %} {% set totalPages = ( i / 4 ) | round(0,
-  'ceil') %}
-  {{ "website/Articles" | vue ({length:  contentLength , totalPages : totalPages }) }} #}
-</div>
+		{% for content in frames %}
+			{% if not content.attrs.top %}
+				{% if loop.index is odd %}
+					<div class="row news-row">
+						<img class="col-md-4 col-12 news-pic" src='{{ content.imageT.url }}'>
+					</img>
+					<div class="col-md-4 col-12 news-desc">
+
+						<h4 class="news-h4">
+							{{content.local.title}}
+						</h4>
+						<p class="news-p">
+							{{content.local.shortdesc}}
+						</p>
+						<div class="news-details">
+							{{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
+						</div>
+					</div>
+					<div class="col-md-4 col-12"></div>
+				</div>
+			{% else %}
+				<div class="row news-row">
+					<div class="col-md-4 col-12"></div>
+					<img class="col-md-4 col-12 news-pic" src='{{ content.imageT.url }}'>
+				</img>
+				<div class="col-md-4 col-12 news-desc">
+
+					<h4 class="news-h4">
+						{{content.local.title}}
+					</h4>
+					<p class="news-p">
+						{{content.local.shortdesc}}
+					</p>
+
+					<div class="news-details">
+						{{ "More Details" | t | link('/default/content',{id: 'cms.contents.default.details' , news:content.id}) }}
+					</div>
+				</div>
+			</div>
+		{% endif %}
+	{% endif %}
+{% endfor %}</div>{% endcontents %}{# {% contents type='news' %} {% set i = 0 %} {% for content in contents %} {% if
+																  content.attrs.top == '0' %} {% set i = i + 1 %} {% endif %} {% endfor %} {%
+																  endcontents %} {% endcontents %} {% set totalPages = ( i / 4 ) | round(0,
+																  'ceil') %}
+																  {{ "website/Articles" | vue ({length:  contentLength , totalPages : totalPages }) }} #}</div>

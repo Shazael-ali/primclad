@@ -785,7 +785,7 @@ function sideMenu()
         ],
         [
             'label' => 'Products & Services',
-            'url' =>  Url::toRoute(['/products&services'])
+            'url' =>  Url::toRoute(['/product'])
         ],
         [
             'label' => 'Projects',
