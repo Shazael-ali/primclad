@@ -46,6 +46,7 @@ class FormController extends Controller
         ini_set('memory_limit', '-1');
         $data = post('formData');
         $subject = 'Prime Clad  Form Message';
+        exit;
         //sendEmail([param('senderEmail') => param('senderName')], $subject, 'contact-form', ['data' => $data]);
         return  "success";
     }
