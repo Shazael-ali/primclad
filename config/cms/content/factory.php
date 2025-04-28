@@ -4,7 +4,6 @@ use app\lib\cms\ContentType;
 
 $setting = new ContentType();
 
-//linked??
-$setting->col2()->field("image")->label("Image")->type("image")->prop("accept", "images/jpg")->prop("aspect-ratio", 117 / 188);
+$setting->col2()->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg", "image/png"])->prop("aspect-ratio", 117 / 188)->prop("crop", true);
 
 return $setting();
