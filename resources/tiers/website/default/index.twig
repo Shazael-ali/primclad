@@ -56,7 +56,7 @@
 											{{ content.local.attrs.prjtsp }}
 											{% endcontent %}
 											{# {{"Check out our large variety of projects in all kinds of aluminum,stainless steel and building
-																																																																																																														                envelope works.." | t}} #}
+																																																																																																																																																																					                envelope works.." | t}} #}
 										</div>
 										<div class="arrow-container">
 											<a href="/projects">
@@ -87,7 +87,7 @@
 										{% content "cms.contents.default.home.head" %}
 										{{ content.local.attrs.newsp }}
 										{% endcontent %}
-										{# {{"Browse and learn more about PrimeClad latest articles and news.." | t}} #}
+
 									</div>
 									<div class="arrow-container">
 										<a href="/news">
@@ -107,8 +107,7 @@
 										{% content "cms.contents.default.home.head" %}
 										{{ content.local.attrs.prjtsp }}
 										{% endcontent %}
-										{# {{"Check out our large variety of projects in all kinds of aluminum,stainless steel and building
-																																																																																																				                envelope works.." | t}} #}
+
 									</div>
 									<div class="arrow-container">
 										<a href="/projects">
@@ -127,10 +126,13 @@
 					document.addEventListener('DOMContentLoaded', function () {
 var featuresSwiper = new Swiper('#featuresSwiper', {
 loop: true,
-slidesPerView: auto,
+slidesPerView: 3,
+speed: 200,
 spaceBetween: 30,
 autoplay: {
-delay: 5000
+delay: 5000,
+disableOnInteraction: false
+
 }
 });
 });
@@ -188,10 +190,10 @@ delay: 5000
 							</style>
 						</p>
 						{# <iframe
-																																																																												                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3292.9630511438404!2d35.768550576320486!3d34.376860000519095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1521fb406c7c648f%3A0x71f3e88cf8fddd51!2sPrimeclad!5e0!3m2!1sen!2slb!4v1719578405432!5m2!1sen!2slb"
-																																																																												                    style="border:0;" allowfullscreen="" loading="lazy" class="mapi"
-																																																																												                    referrerpolicy="no-referrer-when-downgrade">
-																																																																												                  </iframe> #}
+																																																																																																										                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3292.9630511438404!2d35.768550576320486!3d34.376860000519095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1521fb406c7c648f%3A0x71f3e88cf8fddd51!2sPrimeclad!5e0!3m2!1sen!2slb!4v1719578405432!5m2!1sen!2slb"
+																																																																																																										                    style="border:0;" allowfullscreen="" loading="lazy" class="mapi"
+																																																																																																										                    referrerpolicy="no-referrer-when-downgrade">
+																																																																																																										                  </iframe> #}
 						{# {{ "location.lat" | setting('#')}} ; {{ "location.long" | setting('#')}} #}
 						{% set locationlat = 'location.lat' | setting('#') %}
 						{% set locationlong = 'location.long' | setting('#') %}
@@ -202,4 +204,4 @@ delay: 5000
 			</div>
 		</div>
 		{# <script src="https://static.elfsight.com/platform/platform.js" async></script>
-																																				          <div class="elfsight-app-a225f987-6ae4-4ba1-b9fa-d307f6eb3ecc" data-elfsight-app-lazy></div> #}
+																																														          <div class="elfsight-app-a225f987-6ae4-4ba1-b9fa-d307f6eb3ecc" data-elfsight-app-lazy></div> #}
