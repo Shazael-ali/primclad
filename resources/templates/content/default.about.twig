@@ -1,461 +1,410 @@
-
 {% if isMobile() %}
 
-<section class="about_section">
-  <div class="about container">
+	<section class="about_section">
+		<div class="about container">
 
-    {% content "cms.contents.default.about.1" %}
-      <div class="part1" id="overview">
-        <div>
-          <h1>{{ content.local.title }}</h1>
-        </div>
-        <p class="overview-p">{{ content.local.excerpt | nl2br }}</p>
-      </div>
-    {% endcontent %}
-   
-    {% content "cms.contents.default.about.2" %}
-      <div class="first_part row" id="mission">
-        <img src="{{ content.attrs.imageW.url }}" alt="" class="img-mission col-lg-5 col-md-5 col-12"/>
-        <div class="col-lg-7 col-md-7 col-12 mission-desc">
-          <h2 style="color: #1077ac; margin-top: 5%">{{ content.local.title }}</h2>
-          <p class="p-style" style="width: 80%">{{ content.local.excerpt }}</p>
-        </div>
-      </div>
-    {% endcontent %}
-    
-    {% content "cms.contents.default.about.3" %} 
-      <div class="second_part_v2 row"id="vision">
-        <img src="{{ content.attrs.imageV.url }}" alt="\" class="vision-img col-lg-5 col-md-5 col-12"/>
-        <div class="vision col-lg-7 col-md-7 col-12">
-          <h2 style="color: #1077ac">{{ content.local.title }}</h2>
-          <p class="p-style">{{ content.local.excerpt }}</p>
-        </div>
-      </div>
-    {% endcontent %}
-  
-    {% contents type="values" limit="4" %}
-      <div class="third_part text-center" id="values">
-      <div class="third_p_1">
-        <h2 style="color: #1077ac">{{"Values" | t}}</h2>
-        <div class="third-p-section">
-          {% for content in contents %} 
-          {% if isMobile() %}
-          <div class="line-num row">
-            <div class="col-2">
-              <div class="white-back">
-                {% if loop.index < 9 %}
-                <h1 class="number-on" style="color: #1077ac">
-                  0{{ loop.index }}
-                </h1>
-                {% else %}
-                <h1 class="number-on" style="color: #1077ac">
-                  {{ loop.index }}
-                </h1>
-                {% endif %}
-              </div>
-            </div>
-            <div class="third-p-2">
-              <p class="p-style">{{ content.local.excerpt }}</p>
-            </div>
-          </div>
-          {% else %}
-          {% if loop.index is odd %}
-          <div class="line-num">
-            <div>
-              <div class="white-back">
-                {% if loop.index < 9 %}
-                <h1 class="number-on" style="color: #1077ac">
-                  0{{ loop.index }}
-                </h1>
-                {% else %}
-                <h1 class="number-on" style="color: #1077ac">
-                  {{ loop.index }}
-                </h1>
-                {% endif %}
-              </div>
-            </div>
-            <div class="third-p-2">
-              <p class="p-style">{{ content.local.excerpt }}</p>
-            </div>
-          </div>
-          {% else %}
-             {% if language() == "ar" %}
-             <div class="line-num" style="margin-right:40% ;">
-               <div>
-                 <div class="white-back">
-                   {% if loop.index < 9 %}
-                   <h1 class="number-on" style="color: #1077ac">
-                     0{{ loop.index }}
-                   </h1>
-                   {% else %}
-                   <h1 class="number-on" style="color: #1077ac">
-                     {{ loop.index }}
-                   </h1>
-                   {% endif %}
-                 </div>
-               </div>
-               <div class="third-p-2" >
-                 <p class="p-style">{{ content.local.excerpt }}</p>
-               </div>
-             </div>
-             {% else %}
-             <div class="line-num" style="margin-left:40% ;">
-               <div>
-                 <div class="white-back">
-                   {% if loop.index < 9 %}
-                   <h1 class="number-on" style="color: #1077ac">
-                     0{{ loop.index }}
-                   </h1>
-                   {% else %}
-                   <h1 class="number-on" style="color: #1077ac">
-                     {{ loop.index }}
-                   </h1>
-                   {% endif %}
-                 </div>
-               </div>
-               
-               <div class="third-p-2">
-                 <p class="p-style">{{ content.local.excerpt }}</p>
-                
-               </div>
-             </div>
-             {% endif %}
-          {% endif %} 
-          {% endif %}
-          {% endfor %}
-           
-        </div>
-      </div>
-      </div>
-    {% endcontents %} 
 
-    <div class="fact-sect-mobile" style="position:relative; padding-top: 60px;" id="factory">
-      {% contents type="factory" %}
-        <h1 >
-          {{"Factory" | t }}
-        </h1>
+			<div class="part1" id="overview">
+				<div>
+					<h1>{{ model.local.title }}</h1>
+				</div>
+				<p class="overview-p">{{ model.local.excerpt | nl2br }}</p>
+			</div>
 
-        <div id="carouselfact" class="carousel slide">
-          <div class="carousel-inner caro-fact">
-            {% for content in contents %} 
-            {% if loop.first %}
-              <div class="carousel-item active caro-item">
-            {% else %}
-              <div class="carousel-item caro-item">
-            {% endif %}
-                <div class="fact-card" style="background-image: url('{{ content.image.url }}');">
-                  <div class="fact-desc">
-                      <h4 class="fact-name">
-                       {{content.local.title}}
-                      </h4>
-                      <p class="fact-p">
-                        {{content.local.excerpt}}
-                      </p>
-                  </div>
-                </div>
-              </div>
-            {% endfor %}
-          </div>
 
-          <button class="carousel-control-prev" type="button" data-bs-target="#carouselfact" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-          </button>
+			<div class="first_part row" id="mission">
+				<img src="{{ model.attrs.missionImage.url }}" alt="" class="img-mission col-lg-5 col-md-5 col-12"/>
 
-          <button class="carousel-control-next" type="button" data-bs-target="#carouselfact" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-          </button>
+				<div class="col-lg-7 col-md-7 col-12 mission-desc">
+					<h2 style="color: #1077ac; margin-top: 5%">{{ model.local.attrs.missionTitle }}</h2>
 
-        </div>
-           {# <div class="carousel carousel-fact container">
-            <div class="carousel-inner">
-        {% for content in contents %}
-        <div class="eee">
-          <div class="ratios ratios-1x1">
-            <img class="carou-img" src="{{ content.attrs.image.url }}" alt="" />
-            <div class="overlays">
-              <h2 class="title">{{ content.local.title }}</h2>
-              <p class="description">{{ content.local.excerpt }}</p>
-            </div>
-          </div>
-        </div>
-        {% endfor %}
-            </div>
-            </div> #}
+					<p class="p-style" style="width: 80%">{{ model.local.attrs.missionDescription }}</p>
 
-             {# <div  class=" carousel-fact-v2 ">
-             <div class="fact-v2-row row">
-             {% for content in contents %}
-             <div class="eee col-12">
-          <div class="ratios ratios-1x1">
-            <img class="carou-img" src="{{ content.attrs.image.url }}" alt="" />
-            <div class="overlays">
-              <h2 class="title">{{ content.local.title }}</h2>
-              <p class="description">{{ content.local.excerpt }}</p>
-            </div>
-          </div>
-              </div>
-               {% endfor %}
-             </div>
-               </div> #}
- 
-      {% endcontents %}
-    </div>
+				</div>
+			</div>
 
-  </div>
-</section>
 
-{% else %}
+			<div class="second_part_v2 row" id="vision">
+				<img src="{{ model.attrs.VisionImage.url }}" alt="\" class="vision-img col-lg-5 col-md-5 col-12"/>
 
-<div id="overview">
-</div>
-<section class="about_section">
-  <div class="about container">
+				<div class="vision col-lg-7 col-md-7 col-12">
+					<h2 style="color: #1077ac">{{ model.local.attrs.visionTitle }}</h2>
+					<p class="p-style">{{ model.local.attrs.visionDescription }}</p>
+				</div>
+			</div>
 
-  {% content "cms.contents.default.about.1" %}
-    <div class="part1">
-      <div>
-        <h1 id="overview">
-          {{ content.local.title }}
-        </h1>       
-       <img src="{{ content.attrs.imageDown.url }}" alt="" />
-       <span id="mission" style="position:absolute;bottom:93px ;"></span>
-      </div>
-      <p class="overview-p">
-        {{ content.local.excerpt | nl2br }}
-      </p>
-    </div>
-  {% endcontent %}
-  {% content "cms.contents.default.about.2" %} 
-        <div class="first_part row " >
-        
-          <img src="{{ content.attrs.imageW.url }}" alt=""  
-          class="img-mission col-lg-5 col-md-5 col-12"/>
-          
-          <div class="col-lg-7 col-md-7 col-12">
-             <h2  style="color: #1077ac; margin-top: 5%">
-               {{ content.local.title }}
-             </h2>
-             <p class="p-style"  style="width: 80%">
-               {{ content.local.excerpt }}
-               <div id="vision"></div>
-             </p>
-          </div>
-        </div>
-  {% endcontent %}
-        
-  {% content "cms.contents.default.about.3" %}
-        <div class="second_part row">
-          <div style="" class="vision col-lg-7 col-md-7 col-12">
-            <h2 id="vision" style="color: #1077ac">
-              {{ content.local.title }}
-            </h2>
-            <p class="p-style">
-              {{ content.local.excerpt }}
-            </p>
-          </div>         
-          <div id="values"></div>
-          <img src="{{ content.attrs.imageV.url }}" 
-               alt="\" 
-               class="vision-img col-lg-5 col-md-5 col-12"
-          />
-        </div>
-     
-        <div class="second_part_v2 row">
-           <img src="{{ content.attrs.imageV.url }}" 
-                alt="\" 
-                class="vision-img col-lg-5 col-md-5 col-12"
-            />
-          <div style="" class="vision col-lg-7 col-md-7 col-12">
-            <h2 id="vision" style="color: #1077ac">
-              {{ content.local.title }}
-            </h2>
-            <p class="p-style">
-              {{ content.local.excerpt }}
-            </p>
-          </div>
-           
-        </div>
-  {% endcontent %} 
-  
-  {% contents type="values" limit="4" %}
 
-    <div class="third_part text-center">
-      <div class="third_p_1">
-        <h2 style="color: #1077ac">{{"Values" | t}}</h2>
-        <div class="third-p-section">
-          {% for content in contents %} 
-          {% if isMobile() %}
-          <div class="line-num row">
-            <div class="col-2">
-              <div class="white-back">
-                {% if loop.index < 9 %}
-                <h1 class="number-on" style="color: #1077ac">
-                  0{{ loop.index }}
-                </h1>
-                {% else %}
-                <h1 class="number-on" style="color: #1077ac">
-                  {{ loop.index }}
-                </h1>
-                {% endif %}
-              </div>
-            </div>
-            <div class="third-p-2">
-              <p class="p-style">{{ content.local.excerpt }}</p>
-            </div>
-          </div>
-          {% else %}
-          {% if loop.index is odd %}
-          <div class="line-num">
-            <div>
-              <div class="white-back">
-                {% if loop.index < 9 %}
-                <h1 class="number-on" style="color: #1077ac">
-                  0{{ loop.index }}
-                </h1>
-                {% else %}
-                <h1 class="number-on" style="color: #1077ac">
-                  {{ loop.index }}
-                </h1>
-                {% endif %}
-              </div>
-            </div>
-            <div class="third-p-2">
-              <p class="p-style">{{ content.local.excerpt }}</p>
-            </div>
-          </div>
-          {% else %}
-             {% if language() == "ar" %}
-             <div class="line-num" style="margin-right:40% ;">
-               <div>
-                 <div class="white-back">
-                   {% if loop.index < 9 %}
-                   <h1 class="number-on" style="color: #1077ac">
-                     0{{ loop.index }}
-                   </h1>
-                   {% else %}
-                   <h1 class="number-on" style="color: #1077ac">
-                     {{ loop.index }}
-                   </h1>
-                   {% endif %}
-                 </div>
-               </div>
-               <div class="third-p-2">
-                 <p class="p-style">{{ content.local.excerpt }}</p>
-               </div>
-             </div>
-             {% else %}
-             <div class="line-num" style="margin-left:40% ;">
-               <div>
-                 <div class="white-back">
-                   {% if loop.index < 9 %}
-                   <h1 class="number-on" style="color: #1077ac">
-                     0{{ loop.index }}
-                   </h1>
-                   {% else %}
-                   <h1 class="number-on" style="color: #1077ac">
-                     {{ loop.index }}
-                   </h1>
-                   {% endif %}
-                 </div>
-               </div>    
-               <div class="third-p-2">
-                 <p class="p-style">{{ content.local.excerpt }}</p>    
-               </div>  
-             </div>
-            
-             {% endif %}
-          {% endif %} 
-          {% endif %}
-          {% endfor %}
-          <div id="factory"></div>
-        </div> 
-      </div>
-    </div>
-    
-  {% endcontents %} 
-    <div class="fact-sect" style="position:relative;">
-    <h1 id="factory">{{"Factory" | t }}</h1>
-  {% contents type="factory" %}
-      {# {{'factor' | vue }} #}
-      <div class="swiper-fact">
+			{% contents type="values" limit="4" %}
+			<div class="third_part text-center" id="values">
+				<div class="third_p_1">
+					<h2 style="color: #1077ac">{{"Values" | t}}</h2>
+					<div class="third-p-section">
+						{% for content in contents %}
+							{% if isMobile() %}
+								<div class="line-num row">
+									<div class="col-2">
+										<div class="white-back">
+											{% if loop.index < 9 %}
+												<h1 class="number-on" style="color: #1077ac">
+													0{{ loop.index }}
+												</h1>
+											{% else %}
+												<h1 class="number-on" style="color: #1077ac">
+													{{ loop.index }}
+												</h1>
+											{% endif %}
+										</div>
+									</div>
+									<div class="third-p-2">
+										<p class="p-style">{{ content.local.excerpt }}</p>
+									</div>
+								</div>
+							{% else %}
+								{% if loop.index is odd %}
+									<div class="line-num">
+										<div>
+											<div class="white-back">
+												{% if loop.index < 9 %}
+													<h1 class="number-on" style="color: #1077ac">
+														0{{ loop.index }}
+													</h1>
+												{% else %}
+													<h1 class="number-on" style="color: #1077ac">
+														{{ loop.index }}
+													</h1>
+												{% endif %}
+											</div>
+										</div>
+										<div class="third-p-2">
+											<p class="p-style">{{ content.local.excerpt }}</p>
+										</div>
+									</div>
+								{% else %}
+									{% if language() == "ar" %}
+										<div class="line-num" style="margin-right:40% ;">
+											<div>
+												<div class="white-back">
+													{% if loop.index < 9 %}
+														<h1 class="number-on" style="color: #1077ac">
+															0{{ loop.index }}
+														</h1>
+													{% else %}
+														<h1 class="number-on" style="color: #1077ac">
+															{{ loop.index }}
+														</h1>
+													{% endif %}
+												</div>
+											</div>
+											<div class="third-p-2">
+												<p class="p-style">{{ content.local.excerpt }}</p>
+											</div>
+										</div>
+									{% else %}
+										<div class="line-num" style="margin-left:40% ;">
+											<div>
+												<div class="white-back">
+													{% if loop.index < 9 %}
+														<h1 class="number-on" style="color: #1077ac">
+															0{{ loop.index }}
+														</h1>
+													{% else %}
+														<h1 class="number-on" style="color: #1077ac">
+															{{ loop.index }}
+														</h1>
+													{% endif %}
+												</div>
+											</div>
 
-        <div class="swiper-wrapper">
-          {% for content in contents %}
-          <div class="swiper-slide">
-             <div class="fact-card" style="background-image: url('{{ content.image.url }}');">
-                 <div class="fact-desc">
-                     <h4 class="fact-name">
-                      {{content.local.title}}
-                     </h4>
-                     <p class="fact-p">
-                       {{content.local.excerpt}}
-                     </p>
-                 </div>
-             </div>
-          </div>
-          {% endfor %}
-        </div>
-       
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
-   
-      </div>
+											<div class="third-p-2">
+												<p class="p-style">{{ content.local.excerpt }}</p>
 
-      <script>
-        const swiper = new Swiper('.swiper-fact', {
-          loop: true,  
-          navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-          },
-          autoplay: {
-            delay: 300000,  
-            disableOnInteraction: false,
-          },
-          slidesPerView: 4, 
-          spaceBetween: 0,  
-         
-        });
-        
-      </script>
-    {# <div class="carousel carousel-fact container">
-      <div class="carousel-inner">
-        {% for content in contents %}
-        <div class="eee">
-          <div class="ratios ratios-1x1">
-            <img class="carou-img" src="{{ content.attrs.image.url }}" alt="" />
-            <div class="overlays">
-              <h2 class="title">{{ content.local.title }}</h2>
-              <p class="description">{{ content.local.excerpt }}</p>
-            </div>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
+											</div>
+										</div>
+									{% endif %}
+								{% endif %}
+							{% endif %}
+						{% endfor %}
 
-    <div  class=" carousel-fact-v2 ">
-      <div class="fact-v2-row row">
-    {% for content in contents %}
-     <div class="eee col-12">
-          <div class="ratios ratios-1x1">
-            <img class="carou-img" src="{{ content.attrs.image.url }}" alt="" />
-            <div class="overlays">
-              <h2 class="title">{{ content.local.title }}</h2>
-              <p class="description">{{ content.local.excerpt }}</p>
-            </div>
-          </div>
-     </div>
-    {% endfor %}
-      </div>
-    </div> #}
- 
-  {% endcontents %}
-    </div>
+					</div>
+				</div>
+			</div>
+			{% endcontents %}
 
-  </div>
-</section>
+			<div class="fact-sect-mobile" style="position:relative; padding-top: 60px;" id="factory">
+				{% contents type="factory" %}
+				<h1>
+					{{"Factory" | t }}
+				</h1>
 
-{% endif %}
+				<div id="carouselfact" class="carousel slide">
+					<div class="carousel-inner caro-fact">
+						{% for content in contents %}
+							{% if loop.first %}
+								<div class="carousel-item active caro-item">
+								{% else %}
+									<div class="carousel-item caro-item">
+									{% endif %}
+									<div class="fact-card" style="background-image: url('{{ content.image.url }}');">
+										<div class="fact-desc">
+											<h4 class="fact-name">
+												{{content.local.title}}
+											</h4>
+											<p class="fact-p">
+												{{content.local.excerpt}}
+											</p>
+										</div>
+									</div>
+								</div>
+							{% endfor %}
+						</div>
+
+						<button class="carousel-control-prev" type="button" data-bs-target="#carouselfact" data-bs-slide="prev">
+							<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+							<span class="visually-hidden">Previous</span>
+						</button>
+
+						<button class="carousel-control-next" type="button" data-bs-target="#carouselfact" data-bs-slide="next">
+							<span class="carousel-control-next-icon" aria-hidden="true"></span>
+							<span class="visually-hidden">Next</span>
+						</button>
+
+					</div>
+					{# <div class="carousel carousel-fact container">
+																																																																																																																																																																															            <div class="carousel-inner">
+																																																																																																																																																																															        {% for content in contents %}
+																																																																																																																																																																															        <div class="eee">
+																																																																																																																																																																															          <div class="ratios ratios-1x1">
+																																																																																																																																																																															            <img class="carou-img" src="{{ content.attrs.image.url }}" alt="" />
+																																																																																																																																																																															            <div class="overlays">
+																																																																																																																																																																															              <h2 class="title">{{ content.local.title }}</h2>
+																																																																																																																																																																															              <p class="description">{{ content.local.excerpt }}</p>
+																																																																																																																																																																															            </div>
+																																																																																																																																																																															          </div>
+																																																																																																																																																																															        </div>
+																																																																																																																																																																															        {% endfor %}
+																																																																																																																																																																															            </div>
+																																																																																																																																																																															            </div> #}
+
+					{# <div  class=" carousel-fact-v2 ">
+																																																																																																																																																																															             <div class="fact-v2-row row">
+																																																																																																																																																																															             {% for content in contents %}
+																																																																																																																																																																															             <div class="eee col-12">
+																																																																																																																																																																															          <div class="ratios ratios-1x1">
+																																																																																																																																																																															            <img class="carou-img" src="{{ content.attrs.image.url }}" alt="" />
+																																																																																																																																																																															            <div class="overlays">
+																																																																																																																																																																															              <h2 class="title">{{ content.local.title }}</h2>
+																																																																																																																																																																															              <p class="description">{{ content.local.excerpt }}</p>
+																																																																																																																																																																															            </div>
+																																																																																																																																																																															          </div>
+																																																																																																																																																																															              </div>
+																																																																																																																																																																															               {% endfor %}
+																																																																																																																																																																															             </div>
+																																																																																																																																																																															               </div> #}
+
+					{% endcontents %}
+				</div>
+
+			</div>
+		</section>
+
+	{% else %}
+
+		<div id="overview"></div>
+		<section class="about_section">
+			<div class="about container">
+				<div class="part1">
+					<div>
+						<h1 id="overview">
+							{{ model.local.title }}
+						</h1>
+						<img src="{{ model.attrs.imageDown.url }}" alt=""/>
+						<span id="mission" style="position:absolute;bottom:93px ;"></span>
+					</div>
+					<p class="overview-p">
+						{{ model.local.excerpt | nl2br }}
+					</p>
+				</div>
+
+
+				<div class="first_part row ">
+
+					<img src="{{ model.attrs.missionImage.url }}" alt="" class="img-mission col-lg-5 col-md-5 col-12"/>
+
+
+					<div class="col-lg-7 col-md-7 col-12">
+						<h2 style="color: #1077ac; margin-top: 5%">
+							{{ model.local.attrs.missionTitle }}
+						</h2>
+						<p class="p-style" style="width: 80%">
+							{{ model.local.attrs.missionDescription }}
+							<div id="vision"></div>
+						</p>
+					</div>
+				</div>
+
+
+				<div class="second_part row">
+					<div style="" class="vision col-lg-7 col-md-7 col-12">
+						<h2 id="vision" style="color: #1077ac">
+							{{model.local.attrs.visionTitle }}
+						</h2>
+						<p class="p-style">
+							{{  model.local.attrs.visionDescription }}
+
+						</p>
+					</div>
+					<div id="values"></div>
+					<img src="{{ model.attrs.VisionImage.url }}" alt="\" class="vision-img col-lg-5 col-md-5 col-12"/>
+
+
+				</div>
+
+
+				{% contents type="values" limit="4" %}
+
+				<div class="third_part text-center">
+					<div class="third_p_1">
+						<h2 style="color: #1077ac">{{"Values" | t}}</h2>
+						<div class="third-p-section">
+							{% for content in contents %}
+								{% if isMobile() %}
+									<div class="line-num row">
+										<div class="col-2">
+											<div class="white-back">
+												{% if loop.index < 9 %}
+													<h1 class="number-on" style="color: #1077ac">
+														0{{ loop.index }}
+													</h1>
+												{% else %}
+													<h1 class="number-on" style="color: #1077ac">
+														{{ loop.index }}
+													</h1>
+												{% endif %}
+											</div>
+										</div>
+										<div class="third-p-2">
+											<p class="p-style">{{ content.local.excerpt }}</p>
+										</div>
+									</div>
+								{% else %}
+									{% if loop.index is odd %}
+										<div class="line-num">
+											<div>
+												<div class="white-back">
+													{% if loop.index < 9 %}
+														<h1 class="number-on" style="color: #1077ac">
+															0{{ loop.index }}
+														</h1>
+													{% else %}
+														<h1 class="number-on" style="color: #1077ac">
+															{{ loop.index }}
+														</h1>
+													{% endif %}
+												</div>
+											</div>
+											<div class="third-p-2">
+												<p class="p-style">{{ content.local.excerpt }}</p>
+											</div>
+										</div>
+									{% else %}
+										{% if language() == "ar" %}
+											<div class="line-num" style="margin-right:40% ;">
+												<div>
+													<div class="white-back">
+														{% if loop.index < 9 %}
+															<h1 class="number-on" style="color: #1077ac">
+																0{{ loop.index }}
+															</h1>
+														{% else %}
+															<h1 class="number-on" style="color: #1077ac">
+																{{ loop.index }}
+															</h1>
+														{% endif %}
+													</div>
+												</div>
+												<div class="third-p-2">
+													<p class="p-style">{{ content.local.excerpt }}</p>
+												</div>
+											</div>
+										{% else %}
+											<div class="line-num" style="margin-left:40% ;">
+												<div>
+													<div class="white-back">
+														{% if loop.index < 9 %}
+															<h1 class="number-on" style="color: #1077ac">
+																0{{ loop.index }}
+															</h1>
+														{% else %}
+															<h1 class="number-on" style="color: #1077ac">
+																{{ loop.index }}
+															</h1>
+														{% endif %}
+													</div>
+												</div>
+												<div class="third-p-2">
+													<p class="p-style">{{ content.local.excerpt }}</p>
+												</div>
+											</div>
+
+										{% endif %}
+									{% endif %}
+								{% endif %}
+							{% endfor %}
+							<div id="factory"></div>
+						</div>
+					</div>
+				</div>
+
+				{% endcontents %}
+				<div class="fact-sect" style="position:relative;">
+					<h1 id="factory">{{"Factory" | t }}</h1>
+					{% contents type="factory" %}
+					{# {{'factor' | vue }} #}
+					<div class="swiper-fact">
+
+						<div class="swiper-wrapper">
+							{% for content in contents %}
+								<div class="swiper-slide">
+									<div class="fact-card" style="background-image: url('{{ content.image.url }}');">
+										<div class="fact-desc">
+											<h4 class="fact-name">
+												{{content.local.title}}
+											</h4>
+											<p class="fact-p">
+												{{content.local.excerpt}}
+											</p>
+										</div>
+									</div>
+								</div>
+							{% endfor %}
+						</div>
+
+						<div class="swiper-button-next"></div>
+						<div class="swiper-button-prev"></div>
+
+					</div>
+
+					<script>
+						const swiper = new Swiper('.swiper-fact', {
+loop: true,
+navigation: {
+nextEl: '.swiper-button-next',
+prevEl: '.swiper-button-prev'
+},
+autoplay: {
+delay: 300000,
+disableOnInteraction: false
+},
+slidesPerView: 4,
+spaceBetween: 0
+
+});
+					</script>
+
+					{% endcontents %}
+				</div>
+
+			</div>
+		</section>
+
+	{% endif %}
